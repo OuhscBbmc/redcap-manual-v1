@@ -174,7 +174,8 @@ Will you please read [this section](https://ouhscbbmc.github.io/redcap-manual-v1
 ### Background  {.unnumbered}
 
 Sometimes multiple choice options need to be reworded during production,
-either because additional respondents have found ambiguities undiscovered during the pilot,
+either because additional respondents have found ambiguities
+(that were undiscovered during the pilot),
 or because the real world has changed.
 
 A server admin will quickly approve a change like this, because
@@ -182,22 +183,33 @@ it's clear the old wording and new wording are reflecting the same concept.
 In other words, it's safe to combine all the old 1s (ie, "mail")
 with the new 1s (ie, "male") in the same eventual bucket.
 
-| Old Code | Old Label | New Code | New Label |
-|----------|-----------|----------|-----------|
-| 1        | mail      | 1        | male      |
-| 2        | female    | 2        | female    |
+::: {.table-narrow}
+
+| Old<br>Code | Old<br>Label | New<br>Code | New<br>Label |
+|-------------|--------------|-------------|--------------|
+| 1           | mail         | 1           | male         |
+| 2           | female       | 2           | female       |
+
+: Good change: it's desirable for old "mail" values to now reflect "male" values. {.striped .hover}
+
+:::
 
 However, this modification will corrupt the variable's data.
 In other words, it's _unsafe_ to combine the old 1s (ie, "male")
 with the new 1s (ie, "female").
 During the analysis, all the respondents answering 1 will be combined,
-and the before/male values will be indistinguishable
-from the after/female values.
+and the before values (ie, male) will be indistinguishable
+from the after values (ie female).
 
-| Old Code | Old Label | New Code | New Label |
-|----------|-----------|----------|-----------|
-| 1        | male      | 1        | female    |
-| 2        | female    | 2        | male      |
+::: {.table-narrow}
+
+| Old<br>Code | Old<br>Label | New<br>Code | New<br>Label |
+|-------------|--------------|-------------|--------------|
+| 1           | male         | 1           | female       |
+| 2           | female       | 2           | male         |
+
+: Bad change: it's UNdesirable for old "male" values to now reflect "female".
+:::
 
 ### Best Practices {.unnumbered}
 
@@ -207,12 +219,35 @@ like this revision does.
 The codes do not need to be sorted in numeric order.
 (In fact, the codes don't even need to be numeric.)
 
-| Old Code | Old Label | New Code | New Label |
-|----------|-----------|----------|-----------|
-| 1        | male      | 2        | female    |
-| 2        | female    | 1        | male      |
+::: {.table-narrow}
+
+| Old<br>Code | Old<br>Label | New<br>Code | New<br>Label |
+|-------------|--------------|-------------|--------------|
+| 1           | male         | 2           | female       |
+| 2           | female       | 1           | male         |
+
+: Good change: it's fine because the old "male" values continue to reflect "male" values; only the presentation order has changed. {.striped .hover}
+:::
 
 If the necessary changes are more complex, and involve
 rewording, reordering, creating, and/or deleting choices,
 then employ a combination of this section
 and @sec-trouble-productionchanges-deletemcoption.
+
+::: {.callout-note appearance="simple"}
+
+## Likely email from the Server Admin {#sec-trouble-productionchanges-rewordmcoption-email}
+
+Hi, I just reviewed your submission that involves altering the choices in the `{relevant-variable}` variable.
+
+I'm reluctant to approve your changes,
+because all the existing records with the old label would point to the new label,
+and it would nearly impossible to later determine which was the intended label.
+For example,
+all #qq records that say "{male}" would now incorrectly reflect "{female}",
+because they share the code of "{1}".
+
+Will you please read [this
+section](https://ouhscbbmc.github.io/redcap-manual-v1/trouble/productionchanges.html#sec-trouble-productionchanges-deletemcoption),
+and respond with your intended goal?
+:::
