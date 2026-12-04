@@ -132,7 +132,7 @@ And explain why it's not adequate merely to conceal the variable from the user.
 
 Hi, I just reviewed your submission that involves deleting the `{your-deleted-variable}` variable.
 If you delete this variable,
-you'll also be deleting the data for the previous respondents whom have answered it.
+you'll also be deleting the data for the previous {#qq} respondents whom have answered it.
 
 Will you please read [this section in our REDCap
 manual](https://ouhscbbmc.github.io/redcap-manual-v1/trouble/productionchanges.html#sec-trouble-productionchanges-deletevariable),
@@ -248,7 +248,7 @@ I'm reluctant to approve your changes,
 because all the existing records with the old label would point to the new label,
 and it would nearly impossible to later determine which was the intended label.
 For example,
-all #qq records that say "{male}" would now incorrectly reflect "{female}",
+all {#qq} records that say "{male}" would now incorrectly reflect "{female}",
 because they share the code of "{1}".
 
 Will you please read [this
