@@ -94,7 +94,8 @@ are in fact test records that should be discarded.
 Hi, I just reviewed your submission to move the REDCap project {your-project-pid}
 from "development" to "production" mode, while deleting all existing records
 
-Will you please read [this section](https://ouhscbbmc.github.io/redcap-manual-v1/trouble/productionchanges.html#sec-trouble-productionchanges-deleterecords),
+Will you please read [this section in our REDCap
+manual](https://ouhscbbmc.github.io/redcap-manual-v1/trouble/productionchanges.html#sec-trouble-productionchanges-deleterecords),
 and confirm all the existing records are in fact test records that do not contain actual data?
 :::
 
@@ -133,7 +134,9 @@ Hi, I just reviewed your submission that involves deleting the `{your-deleted-va
 If you delete this variable,
 you'll also be deleting the data for the previous respondents whom have answered it.
 
-Will you please read [this section](https://ouhscbbmc.github.io/redcap-manual-v1/trouble/productionchanges.html#sec-trouble-productionchanges-deletevariable), and see if `@HIDDEN` is a better solution?
+Will you please read [this section in our REDCap
+manual](https://ouhscbbmc.github.io/redcap-manual-v1/trouble/productionchanges.html#sec-trouble-productionchanges-deletevariable),
+and see if `@HIDDEN` is a better solution?
 :::
 
 ## Deleting a multiple choice option {#sec-trouble-productionchanges-deletemcoption}
@@ -166,7 +169,9 @@ choice from the `{relevant-variable}` variable.
 If you delete this choice,
 you'll also be deleting the data for the previous respondents whom have selected it.
 
-Will you please read [this section](https://ouhscbbmc.github.io/redcap-manual-v1/trouble/productionchanges.html#sec-trouble-productionchanges-deletemcoption), and see if `@HIDECHOICE` is a better solution?
+Will you please read [this section in our REDCap
+manual](https://ouhscbbmc.github.io/redcap-manual-v1/trouble/productionchanges.html#sec-trouble-productionchanges-deletemcoption),
+and see if `@HIDECHOICE` is a better solution?
 :::
 
 ## Rewording a multiple choice option {#sec-trouble-productionchanges-rewordmcoption}
@@ -191,7 +196,6 @@ with the new 1s (ie, "male") in the same eventual bucket.
 | 2           | female       | 2           | female       |
 
 : Good change: it's desirable for old "mail" values to now reflect "male" values. {.striped .hover}
-
 :::
 
 However, this modification will corrupt the variable's data.
