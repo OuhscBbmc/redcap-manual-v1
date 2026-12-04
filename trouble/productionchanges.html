@@ -51,9 +51,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-c13dd7301d55acd7c4cfdfae70e7cd8b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-bbd106cbc2db64d28de6435ba23713a9.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-c13dd7301d55acd7c4cfdfae70e7cd8b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-fe12beab193590c519dfd75f447fa929.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-01c3b646d8992bdb90590e822b242aa5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-fe12beab193590c519dfd75f447fa929.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -651,6 +651,20 @@ gtag('config', 'G-H3G33LRV8Y', { 'anonymize_ip': true});
 <section id="to-confirm-your-intent" class="level3 unnumbered">
 <h3 class="unnumbered anchored" data-anchor-id="to-confirm-your-intent">To confirm your intent</h3>
 <p><em>If the server admin asks you about this issue…</em> : In your response email, be clear that the large volume of records are in fact test records that should be discarded.</p>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Likely email from the Server Admin
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Hi, I just reviewed your submission to move the REDCap project {your-project-pid} from “development” to “production” mode, while deleting all existing records</p>
+<p>Will you please read <a href="https://ouhscbbmc.github.io/redcap-manual-v1/trouble/productionchanges.html#sec-trouble-productionchanges-deleterecords">this section in our REDCap manual</a>, and confirm all the existing records are in fact test records that do not contain actual data?</p>
+</div>
+</div>
 </section>
 </section>
 <section id="sec-trouble-productionchanges-deletevariable" class="level2" data-number="21.3">
@@ -675,6 +689,20 @@ gtag('config', 'G-H3G33LRV8Y', { 'anonymize_ip': true});
 <section id="to-confirm-your-intent-1" class="level3 unnumbered">
 <h3 class="unnumbered anchored" data-anchor-id="to-confirm-your-intent-1">To confirm your intent</h3>
 <p><em>If the server admin asks you about this issue…</em> :<br> In your response email, be clear that you really want the variable’s data erased forever. And explain why it’s not adequate merely to conceal the variable from the user.</p>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Likely email from the Server Admin
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Hi, I just reviewed your submission that involves deleting the <code>{your-deleted-variable}</code> variable. If you delete this variable, you’ll also be deleting the data for the previous respondents whom have answered it.</p>
+<p>Will you please read <a href="https://ouhscbbmc.github.io/redcap-manual-v1/trouble/productionchanges.html#sec-trouble-productionchanges-deletevariable">this section in our REDCap manual</a>, and see if <code>@HIDDEN</code> is a better solution?</p>
+</div>
+</div>
 </section>
 </section>
 <section id="sec-trouble-productionchanges-deletemcoption" class="level2" data-number="21.4">
@@ -691,21 +719,37 @@ gtag('config', 'G-H3G33LRV8Y', { 'anonymize_ip': true});
 <section id="to-confirm-your-intent-2" class="level3 unnumbered">
 <h3 class="unnumbered anchored" data-anchor-id="to-confirm-your-intent-2">To confirm your intent</h3>
 <p><em>If the server admin asks you about this issue…</em> :<br> In your response email, be clear that you really want the variable option’s data erased forever. And explain why it’s not adequate to merely conceal the choice from the user.</p>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Likely email from the Server Admin
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Hi, I just reviewed your submission that involves deleting “{your-deleted-entry}” choice from the <code>{relevant-variable}</code> variable. If you delete this choice, you’ll also be deleting the data for the previous respondents whom have selected it.</p>
+<p>Will you please read <a href="https://ouhscbbmc.github.io/redcap-manual-v1/trouble/productionchanges.html#sec-trouble-productionchanges-deletemcoption">this section in our REDCap manual</a>, and see if <code>@HIDECHOICE</code> is a better solution?</p>
+</div>
+</div>
 </section>
 </section>
 <section id="sec-trouble-productionchanges-rewordmcoption" class="level2" data-number="21.5">
 <h2 data-number="21.5" class="anchored" data-anchor-id="sec-trouble-productionchanges-rewordmcoption"><span class="header-section-number">21.5</span> Rewording a multiple choice option</h2>
 <section id="background-3" class="level3 unnumbered">
 <h3 class="unnumbered anchored" data-anchor-id="background-3">Background</h3>
-<p>Sometimes multiple choice options need to be reworded during production, either because additional respondents have found ambiguities undiscovered during the pilot, or because the real world has changed.</p>
+<p>Sometimes multiple choice options need to be reworded during production, either because additional respondents have found ambiguities (that were undiscovered during the pilot), or because the real world has changed.</p>
 <p>A server admin will quickly approve a change like this, because it’s clear the old wording and new wording are reflecting the same concept. In other words, it’s safe to combine all the old 1s (ie, “mail”) with the new 1s (ie, “male”) in the same eventual bucket.</p>
-<table class="caption-top table">
+<div class="table-narrow">
+<table class="table-striped table-hover caption-top table">
+<caption>Good change: it’s desirable for old “mail” values to now reflect “male” values.</caption>
 <thead>
 <tr class="header">
-<th>Old Code</th>
-<th>Old Label</th>
-<th>New Code</th>
-<th>New Label</th>
+<th>Old<br>Code</th>
+<th>Old<br>Label</th>
+<th>New<br>Code</th>
+<th>New<br>Label</th>
 </tr>
 </thead>
 <tbody>
@@ -723,14 +767,17 @@ gtag('config', 'G-H3G33LRV8Y', { 'anonymize_ip': true});
 </tr>
 </tbody>
 </table>
-<p>However, this modification will corrupt the variable’s data. In other words, it’s <em>unsafe</em> to combine the old 1s (ie, “male”) with the new 1s (ie, “female”). During the analysis, all the respondents answering 1 will be combined, and the before/male values will be indistinguishable from the after/female values.</p>
+</div>
+<p>However, this modification will corrupt the variable’s data. In other words, it’s <em>unsafe</em> to combine the old 1s (ie, “male”) with the new 1s (ie, “female”). During the analysis, all the respondents answering 1 will be combined, and the before values (ie, male) will be indistinguishable from the after values (ie female).</p>
+<div class="table-narrow">
 <table class="caption-top table">
+<caption>Bad change: it’s UNdesirable for old “male” values to now reflect “female”.</caption>
 <thead>
 <tr class="header">
-<th>Old Code</th>
-<th>Old Label</th>
-<th>New Code</th>
-<th>New Label</th>
+<th>Old<br>Code</th>
+<th>Old<br>Label</th>
+<th>New<br>Code</th>
+<th>New<br>Label</th>
 </tr>
 </thead>
 <tbody>
@@ -748,17 +795,20 @@ gtag('config', 'G-H3G33LRV8Y', { 'anonymize_ip': true});
 </tr>
 </tbody>
 </table>
+</div>
 </section>
 <section id="best-practices-2" class="level3 unnumbered">
 <h3 class="unnumbered anchored" data-anchor-id="best-practices-2">Best Practices</h3>
 <p>If you simply want to reorder the options presented to the user, then do it. Just make sure to keep the code-label pair consistent, like this revision does. The codes do not need to be sorted in numeric order. (In fact, the codes don’t even need to be numeric.)</p>
-<table class="caption-top table">
+<div class="table-narrow">
+<table class="table-striped table-hover caption-top table">
+<caption>Good change: it’s fine because the old “male” values continue to reflect “male” values; only the presentation order has changed.</caption>
 <thead>
 <tr class="header">
-<th>Old Code</th>
-<th>Old Label</th>
-<th>New Code</th>
-<th>New Label</th>
+<th>Old<br>Code</th>
+<th>Old<br>Label</th>
+<th>New<br>Code</th>
+<th>New<br>Label</th>
 </tr>
 </thead>
 <tbody>
@@ -776,7 +826,23 @@ gtag('config', 'G-H3G33LRV8Y', { 'anonymize_ip': true});
 </tr>
 </tbody>
 </table>
+</div>
 <p>If the necessary changes are more complex, and involve rewording, reordering, creating, and/or deleting choices, then employ a combination of this section and <a href="#sec-trouble-productionchanges-deletemcoption" class="quarto-xref"><span>Section 21.4</span></a>.</p>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Likely email from the Server Admin
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Hi, I just reviewed your submission that involves altering the choices in the <code>{relevant-variable}</code> variable.</p>
+<p>I’m reluctant to approve your changes, because all the existing records with the old label would point to the new label, and it would nearly impossible to later determine which was the intended label. For example, all #qq records that say “{male}” would now incorrectly reflect “{female}”, because they share the code of “{1}”.</p>
+<p>Will you please read <a href="https://ouhscbbmc.github.io/redcap-manual-v1/trouble/productionchanges.html#sec-trouble-productionchanges-deletemcoption">this section</a>, and respond with your intended goal?</p>
+</div>
+</div>
 
 
 </section>

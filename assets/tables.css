@@ -10,3 +10,12 @@ caption {
   text-align: left;
   caption-side: left;
 }
+
+.table-narrow table {
+  width: auto;
+}
+
+.table-narrow th,
+.table-narrow td {
+  padding: 0.25rem 1rem;   /* top/bottom, left/right */
+}
