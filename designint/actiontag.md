@@ -144,8 +144,10 @@ Then we click on the Action Tags/Field Annotation box to open the Logic Editor, 
 >
 > (Official definition from REDCap 17.6.6.)
 
-Where [`@MAXCHECKED`](sec-designint-action-common-maxchecked) limits the selections for a checkbox,
-`@MAXCHOICE` limits the selections for a choice within a radio button or drop-down variable.
+`@MAXCHOICE` and `@MAXCHECKED` sound very similar, but the way they slice the dataset is different.
+Whereas [`@MAXCHECKED`](sec-designint-action-common-maxchecked) limits the selected checkboxes _within a single respondent_,
+`@MAXCHOICE` limits the selections for a choice within a radio button or drop-down variable
+_across all respondents_.
 
 ### `@HIDDEN` {#sec-designint-action-common-hidden}
 
