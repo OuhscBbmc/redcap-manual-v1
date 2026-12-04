@@ -87,6 +87,17 @@ _If the server admin asks you about this issue..._ :
 In your response email, be clear that the large volume of records
 are in fact test records that should be discarded.
 
+::: {.callout-note appearance="simple"}
+
+## Likely email from the Server Admin {#sec-trouble-productionchanges-deleterecords-email}
+
+Hi, I just reviewed your submission to move the REDCap project {your-project-pid}
+from "development" to "production" mode, while deleting all existing records
+
+Will you please read [this section](https://ouhscbbmc.github.io/redcap-manual-v1/trouble/productionchanges.html#sec-trouble-productionchanges-deleterecords),
+and confirm all the existing records are in fact test records that do not contain actual data?
+:::
+
 ## Deleting a variable {#sec-trouble-productionchanges-deletevariable}
 
 ### Background  {.unnumbered}
@@ -114,6 +125,17 @@ _If the server admin asks you about this issue..._ :<br>
 In your response email, be clear that you really want the variable's data erased forever.
 And explain why it's not adequate merely to conceal the variable from the user.
 
+::: {.callout-note appearance="simple"}
+
+## Likely email from the Server Admin {#sec-trouble-productionchanges-deletevariable-email}
+
+Hi, I just reviewed your submission that involves deleting the `{your-deleted-variable}` variable.
+If you delete this variable,
+you'll also be deleting the data for the previous respondents whom have answered it.
+
+Will you please read [this section](https://ouhscbbmc.github.io/redcap-manual-v1/trouble/productionchanges.html#sec-trouble-productionchanges-deletevariable), and see if `@HIDDEN` is a better solution?
+:::
+
 ## Deleting a multiple choice option {#sec-trouble-productionchanges-deletemcoption}
 
 ### Background  {.unnumbered}
@@ -134,6 +156,18 @@ Read about its uses in @sec-designint-action-common-hidechoice.
 _If the server admin asks you about this issue..._ :<br>
 In your response email, be clear that you really want the variable option's data erased forever.
 And explain why it's not adequate to merely conceal the choice from the user.
+
+::: {.callout-note appearance="simple"}
+
+## Likely email from the Server Admin {#sec-trouble-productionchanges-deletemcoption-email}
+
+Hi, I just reviewed your submission that involves deleting "{your-deleted-entry}"
+choice from the `{relevant-variable}` variable.
+If you delete this choice,
+you'll also be deleting the data for the previous respondents whom have selected it.
+
+Will you please read [this section](https://ouhscbbmc.github.io/redcap-manual-v1/trouble/productionchanges.html#sec-trouble-productionchanges-deletemcoption), and see if `@HIDECHOICE` is a better solution?
+:::
 
 ## Rewording a multiple choice option {#sec-trouble-productionchanges-rewordmcoption}
 
