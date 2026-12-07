@@ -172,6 +172,8 @@ you'll also be deleting the data for the previous respondents whom have selected
 Will you please read [this section in our REDCap
 manual](https://ouhscbbmc.github.io/redcap-manual-v1/trouble/productionchanges.html#sec-trouble-productionchanges-deletemcoption),
 and see if `@HIDECHOICE` is a better solution?
+
+{We also typically include a screenshot of the list of deleted variables.}
 :::
 
 ## Rewording a multiple choice option {#sec-trouble-productionchanges-rewordmcoption}
@@ -213,6 +215,8 @@ from the after values (ie female).
 | 2           | female       | 2           | male         |
 
 : Bad change: it's UNdesirable for old "male" values to now reflect "female".
+
+{We also typically include a screenshot of the comparison between the old and new values.}
 :::
 
 ### Best Practices {.unnumbered}
@@ -254,4 +258,6 @@ because they share the code of "{1}".
 Will you please read [this
 section](https://ouhscbbmc.github.io/redcap-manual-v1/trouble/productionchanges.html#sec-trouble-productionchanges-deletemcoption),
 and respond with your intended goal?
+
+{We also typically include a screenshot of the comparison between the old and new values.}
 :::
