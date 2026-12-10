@@ -132,7 +132,7 @@ And explain why it's not adequate merely to conceal the variable from the user.
 
 Hi, I just reviewed your submission that involves deleting the `{your-deleted-variable}` variable.
 If you delete this variable,
-you'll also be deleting the data for the previous {#qq} respondents whom have answered it.
+you'll also be deleting the data for the previous {#qq} respondents who have answered it.
 
 Will you please read [this section in our REDCap
 manual](https://ouhscbbmc.github.io/redcap-manual-v1/trouble/productionchanges.html#sec-trouble-productionchanges-deletevariable),
@@ -167,7 +167,7 @@ And explain why it's not adequate to merely conceal the choice from the user.
 Hi, I just reviewed your submission that involves deleting "{your-deleted-entry}"
 choice from the `{relevant-variable}` variable.
 If you delete this choice,
-you'll also be deleting the data for the previous respondents whom have selected it.
+you'll also be deleting the data for the previous respondents who have selected it.
 
 Will you please read [this section in our REDCap
 manual](https://ouhscbbmc.github.io/redcap-manual-v1/trouble/productionchanges.html#sec-trouble-productionchanges-deletemcoption),
