@@ -51,9 +51,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-fe12beab193590c519dfd75f447fa929.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-01c3b646d8992bdb90590e822b242aa5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-fe12beab193590c519dfd75f447fa929.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-a7bd296a147bee76b42e02db63e0ba7e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-5eae8aa5520686fb5fda0b12cb75d977.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-a7bd296a147bee76b42e02db63e0ba7e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -699,7 +699,7 @@ gtag('config', 'G-H3G33LRV8Y', { 'anonymize_ip': true});
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Hi, I just reviewed your submission that involves deleting the <code>{your-deleted-variable}</code> variable. If you delete this variable, you’ll also be deleting the data for the previous {#qq} respondents whom have answered it.</p>
+<p>Hi, I just reviewed your submission that involves deleting the <code>{your-deleted-variable}</code> variable. If you delete this variable, you’ll also be deleting the data for the previous {#qq} respondents who have answered it.</p>
 <p>Will you please read <a href="https://ouhscbbmc.github.io/redcap-manual-v1/trouble/productionchanges.html#sec-trouble-productionchanges-deletevariable">this section in our REDCap manual</a>, and see if <code>@HIDDEN</code> is a better solution?</p>
 </div>
 </div>
@@ -729,8 +729,9 @@ gtag('config', 'G-H3G33LRV8Y', { 'anonymize_ip': true});
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Hi, I just reviewed your submission that involves deleting “{your-deleted-entry}” choice from the <code>{relevant-variable}</code> variable. If you delete this choice, you’ll also be deleting the data for the previous respondents whom have selected it.</p>
+<p>Hi, I just reviewed your submission that involves deleting “{your-deleted-entry}” choice from the <code>{relevant-variable}</code> variable. If you delete this choice, you’ll also be deleting the data for the previous respondents who have selected it.</p>
 <p>Will you please read <a href="https://ouhscbbmc.github.io/redcap-manual-v1/trouble/productionchanges.html#sec-trouble-productionchanges-deletemcoption">this section in our REDCap manual</a>, and see if <code>@HIDECHOICE</code> is a better solution?</p>
+<p>{We also typically include a screenshot of the list of deleted variables.}</p>
 </div>
 </div>
 </section>
@@ -795,6 +796,7 @@ gtag('config', 'G-H3G33LRV8Y', { 'anonymize_ip': true});
 </tr>
 </tbody>
 </table>
+<p>{We also typically include a screenshot of the comparison between the old and new values.}</p>
 </div>
 </section>
 <section id="best-practices-2" class="level3 unnumbered">
@@ -841,6 +843,7 @@ gtag('config', 'G-H3G33LRV8Y', { 'anonymize_ip': true});
 <p>Hi, I just reviewed your submission that involves altering the choices in the <code>{relevant-variable}</code> variable.</p>
 <p>I’m reluctant to approve your changes, because all the existing records with the old label would point to the new label, and it would nearly impossible to later determine which was the intended label. For example, all {#qq} records that say “{male}” would now incorrectly reflect “{female}”, because they share the code of “{1}”.</p>
 <p>Will you please read <a href="https://ouhscbbmc.github.io/redcap-manual-v1/trouble/productionchanges.html#sec-trouble-productionchanges-deletemcoption">this section</a>, and respond with your intended goal?</p>
+<p>{We also typically include a screenshot of the comparison between the old and new values.}</p>
 </div>
 </div>
 
