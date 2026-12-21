@@ -358,6 +358,6 @@ check that the basic FHIR operations are performing as you expect.
 
 ## Additional Chapter Details
 
-This chapter was started in March 2026.
+This chapter was started in December 2026.
 If you have suggested modifications or additions, please see [How to Contribute](../index.qmd#sec-welcome-contribute) on the book's welcome page.
 :::
