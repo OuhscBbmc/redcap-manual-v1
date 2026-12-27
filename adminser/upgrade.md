@@ -121,7 +121,7 @@ the database server and the web server.
 For cost and performance considerations,
 we typically retain only the most recent snapshot of each server.
 
-### Download
+### Download New Version from Community
 
 Log into the REDCap Community site and download the latest version.
 Make sure you select the correct value among these three dimensions:

@@ -31,6 +31,29 @@ If you have suggested modifications or additions, please see [How to Contribute]
 
 ## Preparation {#sec-adminser-upgradeem-prep}
 
+### Identify EMs to Update
+
+The Control Center offers two paths to enumerate the EMs that need to be updated.
+The first is the Control Center Home.
+The second is the "External Modules - Module Manager",
+near the bottom of the Control Center's left-hand panel.
+Click the red "View Updates" button to expand the list of
+EMs that are running old versions.
+
+### Download New Version from GitHub
+
+In the REDCap console entry for the EM, click its gray "Release Notes" button.
+This will take you to the EM's latest Release Version on GitHub.
+Read the notes and see if anything might require further investigation for your environment.
+Download the zip file to the client machine.
+
+### Transfer file
+
+Transfer the zipped file from your client machine to the web server,
+using a tool like [WinSCP](https://winscp.net/).
+For this scenario, say it's transferred to the "Downloads/upgrades/ems" directory
+of the user's home directory.
+
 ::: {.callout-note appearance="simple"}
 
 ## Additional Chapter Details
