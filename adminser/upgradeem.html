@@ -547,7 +547,12 @@ gtag('config', 'G-H3G33LRV8Y', { 'anonymize_ip': true});
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#sec-adminser-upgradeem-prep" id="toc-sec-adminser-upgradeem-prep" class="nav-link active" data-scroll-target="#sec-adminser-upgradeem-prep"><span class="header-section-number">18.1</span> Preparation</a></li>
+  <li><a href="#sec-adminser-upgradeem-prep" id="toc-sec-adminser-upgradeem-prep" class="nav-link active" data-scroll-target="#sec-adminser-upgradeem-prep"><span class="header-section-number">18.1</span> Preparation</a>
+  <ul class="collapse">
+  <li><a href="#identify-ems-to-update" id="toc-identify-ems-to-update" class="nav-link" data-scroll-target="#identify-ems-to-update"><span class="header-section-number">18.1.1</span> Identify EMs to Update</a></li>
+  <li><a href="#download-new-version-from-github" id="toc-download-new-version-from-github" class="nav-link" data-scroll-target="#download-new-version-from-github"><span class="header-section-number">18.1.2</span> Download New Version from GitHub</a></li>
+  <li><a href="#transfer-file" id="toc-transfer-file" class="nav-link" data-scroll-target="#transfer-file"><span class="header-section-number">18.1.3</span> Transfer file</a></li>
+  </ul></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/OuhscBbmc/redcap-manual-v1/edit/main/adminser/upgradeem.md" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/OuhscBbmc/redcap-manual-v1/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li><li><a href="https://github.com/OuhscBbmc/redcap-manual-v1/blob/main/adminser/upgradeem.md" class="toc-action"><i class="bi empty"></i>View source</a></li></ul></div></nav>
     </div>
@@ -612,6 +617,17 @@ gtag('config', 'G-H3G33LRV8Y', { 'anonymize_ip': true});
 </div>
 <section id="sec-adminser-upgradeem-prep" class="level2" data-number="18.1">
 <h2 data-number="18.1" class="anchored" data-anchor-id="sec-adminser-upgradeem-prep"><span class="header-section-number">18.1</span> Preparation</h2>
+<section id="identify-ems-to-update" class="level3" data-number="18.1.1">
+<h3 data-number="18.1.1" class="anchored" data-anchor-id="identify-ems-to-update"><span class="header-section-number">18.1.1</span> Identify EMs to Update</h3>
+<p>The Control Center offers two paths to enumerate the EMs that need to be updated. The first is the Control Center Home. The second is the “External Modules - Module Manager”, near the bottom of the Control Center’s left-hand panel. Click the red “View Updates” button to expand the list of EMs that are running old versions.</p>
+</section>
+<section id="download-new-version-from-github" class="level3" data-number="18.1.2">
+<h3 data-number="18.1.2" class="anchored" data-anchor-id="download-new-version-from-github"><span class="header-section-number">18.1.2</span> Download New Version from GitHub</h3>
+<p>In the REDCap console entry for the EM, click its gray “Release Notes” button. This will take you to the EM’s latest Release Version on GitHub. Read the notes and see if anything might require further investigation for your environment. Download the zip file to the client machine.</p>
+</section>
+<section id="transfer-file" class="level3" data-number="18.1.3">
+<h3 data-number="18.1.3" class="anchored" data-anchor-id="transfer-file"><span class="header-section-number">18.1.3</span> Transfer file</h3>
+<p>Transfer the zipped file from your client machine to the web server, using a tool like <a href="https://winscp.net/">WinSCP</a>. For this scenario, say it’s transferred to the “Downloads/upgrades/ems” directory of the user’s home directory.</p>
 <div class="callout callout-style-simple callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -627,6 +643,7 @@ gtag('config', 'G-H3G33LRV8Y', { 'anonymize_ip': true});
 </div>
 
 
+</section>
 </section>
 
 </main> <!-- /main -->
