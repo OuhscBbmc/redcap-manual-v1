@@ -15,21 +15,21 @@ name_new="${name_new%_*}_v${name_new##*_}"   # insert "v" before the version
 echo Renaming: ["$name_original"] to ["$name_new"]
 
 # Verify the file exists
-if [[ ! -f "${name_zip}.ziiiip" ]]; then
-  echo "Error: '${name_zip}.zip' not found in $(pwd)" >&2
+if [[ ! -f "${name_original}.zip" ]]; then
+  echo "Error: '${name_original}.zip' not found in $(pwd)" >&2
   echo "Terminal session will close in 10 seconds."
   sleep 10
   exit 1
 fi
 
 # Unzip the file into a directory.
-unzip "${name_zip}.zip"
+unzip "${name_original}.zip"
 
 # Rename the directory to fit REDCap expectations.
-mv "$name_zip" "$name_em"
+mv "$name_original" "$name_new"
 
 # Move to the module directory
-sudo mv "$name_em" $web_redcap_modules_dir/"$name_em"
+sudo mv "$name_new" $web_redcap_modules_dir/"$name_new"
 
 # Verify it was moved to the correct location.
 # cd /var/www/html/redcap/modules
