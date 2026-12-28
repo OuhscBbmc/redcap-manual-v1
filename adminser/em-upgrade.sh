@@ -1,9 +1,7 @@
 #!/bin/bash
 
-# Do NOT include the zip file extension
-
 # Define constants for your EM & environment
-name_original="AddValidationTypes-1.2.2"
+name_original="AddValidationTypes-1.2.2" # Do NOT include the zip file extension
 # web_redcap_modules_dir="/var/www/html/modules"
 web_redcap_modules_dir="$HOME/Downloads/upgrades/em/modules"
 staging_dir="$HOME/Downloads/upgrades/em"
@@ -15,6 +13,14 @@ name_new="$(sed -E 's/([A-Z]+)([A-Z][a-z])/\1_\2/g; s/([a-z0-9])([A-Z])/\1_\2/g'
 name_new="${name_new,,}"                     # convert to lowercase
 name_new="${name_new%_*}_v${name_new##*_}"   # insert "v" before the version
 echo Renaming: ["$name_original"] to ["$name_new"]
+
+# Verify the file exists
+if [[ ! -f "${name_zip}.ziiiip" ]]; then
+  echo "Error: '${name_zip}.zip' not found in $(pwd)" >&2
+  echo "Terminal session will close in 10 seconds."
+  sleep 10
+  exit 1
+fi
 
 # Unzip the file into a directory.
 unzip "${name_zip}.zip"
