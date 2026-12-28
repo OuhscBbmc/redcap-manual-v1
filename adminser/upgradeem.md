@@ -54,6 +54,46 @@ using a tool like [WinSCP](https://winscp.net/).
 For this scenario, say it's transferred to the "Downloads/upgrades/ems" directory
 of the user's home directory.
 
+### Update Web Server
+
+Upgrade the PHP code residing on the web server,
+so log into the web server.
+
+Decompress the files and
+move them to the appropriate REDCap folder
+where they are visible and available to users.
+
+On a Linux distribution like RHEL, the code is:
+
+```bash
+# Do NOT include the zip file extension
+name_original="AddValidationTypes-1.2.2"
+cd ~/Downloads/upgrades/em
+
+name_new="${name_original//-/_}"                 # replace all dashes with underscores
+name_new="$(sed -E 's/([A-Z]+)([A-Z][a-z])/\1_\2/g; s/([a-z0-9])([A-Z])/\1_\2/g' <<< "$name_new")"  # split CamelCase words
+name_new="${name_new,,}"                    # convert to lowercase
+name_new="${name_new%_*}_v${name_new##*_}"   # insert "v" before the version
+
+echo Renaming: ["$name_original"] to ["$name_new"]
+
+# Unzip the file into a directory.
+unzip "${name_zip}.zip"
+
+# Rename the directory to fit REDCap expectations.
+mv "$name_zip" "$name_em"
+
+# Move to the module directory
+sudo mv "$name_em" ~/Downloads/modules/"$name_em"
+
+# Verify it was moved to the correct location.
+cd ~/Downloads/modules/
+# cd /var/www/html/redcap/modules
+
+# Should see the new directory, as well as the existing one
+ls -a
+```
+
 ::: {.callout-note appearance="simple"}
 
 ## Additional Chapter Details
