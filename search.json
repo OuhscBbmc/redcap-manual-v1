@@ -946,7 +946,7 @@
     "href": "adminser/em.html#troubleshooting",
     "title": "18  External Module Management",
     "section": "18.3 Troubleshooting",
-    "text": "18.3 Troubleshooting\n\n18.3.1 Naming Problems\n\n\n\n\n\n\nNoteAdditional Chapter Details\n\n\n\nThis chapter was last edited in December 2026. If you have suggested modifications or additions, please see How to Contribute on the book’s welcome page.",
+    "text": "18.3 Troubleshooting\n\n18.3.1 Naming Problems\nThe zip file download from the “Releases” page of the EM repo, typically doesn’t match REDCap’s desired naming convention. The script above tries to standardize the format programmatically by\n\nreplacing dashes with underscores,\nconverting PascalCase and CamelCase to snake_case, and\ninserting a “v” before the semantic version number.\n\nIf you need to manually specify the eventual name, just directly set the value of name_new before the line that starts with echo Renaming.\n\n\n\n\n\n\nNoteAdditional Chapter Details\n\n\n\nThis chapter was last edited in December 2026. If you have suggested modifications or additions, please see How to Contribute on the book’s welcome page.",
     "crumbs": [
       "Server Admin",
       "<span class='chapter-number'>18</span>  <span class='chapter-title'>External Module Management</span>"
@@ -957,7 +957,7 @@
     "href": "adminser/em.html#footnotes",
     "title": "18  External Module Management",
     "section": "",
-    "text": "This threat is prettys small, because as Greg Neils and others have said, almost always you can go back to the EM’s repository to download and install a previous version.↩︎",
+    "text": "This threat is small, because as Greg Neils and others have said, almost always you can go back to the EM’s repository to download and install a previous version.↩︎",
     "crumbs": [
       "Server Admin",
       "<span class='chapter-number'>18</span>  <span class='chapter-title'>External Module Management</span>"
