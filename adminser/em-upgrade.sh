@@ -3,7 +3,7 @@ sudo -v
 
 # Define constants for your EM & environment
 # name_original="AddValidationTypes-1.2.2" # Do NOT include the zip file extension
-name_original="redcap-instance-select-2.0.4" # Do NOTls include the zip file extension
+name_original="redcap-auto-save-value-2.0.4" # Do NOTls include the zip file extension
 web_redcap_modules_dir="/var/www/html/redcap/modules"
 # web_redcap_modules_dir="$HOME/Downloads/upgrades/em/modules"
 staging_dir="$HOME/Downloads/upgrades/ems"
@@ -12,10 +12,11 @@ owner_group="root:apache"      # RHEL web server
 
 # Rename to fit REDCap expectations
 cd $staging_dir
-name_new="${name_original//-/_}"                 # replace all dashes with underscores
+name_new="${name_original//-/_}"             # replace all dashes with underscores
 name_new="$(sed -E 's/([A-Z]+)([A-Z][a-z])/\1_\2/g; s/([a-z0-9])([A-Z])/\1_\2/g' <<< "$name_new")"  # split CamelCase words
 name_new="${name_new,,}"                     # convert to lowercase
 name_new="${name_new%_*}_v${name_new##*_}"   # insert "v" before the version
+name_new="${name_new#redcap_}"               # replace all dashes with underscores
 echo Renaming: ["$name_original"] to ["$name_new"]
 
 # Verify the downloaded zip file exists
