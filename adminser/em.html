@@ -8,7 +8,7 @@
 
 <meta name="author" content="Will Beasley">
 
-<title>18&nbsp; Upgrade External Modules – REDCap Manual for OU</title>
+<title>18&nbsp; External Module Management – REDCap Manual for OU</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -129,7 +129,7 @@ gtag('config', 'G-H3G33LRV8Y', { 'anonymize_ip': true});
 
 <link rel="stylesheet" href="../assets/font-awesome.css">
 <link rel="stylesheet" href="../assets/tables.css">
-<meta name="citation_title" content="Upgrade External Modules">
+<meta name="citation_title" content="External Module Management">
 <meta name="citation_abstract" content="Keep your server's EMs updated with the newest features and security fixes.
 ">
 <meta name="citation_author" content="Will Beasley">
@@ -315,7 +315,7 @@ gtag('config', 'G-H3G33LRV8Y', { 'anonymize_ip': true});
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../adminser/security.html">Server Admin</a></li><li class="breadcrumb-item"><a href="../adminser/upgradeem.html"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Upgrade External Modules</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../adminser/security.html">Server Admin</a></li><li class="breadcrumb-item"><a href="../adminser/em.html"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">External Module Management</span></a></li></ol></nav>
         <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
@@ -526,8 +526,8 @@ gtag('config', 'G-H3G33LRV8Y', { 'anonymize_ip': true});
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../adminser/upgradeem.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Upgrade External Modules</span></span></a>
+  <a href="../adminser/em.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">External Module Management</span></span></a>
   </div>
 </li>
       </ul>
@@ -582,23 +582,28 @@ gtag('config', 'G-H3G33LRV8Y', { 'anonymize_ip': true});
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#sec-adminser-upgradeem-prep" id="toc-sec-adminser-upgradeem-prep" class="nav-link active" data-scroll-target="#sec-adminser-upgradeem-prep"><span class="header-section-number">18.1</span> Preparation</a>
+  <li><a href="#sec-adminser-em-prep" id="toc-sec-adminser-em-prep" class="nav-link active" data-scroll-target="#sec-adminser-em-prep"><span class="header-section-number">18.1</span> Installation/Upgrade</a>
   <ul class="collapse">
-  <li><a href="#identify-ems-to-update" id="toc-identify-ems-to-update" class="nav-link" data-scroll-target="#identify-ems-to-update"><span class="header-section-number">18.1.1</span> Identify EMs to Update</a></li>
+  <li><a href="#identify-an-em-to-install-or-update" id="toc-identify-an-em-to-install-or-update" class="nav-link" data-scroll-target="#identify-an-em-to-install-or-update"><span class="header-section-number">18.1.1</span> Identify an EM to Install or Update</a></li>
   <li><a href="#download-new-version-from-github" id="toc-download-new-version-from-github" class="nav-link" data-scroll-target="#download-new-version-from-github"><span class="header-section-number">18.1.2</span> Download New Version from GitHub</a></li>
   <li><a href="#transfer-file" id="toc-transfer-file" class="nav-link" data-scroll-target="#transfer-file"><span class="header-section-number">18.1.3</span> Transfer file</a></li>
   <li><a href="#update-web-server" id="toc-update-web-server" class="nav-link" data-scroll-target="#update-web-server"><span class="header-section-number">18.1.4</span> Update Web Server</a></li>
+  <li><a href="#select-version-in-control-center" id="toc-select-version-in-control-center" class="nav-link" data-scroll-target="#select-version-in-control-center"><span class="header-section-number">18.1.5</span> Select Version in Control Center</a></li>
+  </ul></li>
+  <li><a href="#troubleshooting" id="toc-troubleshooting" class="nav-link" data-scroll-target="#troubleshooting"><span class="header-section-number">18.2</span> Troubleshooting</a>
+  <ul class="collapse">
+  <li><a href="#naming-problems" id="toc-naming-problems" class="nav-link" data-scroll-target="#naming-problems"><span class="header-section-number">18.2.1</span> Naming Problems</a></li>
   </ul></li>
   </ul>
-<div class="toc-actions"><ul><li><a href="https://github.com/OuhscBbmc/redcap-manual-v1/edit/main/adminser/upgradeem.md" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/OuhscBbmc/redcap-manual-v1/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li><li><a href="https://github.com/OuhscBbmc/redcap-manual-v1/blob/main/adminser/upgradeem.md" class="toc-action"><i class="bi empty"></i>View source</a></li></ul></div></nav>
+<div class="toc-actions"><ul><li><a href="https://github.com/OuhscBbmc/redcap-manual-v1/edit/main/adminser/em.md" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/OuhscBbmc/redcap-manual-v1/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li><li><a href="https://github.com/OuhscBbmc/redcap-manual-v1/blob/main/adminser/em.md" class="toc-action"><i class="bi empty"></i>View source</a></li></ul></div></nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content" tabindex="-1">
 
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../adminser/security.html">Server Admin</a></li><li class="breadcrumb-item"><a href="../adminser/upgradeem.html"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Upgrade External Modules</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../adminser/security.html">Server Admin</a></li><li class="breadcrumb-item"><a href="../adminser/em.html"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">External Module Management</span></a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title"><span id="sec-adminser-upgradeem" class="quarto-section-identifier"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Upgrade External Modules</span></span></h1>
+<h1 class="title"><span id="sec-adminser-em" class="quarto-section-identifier"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">External Module Management</span></span></h1>
 </div>
 
 
@@ -651,11 +656,19 @@ gtag('config', 'G-H3G33LRV8Y', { 'anonymize_ip': true});
 <p>If you have suggested modifications or additions, please see <a href="../index.html#sec-welcome-contribute">How to Contribute</a> on the book’s welcome page.</p>
 </div>
 </div>
-<section id="sec-adminser-upgradeem-prep" class="level2" data-number="18.1">
-<h2 data-number="18.1" class="anchored" data-anchor-id="sec-adminser-upgradeem-prep"><span class="header-section-number">18.1</span> Preparation</h2>
-<section id="identify-ems-to-update" class="level3" data-number="18.1.1">
-<h3 data-number="18.1.1" class="anchored" data-anchor-id="identify-ems-to-update"><span class="header-section-number">18.1.1</span> Identify EMs to Update</h3>
+<section id="sec-adminser-em-prep" class="level2" data-number="18.1">
+<h2 data-number="18.1" class="anchored" data-anchor-id="sec-adminser-em-prep"><span class="header-section-number">18.1</span> Installation/Upgrade</h2>
+<p>The process to install an External Module (EM) is fairly similar to the process to upgrade.</p>
+<section id="identify-an-em-to-install-or-update" class="level3" data-number="18.1.1">
+<h3 data-number="18.1.1" class="anchored" data-anchor-id="identify-an-em-to-install-or-update"><span class="header-section-number">18.1.1</span> Identify an EM to Install or Update</h3>
+<section id="install" class="level4" data-number="18.1.1.1">
+<h4 data-number="18.1.1.1" class="anchored" data-anchor-id="install"><span class="header-section-number">18.1.1.1</span> Install</h4>
+<p>The need for an EM typically arises because it provides a solution. You can find candidates in <a href="https://redcap.vumc.org/community">Community</a> posts and the <a href="https://redcap.vumc.org/consortium/modules/index.php">REDCap Repo of External Modules</a>.</p>
+</section>
+<section id="update" class="level4" data-number="18.1.1.2">
+<h4 data-number="18.1.1.2" class="anchored" data-anchor-id="update"><span class="header-section-number">18.1.1.2</span> Update</h4>
 <p>The Control Center offers two paths to enumerate the EMs that need to be updated. The first is the Control Center Home. The second is the “External Modules - Module Manager”, near the bottom of the Control Center’s left-hand panel. Click the red “View Updates” button to expand the list of EMs that are running old versions.</p>
+</section>
 </section>
 <section id="download-new-version-from-github" class="level3" data-number="18.1.2">
 <h3 data-number="18.1.2" class="anchored" data-anchor-id="download-new-version-from-github"><span class="header-section-number">18.1.2</span> Download New Version from GitHub</h3>
@@ -667,7 +680,7 @@ gtag('config', 'G-H3G33LRV8Y', { 'anonymize_ip': true});
 </section>
 <section id="update-web-server" class="level3" data-number="18.1.4">
 <h3 data-number="18.1.4" class="anchored" data-anchor-id="update-web-server"><span class="header-section-number">18.1.4</span> Update Web Server</h3>
-<p>Upgrade the PHP code residing on the web server, so log into the web server.</p>
+<p>Upgrade the EM code residing on the web server, so log into the web server.</p>
 <p>Decompress the files and move them to the appropriate REDCap folder where they are visible and available to users.</p>
 <p>On a Linux distribution like RHEL, the code is:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co">#!/bin/bash</span></span>
@@ -739,6 +752,17 @@ gtag('config', 'G-H3G33LRV8Y', { 'anonymize_ip': true});
 <span id="cb1-67"><a href="#cb1-67" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-68"><a href="#cb1-68" aria-hidden="true" tabindex="-1"></a><span class="co"># Clean up on dev machine:</span></span>
 <span id="cb1-69"><a href="#cb1-69" aria-hidden="true" tabindex="-1"></a><span class="co"># sudo rm -rf "$to_module_dir"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="select-version-in-control-center" class="level3" data-number="18.1.5">
+<h3 data-number="18.1.5" class="anchored" data-anchor-id="select-version-in-control-center"><span class="header-section-number">18.1.5</span> Select Version in Control Center</h3>
+<p>In the “External Modules - Module Manager” page of the Control Center, click the green “Enable a module” and find the EM’s corresponding entry.</p>
+<p>New entries will say “(Not enabled)”, while existing entries to updated will show the version like “(Current version: v2.0.1)”. Choose the most recent version from the dropdown, then click the green “Enable” button (visible for new EMs) or the green “Change Version” button (visible for existing EMs).</p>
+</section>
+</section>
+<section id="troubleshooting" class="level2" data-number="18.2">
+<h2 data-number="18.2" class="anchored" data-anchor-id="troubleshooting"><span class="header-section-number">18.2</span> Troubleshooting</h2>
+<section id="naming-problems" class="level3" data-number="18.2.1">
+<h3 data-number="18.2.1" class="anchored" data-anchor-id="naming-problems"><span class="header-section-number">18.2.1</span> Naming Problems</h3>
 <div class="callout callout-style-simple callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -1326,7 +1350,7 @@ gtag('config', 'G-H3G33LRV8Y', { 'anonymize_ip': true});
 </div>   
     <div class="nav-footer-center">
       &nbsp;
-    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/OuhscBbmc/redcap-manual-v1/edit/main/adminser/upgradeem.md" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/OuhscBbmc/redcap-manual-v1/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li><li><a href="https://github.com/OuhscBbmc/redcap-manual-v1/blob/main/adminser/upgradeem.md" class="toc-action"><i class="bi empty"></i>View source</a></li></ul></div></div>
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/OuhscBbmc/redcap-manual-v1/edit/main/adminser/em.md" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/OuhscBbmc/redcap-manual-v1/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li><li><a href="https://github.com/OuhscBbmc/redcap-manual-v1/blob/main/adminser/em.md" class="toc-action"><i class="bi empty"></i>View source</a></li></ul></div></div>
     <div class="nav-footer-right">
 <p>Part of <a href="https://ouhsc.edu/">OU Health Campus</a>.</p>
 </div>
