@@ -17,6 +17,7 @@ name_new="$(sed -E 's/([A-Z]+)([A-Z][a-z])/\1_\2/g; s/([a-z0-9])([A-Z])/\1_\2/g'
 name_new="${name_new,,}"                     # convert to lowercase
 name_new="${name_new%_*}_v${name_new##*_}"   # insert "v" before the version
 name_new="${name_new#redcap_}"               # replace all dashes with underscores
+# name_new="manually_entered_name_v1.2.3"    # uncomment this line to set the new name non-programmatically
 echo Renaming: ["$name_original"] to ["$name_new"]
 
 # Verify the downloaded zip file exists

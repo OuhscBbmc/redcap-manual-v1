@@ -110,7 +110,7 @@ consider pursuing the following steps.
 1. Identify the projects still using the EM,
    by clicking the gray "View Usage" button.
 1. Notify those projects' admins that it eventually will be not be available.
-   Work with them to arrive at a reasonble timeline.
+   Work with them to arrive at a reasonable timeline.
    (Let's say it will take them three weeks to safely adopt another approach.)
 1. _Disable_ the EM after three weeks.
 1. _Delete_ them EM after another few weeks.
@@ -120,7 +120,7 @@ consider pursuing the following steps.
 ## Delete Immediately if Security Concerns Exist
 
 Feel empowered to abandon this slow-moving transition
-if there is reason to suspect the EM is presents a security vulernability.
+if there is reason to suspect the EM is presents a security vulnerability.
 
 Both the PHP code of the EM,
 and any dependent packages should be considered.
@@ -140,7 +140,7 @@ If an EM is no longer being used, strongly consider disabling it.
 To delete the EM:
 
 1. Disable it, as described in the previous section.
-   Otherwise, it will undelete itself.
+   Otherwise, it will un-delete itself.
 
 1. Check you have the correct folder by
 
@@ -157,7 +157,7 @@ To delete the EM:
    sudo rm -rf add_validation_types_v1.2.2/
    ```
 
-   If you are concered about removing it forever[^reinstall-em],
+   If you are concerned about removing it forever[^reinstall-em],
    consider moving it to another directory that's not accessible to the webserver, like
 
    ```bash
@@ -177,6 +177,13 @@ To delete the EM:
 
 The zip file download from the "Releases" page of the EM repo,
 typically doesn't match REDCap's desired naming convention.
+The script above tries to standardize the format programmatically in a few ways.
+
+If it doesn't fit your desired name, then uncomment the following line in the script,
+and set it to the desired value: `name_new="manually_entered_name_v1.2.3"`
+
+#### Snake Case and "v"
+
 The script above tries to standardize the format programmatically by
 
 1. replacing dashes with underscores,
@@ -186,6 +193,27 @@ The script above tries to standardize the format programmatically by
 If you need to manually specify the eventual name,
 just directly set the value of `name_new`
 before the line that starts with `echo Renaming`.
+
+#### Removing Leading "redcap" in Name
+
+The script also standardizes the programmatically by removing "redcap_"
+from the beginning of the name.
+It won't cause an error (like dashes will cause an error),
+but it seems like a lot of EMs will start with "redcap" in the name on the GitHub releases page,
+but drop it for the name.
+This script tries to keep things more consistent.
+
+Note that this eventual directory name is _not_ what is seen in the REDCap Control Center.
+That name is controlled by the `name` entry in its config.json file,
+which is found in the root directory of each EM.
+
+{Can someone please double-check this section especially?}
+
+## Resources
+
+1. [Daniel Laxar](https://dhps.lbg.ac.at/team/daniel-laxar/?lang=en)'s Community post [217253](https://redcap.vumc.org/community/post.php?id=217253)
+1. [Greg Neil](https://www.linkedin.com/in/greg-neils/)'s script [attached](https://redcap.vumc.org/community/post.php?id=217253&comment=281939) in a comment of
+   Community post [217253](https://redcap.vumc.org/community/post.php?id=217253).
 
 ::: {.callout-note appearance="simple"}
 
