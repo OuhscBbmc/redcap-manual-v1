@@ -109,7 +109,7 @@ and verify things operate correctly
 to minimize the chance the research will be disrupted
 when you upgrade the production instance.
 
-## Steps
+## Upgrade Steps
 
 ### Snapshot VM {#sec-adminser-snapshot}
 
@@ -265,94 +265,103 @@ For example, if some features or fixes involve the
 Clinical Data Interoperability Services (CDIS),
 check that the basic FHIR operations are performing as you expect.
 
-### Clean Up
+## Clean Up
 
-1. Delete Previous Versions
+After the instance is upgraded and stable,
+take time to delete old versions of REDCap,
+and update the supporting stack (eg, PHP, the OS, and related packages).
 
-    ```bash
-    # Be very careful that you specify the *previous/old* version correctly.
-    sudo rm -rf /var/www/html/redcap/redcap_v12.1.2
-    ```
+### Delete Previous Versions
 
-    Alternatively, create a directory to contain old versions[^not-gio],
-    such as `mkdir ~/old-versions`.
-    Then move the old version of REDCap to that directory:
+```bash
+# Be very careful that you specify the *previous/old* version correctly.
+sudo rm -rf /var/www/html/redcap/redcap_v12.1.2
+```
 
-    ```bash
-    sudo mv redcap_v12.1.2/ ~/old-versions
-    ```
+Alternatively, create a directory to contain old versions[^not-gio],
+such as `mkdir ~/old-versions`.
+Then move the old version of REDCap to that directory:
 
-    Periodically, clean out that directory,
-    because each version consumes around 200MB of disk space.
+```bash
+sudo mv redcap_v12.1.2/ ~/old-versions
+```
 
-    [^not-gio]:
-      A bash utility like `gio trash` works only on mounts that have a trash folder;
-      server paths like `/var/www/html` do not have a trash folder.
+Periodically, clean out that directory,
+because each version consumes around 200MB of disk space.
 
-1. Update OS and packages
+[^not-gio]:
+  A bash utility like `gio trash` works only on mounts that have a trash folder;
+  server paths like `/var/www/html` do not have a trash folder.
 
-   Upgrading REDCap may also be a good time to ensure that other layers of the software stack are up-to-date.
-   This includes things like MariaDB, PHP, and the OS.
+### Update OS and packages
 
-   1. Create the file
-      `/usr/local/sbin/update-and-reboot-if-required.sh`
-      with the following contents.
-      It updates OS files, and if necessary, reboots the server at 3am the next morning.
+Upgrading REDCap may also be a good time to ensure that other layers of the software stack are up-to-date.
+This includes things like MariaDB, PHP, and the OS.
 
-      ```bash
-      #!/bin/bash
-      # Cleans packages, upgrades the server, and schedules a reboot if needed.
+#### Create the Update Script
 
-      # Variable for reboot time
-      REBOOTTIME="3am tomorrow"
+Create the file
+`/usr/local/sbin/update-and-reboot-if-required.sh`
+with the following contents.
+It updates OS files, and if necessary, reboots the server at 3am the next morning.
 
-      # Cleaning up the files
-      echo "Cleaning files..."
-      sudo dnf clean all
+```bash
+#!/bin/bash
+# Cleans packages, upgrades the server, and schedules a reboot if needed.
 
-      # Doing the upgrade
-      echo "Upgrading..."
-      sudo dnf update -y
+# Variable for reboot time
+REBOOTTIME="3am tomorrow"
 
-      # Making sure atq is up and running.
-      echo "Scheduling a reboot, if needed..."
+# Cleaning up the files
+echo "Cleaning files..."
+sudo dnf clean all
 
-      # Logic check for rebooting, setting the exit code. Zero means no reboot required. Exit code 1 means required.
-      sudo dnf needs-restarting -r
-      NEEDSREBOOT=$(echo $?)
+# Doing the upgrade
+echo "Upgrading..."
+sudo dnf update -y
 
-      # If statement to check if reboot is required
-      if [[  $NEEDSREBOOT -eq 1  ]]; then
-              sudo systemctl enable --now atd
-          echo "INFO - Reboot is required!"
-          echo "sudo reboot" | at $REBOOTTIME
-      else
-          echo "INFO - Reboot is not required, moving on..."
-      fi
+# Making sure atq is up and running.
+echo "Scheduling a reboot, if needed..."
 
-      echo "All done!"
-      exit 0
-      ```
+# Logic check for rebooting, setting the exit code. Zero means no reboot required. Exit code 1 means required.
+sudo dnf needs-restarting -r
+NEEDSREBOOT=$(echo $?)
 
-   1. Run weekly, or after each REDCap upgrade.
+# If statement to check if reboot is required
+if [[  $NEEDSREBOOT -eq 1  ]]; then
+        sudo systemctl enable --now atd
+    echo "INFO - Reboot is required!"
+    echo "sudo reboot" | at $REBOOTTIME
+else
+    echo "INFO - Reboot is not required, moving on..."
+fi
 
-      ```bash
-      bash update-and-reboot-if-required.sh
+echo "All done!"
+exit 0
+```
 
-      # Close the terminal (which is useful if you're juggling multiple instances).
-      exit 0
-      ```
+#### Run the Update Script
 
-      If you happen to run this twice in the same day, it might create a second
-      [`at`](https://linux.die.net/man/1/at)
-      job to reboot.
-      ^[`at` is essentially a one-time cronjob.]
-      Avoid this, because the results can be unpredictable.
-      * If a reboot is _not_ scheduled, it's fine to run the script again.
-      * If a reboot is _already_ scheduled, but you want to update again, simply run `sudo dnf upgrade -y`.
-      * To check if two reboots are scheduled, execute [`atq`](https://linux.die.net/man/1/atq).
-        If two entries are present (say, '24' and '25'),
-        remove the last one like `atrm 25`.
+Run the script weekly, or after each REDCap upgrade.
+
+```bash
+bash update-and-reboot-if-required.sh
+
+# Close the terminal (which is useful if you're juggling multiple instances).
+exit 0
+```
+
+If you happen to run this twice in the same day, it might create a second
+[`at`](https://linux.die.net/man/1/at)
+job to reboot.
+^[`at` is essentially a one-time cronjob.]
+Avoid this, because the results can be unpredictable.
+
+* If a reboot is _not_ scheduled, it's fine to run the script again.
+* If a reboot is _already_ scheduled, but you want to update again, simply run `sudo dnf upgrade -y`.
+* To check if two reboots are scheduled, execute [`atq`](https://linux.die.net/man/1/atq).
+  If two entries are present (say, '24' and '25'),
+  remove the last one like `atrm 25`.
 
 ::: {.callout-note appearance="simple"}
 
