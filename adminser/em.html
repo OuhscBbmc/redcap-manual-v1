@@ -589,6 +589,7 @@ gtag('config', 'G-H3G33LRV8Y', { 'anonymize_ip': true});
   <li><a href="#transfer-file" id="toc-transfer-file" class="nav-link" data-scroll-target="#transfer-file"><span class="header-section-number">18.1.3</span> Transfer file</a></li>
   <li><a href="#update-web-server" id="toc-update-web-server" class="nav-link" data-scroll-target="#update-web-server"><span class="header-section-number">18.1.4</span> Update Web Server</a></li>
   <li><a href="#select-version-in-control-center" id="toc-select-version-in-control-center" class="nav-link" data-scroll-target="#select-version-in-control-center"><span class="header-section-number">18.1.5</span> Select Version in Control Center</a></li>
+  <li><a href="#double-check-em-is-available" id="toc-double-check-em-is-available" class="nav-link" data-scroll-target="#double-check-em-is-available"><span class="header-section-number">18.1.6</span> Double-check EM is Available</a></li>
   </ul></li>
   <li><a href="#clean-up" id="toc-clean-up" class="nav-link" data-scroll-target="#clean-up"><span class="header-section-number">18.2</span> Clean Up</a>
   <ul class="collapse">
@@ -599,6 +600,7 @@ gtag('config', 'G-H3G33LRV8Y', { 'anonymize_ip': true});
   <li><a href="#troubleshooting" id="toc-troubleshooting" class="nav-link" data-scroll-target="#troubleshooting"><span class="header-section-number">18.3</span> Troubleshooting</a>
   <ul class="collapse">
   <li><a href="#naming-problems" id="toc-naming-problems" class="nav-link" data-scroll-target="#naming-problems"><span class="header-section-number">18.3.1</span> Naming Problems</a></li>
+  <li><a href="#double-checking" id="toc-double-checking" class="nav-link" data-scroll-target="#double-checking"><span class="header-section-number">18.3.2</span> Double-checking</a></li>
   </ul></li>
   <li><a href="#resources" id="toc-resources" class="nav-link" data-scroll-target="#resources"><span class="header-section-number">18.4</span> Resources</a></li>
   </ul>
@@ -767,6 +769,13 @@ gtag('config', 'G-H3G33LRV8Y', { 'anonymize_ip': true});
 <p>In the “External Modules - Module Manager” page of the Control Center, click the green “Enable a module” and find the EM’s corresponding entry.</p>
 <p>New entries will say “(Not enabled)”, while existing entries to updated will show the version like “(Current version: v2.0.1)”. Choose the most recent version from the dropdown, then click the green “Enable” button (visible for new EMs) or the green “Change Version” button (visible for existing EMs).</p>
 </section>
+<section id="double-check-em-is-available" class="level3" data-number="18.1.6">
+<h3 data-number="18.1.6" class="anchored" data-anchor-id="double-check-em-is-available"><span class="header-section-number">18.1.6</span> Double-check EM is Available</h3>
+<p>In the “External Modules - Module Manager” page, make sure it’s visible, with the correct version.</p>
+<p>If something happened, it might be easiest to delete the new directory with something like</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> rm <span class="at">-rf</span> /var/www/html/redcap/add_validation_types_v1.2.2/</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>then restart this section from the beginning.</p>
+</section>
 </section>
 <section id="clean-up" class="level2" data-number="18.2">
 <h2 data-number="18.2" class="anchored" data-anchor-id="clean-up"><span class="header-section-number">18.2</span> Clean Up</h2>
@@ -814,14 +823,14 @@ gtag('config', 'G-H3G33LRV8Y', { 'anonymize_ip': true});
 <ol type="1">
 <li><p>Disable it, as described in the previous section. Otherwise, it will un-delete itself.</p></li>
 <li><p>Check you have the correct folder by</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> /var/www/html/redcap/modules</span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> /var/www/html/redcap/modules</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>For this example, say you want to remove the deprecated “add_validation_types_v1.2.2” EM.</p></li>
 <li><p><em>R</em>e<em>m</em>ove the folder with something like</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> rm <span class="at">-rf</span> add_validation_types_v1.2.2/</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> rm <span class="at">-rf</span> add_validation_types_v1.2.2/</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>If you are concerned about removing it forever<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a>, consider moving it to another directory that’s not accessible to the webserver, like</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Assuming the ~/old-ems directory already exists.</span></span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> mv add_validation_types_v1.2.2/ ~/old-ems</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Assuming the ~/old-ems directory already exists.</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> mv add_validation_types_v1.2.2/ ~/old-ems</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
 </ol>
 </section>
 </section>
@@ -846,6 +855,14 @@ gtag('config', 'G-H3G33LRV8Y', { 'anonymize_ip': true});
 <p>The script also standardizes the programmatically by removing “redcap_” from the beginning of the name. It won’t cause an error (like dashes will cause an error), but it seems like a lot of EMs will start with “redcap” in the name on the GitHub releases page, but drop it for the name. This script tries to keep things more consistent.</p>
 <p>Note that this eventual directory name is <em>not</em> what is seen in the REDCap Control Center. That name is controlled by the <code>name</code> entry in its config.json file, which is found in the root directory of each EM.</p>
 <p>{Can someone please double-check this section especially?}</p>
+</section>
+</section>
+<section id="double-checking" class="level3" data-number="18.3.2">
+<h3 data-number="18.3.2" class="anchored" data-anchor-id="double-checking"><span class="header-section-number">18.3.2</span> Double-checking</h3>
+<section id="new-em-isnt-visible-in-the-available-modules-popout" class="level4" data-number="18.3.2.1">
+<h4 data-number="18.3.2.1" class="anchored" data-anchor-id="new-em-isnt-visible-in-the-available-modules-popout"><span class="header-section-number">18.3.2.1</span> New EM isn’t Visible in the “Available Modules” Popout</h4>
+<p>This is actually fine. EMs appear here only if they’re not installed, or if they’re installed with another (newer or older) version visible in <code>.../redcap/modules/</code>.</p>
+<p>If this is your first time installing the EM, or you’ve deleted the older versions, it <em>shouldn’t</em> appear when you click the green “Enable a Module” button.</p>
 </section>
 </section>
 </section>
