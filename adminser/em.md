@@ -91,6 +91,20 @@ Choose the most recent version from the dropdown,
 then click the green "Enable" button (visible for new EMs) or
 the green "Change Version" button (visible for existing EMs).
 
+### Double-check EM is Available
+
+In the "External Modules - Module Manager" page,
+click the green "Enable a Module" button.
+Then make sure it's visible, with the correct version.
+
+If something happened, it might be easiest to delete the new directory with something like
+
+```bash
+sudo rm -rf /var/www/html/redcap/add_validation_types_v1.2.2/
+```
+
+then restart this section from the beginning.
+
 ## Clean Up
 
 After the EMs are upgraded and stable,
