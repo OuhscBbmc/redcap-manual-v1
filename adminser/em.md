@@ -166,7 +166,7 @@ To delete the EM:
    ```
 
    [^reinstall-em]:
-     This threat is prettys small, because
+     This threat is small, because
      as Greg Neils and others have said,
      almost always you can go back to the EM's repository to
      download and install a previous version.
@@ -174,6 +174,18 @@ To delete the EM:
 ## Troubleshooting
 
 ### Naming Problems
+
+The zip file download from the "Releases" page of the EM repo,
+typically doesn't match REDCap's desired naming convention.
+The script above tries to standardize the format programmatically by
+
+1. replacing dashes with underscores,
+1. [converting](https://khalilstemmler.com/blogs/camel-case-snake-case-pascal-case/) PascalCase and CamelCase to snake_case, and
+1. inserting a "v" before the semantic version number.
+
+If you need to manually specify the eventual name,
+just directly set the value of `name_new`
+before the line that starts with `echo Renaming`.
 
 ::: {.callout-note appearance="simple"}
 
