@@ -594,7 +594,7 @@ gtag('config', 'G-H3G33LRV8Y', { 'anonymize_ip': true});
   <li><a href="#os-updates" id="toc-os-updates" class="nav-link" data-scroll-target="#os-updates"><span class="header-section-number">17.1.5</span> OS Updates</a></li>
   </ul></li>
   <li><a href="#test-and-production-instances" id="toc-test-and-production-instances" class="nav-link" data-scroll-target="#test-and-production-instances"><span class="header-section-number">17.2</span> Test and Production Instances</a></li>
-  <li><a href="#steps" id="toc-steps" class="nav-link" data-scroll-target="#steps"><span class="header-section-number">17.3</span> Steps</a>
+  <li><a href="#upgrade-steps" id="toc-upgrade-steps" class="nav-link" data-scroll-target="#upgrade-steps"><span class="header-section-number">17.3</span> Upgrade Steps</a>
   <ul class="collapse">
   <li><a href="#sec-adminser-snapshot" id="toc-sec-adminser-snapshot" class="nav-link" data-scroll-target="#sec-adminser-snapshot"><span class="header-section-number">17.3.1</span> Snapshot VM</a></li>
   <li><a href="#download-new-version-from-community" id="toc-download-new-version-from-community" class="nav-link" data-scroll-target="#download-new-version-from-community"><span class="header-section-number">17.3.2</span> Download New Version from Community</a></li>
@@ -603,7 +603,11 @@ gtag('config', 'G-H3G33LRV8Y', { 'anonymize_ip': true});
   <li><a href="#obtain-sql-update-code" id="toc-obtain-sql-update-code" class="nav-link" data-scroll-target="#obtain-sql-update-code"><span class="header-section-number">17.3.5</span> Obtain SQL Update Code</a></li>
   <li><a href="#update-database-server" id="toc-update-database-server" class="nav-link" data-scroll-target="#update-database-server"><span class="header-section-number">17.3.6</span> Update Database Server</a></li>
   <li><a href="#verify-installation" id="toc-verify-installation" class="nav-link" data-scroll-target="#verify-installation"><span class="header-section-number">17.3.7</span> Verify Installation</a></li>
-  <li><a href="#clean-up" id="toc-clean-up" class="nav-link" data-scroll-target="#clean-up"><span class="header-section-number">17.3.8</span> Clean Up</a></li>
+  </ul></li>
+  <li><a href="#clean-up" id="toc-clean-up" class="nav-link" data-scroll-target="#clean-up"><span class="header-section-number">17.4</span> Clean Up</a>
+  <ul class="collapse">
+  <li><a href="#delete-previous-versions" id="toc-delete-previous-versions" class="nav-link" data-scroll-target="#delete-previous-versions"><span class="header-section-number">17.4.1</span> Delete Previous Versions</a></li>
+  <li><a href="#update-os-and-packages" id="toc-update-os-and-packages" class="nav-link" data-scroll-target="#update-os-and-packages"><span class="header-section-number">17.4.2</span> Update OS and packages</a></li>
   </ul></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/OuhscBbmc/redcap-manual-v1/edit/main/adminser/upgrade.md" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/OuhscBbmc/redcap-manual-v1/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li><li><a href="https://github.com/OuhscBbmc/redcap-manual-v1/blob/main/adminser/upgrade.md" class="toc-action"><i class="bi empty"></i>View source</a></li></ul></div></nav>
@@ -700,8 +704,8 @@ gtag('config', 'G-H3G33LRV8Y', { 'anonymize_ip': true});
 <h2 data-number="17.2" class="anchored" data-anchor-id="test-and-production-instances"><span class="header-section-number">17.2</span> Test and Production Instances</h2>
 <p>The steps above pertain to updating a single instance of REDCap. In addition to your <em>production</em> instance, we strongly suggest you host a <em>test</em> or <em>development</em> too. <a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a> If so, perform these steps on the non-production server and verify things operate correctly to minimize the chance the research will be disrupted when you upgrade the production instance.</p>
 </section>
-<section id="steps" class="level2" data-number="17.3">
-<h2 data-number="17.3" class="anchored" data-anchor-id="steps"><span class="header-section-number">17.3</span> Steps</h2>
+<section id="upgrade-steps" class="level2" data-number="17.3">
+<h2 data-number="17.3" class="anchored" data-anchor-id="upgrade-steps"><span class="header-section-number">17.3</span> Upgrade Steps</h2>
 <section id="sec-adminser-snapshot" class="level3" data-number="17.3.1">
 <h3 data-number="17.3.1" class="anchored" data-anchor-id="sec-adminser-snapshot"><span class="header-section-number">17.3.1</span> Snapshot VM</h3>
 <p>In addition to any MariaDB-level backup, we recommend taking a snapshot immediately before upgrading. This should involve a snapshot of both the database server and the web server.</p>
@@ -792,19 +796,24 @@ gtag('config', 'G-H3G33LRV8Y', { 'anonymize_ip': true});
 <p>For example, if some features or fixes involve the Clinical Data Interoperability Services (CDIS), check that the basic FHIR operations are performing as you expect.</p>
 </section>
 </section>
-<section id="clean-up" class="level3" data-number="17.3.8">
-<h3 data-number="17.3.8" class="anchored" data-anchor-id="clean-up"><span class="header-section-number">17.3.8</span> Clean Up</h3>
-<ol type="1">
-<li><p>Delete Previous Versions</p>
+</section>
+<section id="clean-up" class="level2" data-number="17.4">
+<h2 data-number="17.4" class="anchored" data-anchor-id="clean-up"><span class="header-section-number">17.4</span> Clean Up</h2>
+<p>After the instance is upgraded and stable, take time to delete old versions of REDCap, and update the supporting stack (eg, PHP, the OS, and related packages).</p>
+<section id="delete-previous-versions" class="level3" data-number="17.4.1">
+<h3 data-number="17.4.1" class="anchored" data-anchor-id="delete-previous-versions"><span class="header-section-number">17.4.1</span> Delete Previous Versions</h3>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Be very careful that you specify the *previous/old* version correctly.</span></span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> rm <span class="at">-rf</span> /var/www/html/redcap/redcap_v12.1.2</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Alternatively, create a directory to contain old versions<a href="#fn4" class="footnote-ref" id="fnref4" role="doc-noteref"><sup>4</sup></a>, such as <code>mkdir ~/old-versions</code>. Then move the old version of REDCap to that directory:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> mv redcap_v12.1.2/ ~/old-versions</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Periodically, clean out that directory, because each version consumes around 200MB of disk space.</p></li>
-<li><p>Update OS and packages</p>
+<p>Periodically, clean out that directory, because each version consumes around 200MB of disk space.</p>
+</section>
+<section id="update-os-and-packages" class="level3" data-number="17.4.2">
+<h3 data-number="17.4.2" class="anchored" data-anchor-id="update-os-and-packages"><span class="header-section-number">17.4.2</span> Update OS and packages</h3>
 <p>Upgrading REDCap may also be a good time to ensure that other layers of the software stack are up-to-date. This includes things like MariaDB, PHP, and the OS.</p>
-<ol type="1">
-<li><p>Create the file <code>/usr/local/sbin/update-and-reboot-if-required.sh</code> with the following contents. It updates OS files, and if necessary, reboots the server at 3am the next morning.</p>
+<section id="create-the-update-script" class="level4" data-number="17.4.2.1">
+<h4 data-number="17.4.2.1" class="anchored" data-anchor-id="create-the-update-script"><span class="header-section-number">17.4.2.1</span> Create the Update Script</h4>
+<p>Create the file <code>/usr/local/sbin/update-and-reboot-if-required.sh</code> with the following contents. It updates OS files, and if necessary, reboots the server at 3am the next morning.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co">#!/bin/bash</span></span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Cleans packages, upgrades the server, and schedules a reboot if needed.</span></span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -836,8 +845,11 @@ gtag('config', 'G-H3G33LRV8Y', { 'anonymize_ip': true});
 <span id="cb5-29"><a href="#cb5-29" aria-hidden="true" tabindex="-1"></a><span class="cf">fi</span></span>
 <span id="cb5-30"><a href="#cb5-30" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb5-31"><a href="#cb5-31" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"All done!"</span></span>
-<span id="cb5-32"><a href="#cb5-32" aria-hidden="true" tabindex="-1"></a><span class="bu">exit</span> 0</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
-<li><p>Run weekly, or after each REDCap upgrade.</p>
+<span id="cb5-32"><a href="#cb5-32" aria-hidden="true" tabindex="-1"></a><span class="bu">exit</span> 0</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="run-the-update-script" class="level4" data-number="17.4.2.2">
+<h4 data-number="17.4.2.2" class="anchored" data-anchor-id="run-the-update-script"><span class="header-section-number">17.4.2.2</span> Run the Update Script</h4>
+<p>Run the script weekly, or after each REDCap upgrade.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> update-and-reboot-if-required.sh</span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Close the terminal (which is useful if you're juggling multiple instances).</span></span>
@@ -847,9 +859,7 @@ gtag('config', 'G-H3G33LRV8Y', { 'anonymize_ip': true});
 <li>If a reboot is <em>not</em> scheduled, it’s fine to run the script again.</li>
 <li>If a reboot is <em>already</em> scheduled, but you want to update again, simply run <code>sudo dnf upgrade -y</code>.</li>
 <li>To check if two reboots are scheduled, execute <a href="https://linux.die.net/man/1/atq"><code>atq</code></a>. If two entries are present (say, ‘24’ and ‘25’), remove the last one like <code>atrm 25</code>.</li>
-</ul></li>
-</ol></li>
-</ol>
+</ul>
 <div class="callout callout-style-simple callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -865,6 +875,7 @@ gtag('config', 'G-H3G33LRV8Y', { 'anonymize_ip': true});
 </div>
 
 
+</section>
 </section>
 </section>
 <section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">

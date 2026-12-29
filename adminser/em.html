@@ -582,7 +582,7 @@ gtag('config', 'G-H3G33LRV8Y', { 'anonymize_ip': true});
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#sec-adminser-em-prep" id="toc-sec-adminser-em-prep" class="nav-link active" data-scroll-target="#sec-adminser-em-prep"><span class="header-section-number">18.1</span> Installation/Upgrade</a>
+  <li><a href="#installupgrade" id="toc-installupgrade" class="nav-link active" data-scroll-target="#installupgrade"><span class="header-section-number">18.1</span> Install/Upgrade</a>
   <ul class="collapse">
   <li><a href="#identify-an-em-to-install-or-update" id="toc-identify-an-em-to-install-or-update" class="nav-link" data-scroll-target="#identify-an-em-to-install-or-update"><span class="header-section-number">18.1.1</span> Identify an EM to Install or Update</a></li>
   <li><a href="#download-new-version-from-github" id="toc-download-new-version-from-github" class="nav-link" data-scroll-target="#download-new-version-from-github"><span class="header-section-number">18.1.2</span> Download New Version from GitHub</a></li>
@@ -590,9 +590,15 @@ gtag('config', 'G-H3G33LRV8Y', { 'anonymize_ip': true});
   <li><a href="#update-web-server" id="toc-update-web-server" class="nav-link" data-scroll-target="#update-web-server"><span class="header-section-number">18.1.4</span> Update Web Server</a></li>
   <li><a href="#select-version-in-control-center" id="toc-select-version-in-control-center" class="nav-link" data-scroll-target="#select-version-in-control-center"><span class="header-section-number">18.1.5</span> Select Version in Control Center</a></li>
   </ul></li>
-  <li><a href="#troubleshooting" id="toc-troubleshooting" class="nav-link" data-scroll-target="#troubleshooting"><span class="header-section-number">18.2</span> Troubleshooting</a>
+  <li><a href="#clean-up" id="toc-clean-up" class="nav-link" data-scroll-target="#clean-up"><span class="header-section-number">18.2</span> Clean Up</a>
   <ul class="collapse">
-  <li><a href="#naming-problems" id="toc-naming-problems" class="nav-link" data-scroll-target="#naming-problems"><span class="header-section-number">18.2.1</span> Naming Problems</a></li>
+  <li><a href="#em-lifecycle" id="toc-em-lifecycle" class="nav-link" data-scroll-target="#em-lifecycle"><span class="header-section-number">18.2.1</span> EM Lifecycle</a></li>
+  <li><a href="#disable" id="toc-disable" class="nav-link" data-scroll-target="#disable"><span class="header-section-number">18.2.2</span> Disable</a></li>
+  <li><a href="#delete" id="toc-delete" class="nav-link" data-scroll-target="#delete"><span class="header-section-number">18.2.3</span> Delete</a></li>
+  </ul></li>
+  <li><a href="#troubleshooting" id="toc-troubleshooting" class="nav-link" data-scroll-target="#troubleshooting"><span class="header-section-number">18.3</span> Troubleshooting</a>
+  <ul class="collapse">
+  <li><a href="#naming-problems" id="toc-naming-problems" class="nav-link" data-scroll-target="#naming-problems"><span class="header-section-number">18.3.1</span> Naming Problems</a></li>
   </ul></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/OuhscBbmc/redcap-manual-v1/edit/main/adminser/em.md" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/OuhscBbmc/redcap-manual-v1/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li><li><a href="https://github.com/OuhscBbmc/redcap-manual-v1/blob/main/adminser/em.md" class="toc-action"><i class="bi empty"></i>View source</a></li></ul></div></nav>
@@ -656,8 +662,8 @@ gtag('config', 'G-H3G33LRV8Y', { 'anonymize_ip': true});
 <p>If you have suggested modifications or additions, please see <a href="../index.html#sec-welcome-contribute">How to Contribute</a> on the book’s welcome page.</p>
 </div>
 </div>
-<section id="sec-adminser-em-prep" class="level2" data-number="18.1">
-<h2 data-number="18.1" class="anchored" data-anchor-id="sec-adminser-em-prep"><span class="header-section-number">18.1</span> Installation/Upgrade</h2>
+<section id="installupgrade" class="level2" data-number="18.1">
+<h2 data-number="18.1" class="anchored" data-anchor-id="installupgrade"><span class="header-section-number">18.1</span> Install/Upgrade</h2>
 <p>The process to install an External Module (EM) is fairly similar to the process to upgrade.</p>
 <section id="identify-an-em-to-install-or-update" class="level3" data-number="18.1.1">
 <h3 data-number="18.1.1" class="anchored" data-anchor-id="identify-an-em-to-install-or-update"><span class="header-section-number">18.1.1</span> Identify an EM to Install or Update</h3>
@@ -759,10 +765,67 @@ gtag('config', 'G-H3G33LRV8Y', { 'anonymize_ip': true});
 <p>New entries will say “(Not enabled)”, while existing entries to updated will show the version like “(Current version: v2.0.1)”. Choose the most recent version from the dropdown, then click the green “Enable” button (visible for new EMs) or the green “Change Version” button (visible for existing EMs).</p>
 </section>
 </section>
-<section id="troubleshooting" class="level2" data-number="18.2">
-<h2 data-number="18.2" class="anchored" data-anchor-id="troubleshooting"><span class="header-section-number">18.2</span> Troubleshooting</h2>
-<section id="naming-problems" class="level3" data-number="18.2.1">
-<h3 data-number="18.2.1" class="anchored" data-anchor-id="naming-problems"><span class="header-section-number">18.2.1</span> Naming Problems</h3>
+<section id="clean-up" class="level2" data-number="18.2">
+<h2 data-number="18.2" class="anchored" data-anchor-id="clean-up"><span class="header-section-number">18.2</span> Clean Up</h2>
+<p>After the EMs are upgraded and stable, take time to uninstall unused EMs, and delete old EM versions.</p>
+<section id="em-lifecycle" class="level3" data-number="18.2.1">
+<h3 data-number="18.2.1" class="anchored" data-anchor-id="em-lifecycle"><span class="header-section-number">18.2.1</span> EM Lifecycle</h3>
+<p>Remember that any unused piece of software (REDCap, EM, or otherwise) is both</p>
+<ol type="1">
+<li>a potential security vulnerability whose risk-reward ratio cannot be justified, and</li>
+<li>a feature that your team has to continue to support.</li>
+</ol>
+<p>When you see an EM that’s no longer worth the support costs and security risks, consider pursuing the following steps.</p>
+<ol type="1">
+<li>Identify the projects still using the EM, by clicking the gray “View Usage” button.</li>
+<li>Notify those projects’ admins that it eventually will be not be available. Work with them to arrive at a reasonble timeline. (Let’s say it will take them three weeks to safely adopt another approach.)</li>
+<li><em>Disable</em> the EM after three weeks.</li>
+<li><em>Delete</em> them EM after another few weeks.</li>
+</ol>
+<div class="callout callout-style-simple callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>Delete Immediately if Security Concerns Exist
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Feel empowered to abandon this slow-moving transition if there is reason to suspect the EM is presents a security vulernability.</p>
+<p>Both the PHP code of the EM, and any dependent packages should be considered.</p>
+</div>
+</div>
+</section>
+<section id="disable" class="level3" data-number="18.2.2">
+<h3 data-number="18.2.2" class="anchored" data-anchor-id="disable"><span class="header-section-number">18.2.2</span> Disable</h3>
+<p>If an EM is no longer being used, strongly consider disabling it.</p>
+<ol type="1">
+<li>In the “External Modules - Module Manager”, scroll down to the “Modules Currently Available on this System” list and find the corresponding entry.</li>
+<li>Click the gray “Disable” button.</li>
+</ol>
+</section>
+<section id="delete" class="level3" data-number="18.2.3">
+<h3 data-number="18.2.3" class="anchored" data-anchor-id="delete"><span class="header-section-number">18.2.3</span> Delete</h3>
+<p>To delete the EM:</p>
+<ol type="1">
+<li><p>Disable it, as described in the previous section. Otherwise, it will undelete itself.</p></li>
+<li><p>Check you have the correct folder by</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> /var/www/html/redcap/modules</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>For this example, say you want to remove the deprecated “add_validation_types_v1.2.2” EM.</p></li>
+<li><p><em>R</em>e<em>m</em>ove the folder with something like</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> rm <span class="at">-rf</span> add_validation_types_v1.2.2/</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>If you are concered about removing it forever<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a>, consider moving it to another directory that’s not accessible to the webserver, like</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Assuming the ~/old-ems directory already exists.</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> mv add_validation_types_v1.2.2/ ~/old-ems</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
+</ol>
+</section>
+</section>
+<section id="troubleshooting" class="level2" data-number="18.3">
+<h2 data-number="18.3" class="anchored" data-anchor-id="troubleshooting"><span class="header-section-number">18.3</span> Troubleshooting</h2>
+<section id="naming-problems" class="level3" data-number="18.3.1">
+<h3 data-number="18.3.1" class="anchored" data-anchor-id="naming-problems"><span class="header-section-number">18.3.1</span> Naming Problems</h3>
 <div class="callout callout-style-simple callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -779,6 +842,12 @@ gtag('config', 'G-H3G33LRV8Y', { 'anonymize_ip': true});
 
 
 </section>
+</section>
+<section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
+<hr>
+<ol>
+<li id="fn1"><p>This threat is prettys small, because as Greg Neils and others have said, almost always you can go back to the EM’s repository to download and install a previous version.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
 </section>
 
 </main> <!-- /main -->
