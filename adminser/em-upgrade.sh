@@ -1,14 +1,14 @@
 #!/bin/bash
+sudo -v
 
 # Define constants for your EM & environment
-name_original="AddValidationTypes-1.2.2" # Do NOT include the zip file extension
-# web_redcap_modules_dir="/var/www/html/modules"
-web_redcap_modules_dir="$HOME/Downloads/upgrades/em/modules"
-staging_dir="$HOME/Downloads/upgrades/em"
-# owner_group="root:apache"      # RHEL web server
-owner_group="root:www-data"      # Ubuntu dev machine
-
-sudo -v
+# name_original="AddValidationTypes-1.2.2" # Do NOT include the zip file extension
+name_original="redcap-instance-select-2.0.4" # Do NOTls include the zip file extension
+web_redcap_modules_dir="/var/www/html/redcap/modules"
+# web_redcap_modules_dir="$HOME/Downloads/upgrades/em/modules"
+staging_dir="$HOME/Downloads/upgrades/ems"
+owner_group="root:apache"      # RHEL web server
+# owner_group="root:www-data"      # Ubuntu dev machine
 
 # Rename to fit REDCap expectations
 cd $staging_dir
