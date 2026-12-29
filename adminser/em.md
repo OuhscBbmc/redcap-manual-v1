@@ -29,7 +29,7 @@ and is available during development in case the preliminary version is helpful t
 If you have suggested modifications or additions, please see [How to Contribute](../index.qmd#sec-welcome-contribute) on the book's welcome page.
 :::
 
-## Installation/Upgrade {#sec-adminser-em-prep}
+## Install/Upgrade
 
 The process to install an External Module (EM) is fairly similar to
 the process to upgrade.
@@ -90,6 +90,86 @@ while existing entries to updated will show the version like "(Current version: 
 Choose the most recent version from the dropdown,
 then click the green "Enable" button (visible for new EMs) or
 the green "Change Version" button (visible for existing EMs).
+
+## Clean Up
+
+After the EMs are upgraded and stable,
+take time to uninstall unused EMs,
+and delete old EM versions.
+
+### EM Lifecycle
+
+Remember that any unused piece of software (REDCap, EM, or otherwise) is both
+
+1. a potential security vulnerability whose risk-reward ratio cannot be justified, and
+1. a feature that your team has to continue to support.
+
+When you see an EM that's no longer worth the support costs and security risks,
+consider pursuing the following steps.
+
+1. Identify the projects still using the EM,
+   by clicking the gray "View Usage" button.
+1. Notify those projects' admins that it eventually will be not be available.
+   Work with them to arrive at a reasonble timeline.
+   (Let's say it will take them three weeks to safely adopt another approach.)
+1. _Disable_ the EM after three weeks.
+1. _Delete_ them EM after another few weeks.
+
+::: {.callout-warning appearance="simple"}
+
+## Delete Immediately if Security Concerns Exist
+
+Feel empowered to abandon this slow-moving transition
+if there is reason to suspect the EM is presents a security vulernability.
+
+Both the PHP code of the EM,
+and any dependent packages should be considered.
+:::
+
+### Disable
+
+If an EM is no longer being used, strongly consider disabling it.
+
+1. In the "External Modules - Module Manager",
+   scroll down to the "Modules Currently Available on this System" list
+   and find the corresponding entry.
+1. Click the gray "Disable" button.
+
+### Delete
+
+To delete the EM:
+
+1. Disable it, as described in the previous section.
+   Otherwise, it will undelete itself.
+
+1. Check you have the correct folder by
+
+   ```bash
+   cd /var/www/html/redcap/modules
+   ls
+   ```
+
+   For this example, say you want to remove the deprecated "add_validation_types_v1.2.2" EM.
+
+1. *R*e*m*ove the folder with something like
+
+   ```bash
+   sudo rm -rf add_validation_types_v1.2.2/
+   ```
+
+   If you are concered about removing it forever[^reinstall-em],
+   consider moving it to another directory that's not accessible to the webserver, like
+
+   ```bash
+   # Assuming the ~/old-ems directory already exists.
+   sudo mv add_validation_types_v1.2.2/ ~/old-ems
+   ```
+
+   [^reinstall-em]:
+     This threat is prettys small, because
+     as Greg Neils and others have said,
+     almost always you can go back to the EM's repository to
+     download and install a previous version.
 
 ## Troubleshooting
 
