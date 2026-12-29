@@ -15,7 +15,7 @@ author:
 csl: ../assets/csl/apa-7e.csl
 ---
 
-# Upgrade External Modules {#sec-adminser-upgradeem}
+# External Module Management {#sec-adminser-em}
 
 **Chapter Leads**: Will Beasley
 
@@ -29,9 +29,20 @@ and is available during development in case the preliminary version is helpful t
 If you have suggested modifications or additions, please see [How to Contribute](../index.qmd#sec-welcome-contribute) on the book's welcome page.
 :::
 
-## Preparation {#sec-adminser-upgradeem-prep}
+## Installation/Upgrade {#sec-adminser-em-prep}
 
-### Identify EMs to Update
+The process to install an External Module (EM) is fairly similar to
+the process to upgrade.
+
+### Identify an EM to Install or Update
+
+#### Install
+
+The need for an EM typically arises because it provides a solution.
+You can find candidates in [Community](https://redcap.vumc.org/community) posts and the
+[REDCap Repo of External Modules](https://redcap.vumc.org/consortium/modules/index.php).
+
+#### Update
 
 The Control Center offers two paths to enumerate the EMs that need to be updated.
 The first is the Control Center Home.
@@ -56,7 +67,7 @@ of the user's home directory.
 
 ### Update Web Server
 
-Upgrade the PHP code residing on the web server,
+Upgrade the EM code residing on the web server,
 so log into the web server.
 
 Decompress the files and
@@ -68,6 +79,21 @@ On a Linux distribution like RHEL, the code is:
 ```bash
 {{< include em-upgrade.sh >}}
 ```
+
+### Select Version in Control Center
+
+In the "External Modules - Module Manager" page of the Control Center,
+click the green "Enable a module" and find the EM's corresponding entry.
+
+New entries will say "(Not enabled)",
+while existing entries to updated will show the version like "(Current version: v2.0.1)".
+Choose the most recent version from the dropdown,
+then click the green "Enable" button (visible for new EMs) or
+the green "Change Version" button (visible for existing EMs).
+
+## Troubleshooting
+
+### Naming Problems
 
 ::: {.callout-note appearance="simple"}
 
