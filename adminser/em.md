@@ -94,8 +94,7 @@ the green "Change Version" button (visible for existing EMs).
 ### Double-check EM is Available
 
 In the "External Modules - Module Manager" page,
-click the green "Enable a Module" button.
-Then make sure it's visible, with the correct version.
+make sure it's visible, with the correct version.
 
 If something happened, it might be easiest to delete the new directory with something like
 
@@ -222,6 +221,19 @@ That name is controlled by the `name` entry in its config.json file,
 which is found in the root directory of each EM.
 
 {Can someone please double-check this section especially?}
+
+### Double-checking
+
+#### New EM isn't Visible in the "Available Modules" Popout
+
+This is actually fine.
+EMs appear here only if they're not installed,
+or if they're installed with another (newer or older) version visible in
+`.../redcap/modules/`.
+
+If this is your first time installing the EM,
+or you've deleted the older versions, it _shouldn't_ appear
+when you click the green "Enable a Module" button.
 
 ## Resources
 
