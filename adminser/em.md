@@ -255,6 +255,11 @@ here are a few tricks as you poke around.
    In this case, the term "image" is so common
    that hundreds of files are returned.
 
+1. Poke around the [REDCap Repo for EMs](https://redcap.vumc.org/consortium/modules/index.php).
+   Pay particular attention to the directory name in parentheses, that follows the EM's name.
+   In this example, it reads:
+   > Custom Imagemap   (imagechecks_v1.18)
+
 ### Naming Convention Problems
 
 The zip file download from the "Releases" page of the EM repo,
