@@ -588,8 +588,8 @@ gtag('config', 'G-H3G33LRV8Y', { 'anonymize_ip': true});
   <li><a href="#identify-an-em-to-install-or-update" id="toc-identify-an-em-to-install-or-update" class="nav-link" data-scroll-target="#identify-an-em-to-install-or-update"><span class="header-section-number">18.2.1</span> Identify an EM to Install or Update</a></li>
   <li><a href="#download-new-version-from-github" id="toc-download-new-version-from-github" class="nav-link" data-scroll-target="#download-new-version-from-github"><span class="header-section-number">18.2.2</span> Download New Version from GitHub</a></li>
   <li><a href="#transfer-file" id="toc-transfer-file" class="nav-link" data-scroll-target="#transfer-file"><span class="header-section-number">18.2.3</span> Transfer file</a></li>
-  <li><a href="#update-web-server" id="toc-update-web-server" class="nav-link" data-scroll-target="#update-web-server"><span class="header-section-number">18.2.4</span> Update Web Server</a></li>
-  <li><a href="#select-version-in-control-center" id="toc-select-version-in-control-center" class="nav-link" data-scroll-target="#select-version-in-control-center"><span class="header-section-number">18.2.5</span> Select Version in Control Center</a></li>
+  <li><a href="#install-on-web-server" id="toc-install-on-web-server" class="nav-link" data-scroll-target="#install-on-web-server"><span class="header-section-number">18.2.4</span> Install on Web Server</a></li>
+  <li><a href="#enable-version-in-control-center" id="toc-enable-version-in-control-center" class="nav-link" data-scroll-target="#enable-version-in-control-center"><span class="header-section-number">18.2.5</span> Enable Version in Control Center</a></li>
   <li><a href="#double-check-em-is-available" id="toc-double-check-em-is-available" class="nav-link" data-scroll-target="#double-check-em-is-available"><span class="header-section-number">18.2.6</span> Double-check EM is Available</a></li>
   </ul></li>
   <li><a href="#clean-up" id="toc-clean-up" class="nav-link" data-scroll-target="#clean-up"><span class="header-section-number">18.3</span> Clean Up</a>
@@ -597,6 +597,7 @@ gtag('config', 'G-H3G33LRV8Y', { 'anonymize_ip': true});
   <li><a href="#em-lifecycle" id="toc-em-lifecycle" class="nav-link" data-scroll-target="#em-lifecycle"><span class="header-section-number">18.3.1</span> EM Lifecycle</a></li>
   <li><a href="#disable" id="toc-disable" class="nav-link" data-scroll-target="#disable"><span class="header-section-number">18.3.2</span> Disable</a></li>
   <li><a href="#delete" id="toc-delete" class="nav-link" data-scroll-target="#delete"><span class="header-section-number">18.3.3</span> Delete</a></li>
+  <li><a href="#delete-old-versions" id="toc-delete-old-versions" class="nav-link" data-scroll-target="#delete-old-versions"><span class="header-section-number">18.3.4</span> Delete Old Versions</a></li>
   </ul></li>
   <li><a href="#troubleshooting" id="toc-troubleshooting" class="nav-link" data-scroll-target="#troubleshooting"><span class="header-section-number">18.4</span> Troubleshooting</a>
   <ul class="collapse">
@@ -683,13 +684,15 @@ gtag('config', 'G-H3G33LRV8Y', { 'anonymize_ip': true});
 <p>The process to install an EM is fairly similar to the process to upgrade, so they will be covered together.</p>
 <section id="identify-an-em-to-install-or-update" class="level3" data-number="18.2.1">
 <h3 data-number="18.2.1" class="anchored" data-anchor-id="identify-an-em-to-install-or-update"><span class="header-section-number">18.2.1</span> Identify an EM to Install or Update</h3>
+<p>Knowing which EM to install is sometimes easy (eg, a post on Community provides a straight-forward recommendation that addresses your obstacle), and sometimes difficult (eg, you have a problem that you can’t quickly find something that solves it).</p>
+<p>On the other hand, knowing when to upgrade is easy. REDCap compares your installed EMs against the <a href="https://redcap.vumc.org/consortium/modules/index.php">REDCap Repo</a>, and tells you clearly.</p>
 <section id="install" class="level4" data-number="18.2.1.1">
 <h4 data-number="18.2.1.1" class="anchored" data-anchor-id="install"><span class="header-section-number">18.2.1.1</span> Install</h4>
-<p>The need for an EM typically arises because it provides a solution to a problem not easily handled by the standard REDCap capabilities. You can find in <a href="https://redcap.vumc.org/community">Community</a> posts and the <a href="https://redcap.vumc.org/consortium/modules/index.php">REDCap Repo of External Modules</a>.</p>
+<p>The need for an EM typically arises because it provides a solution to a problem not easily handled by the standard REDCap capabilities. You can find information in <a href="https://redcap.vumc.org/community">Community</a> posts, <a href="https://redcap.vumc.org/consortium/modules/index.php">REDCap Repo of External Modules</a>, as well as the other resources mentioned in <a href="#sec-adminser-eminstall-resources" class="quarto-xref"><span>Section 18.6</span></a>.</p>
 </section>
 <section id="update" class="level4" data-number="18.2.1.2">
 <h4 data-number="18.2.1.2" class="anchored" data-anchor-id="update"><span class="header-section-number">18.2.1.2</span> Update</h4>
-<p>The Control Center offers two paths to enumerate the EMs that need to be updated. The first is the Control Center Home. The second is the “External Modules - Module Manager”, near the bottom of the Control Center’s left-hand panel. Click the red “View Updates” button to expand the list of EMs that are running old versions.</p>
+<p>The Control Center displays the EMs that need to be updated in two places. The first is the Control Center Home. The second is the “External Modules - Module Manager”, near the bottom of the Control Center’s left-hand panel. Click the red “View Updates” button to expand the list of EMs that are running old versions.</p>
 </section>
 </section>
 <section id="download-new-version-from-github" class="level3" data-number="18.2.2">
@@ -700,11 +703,11 @@ gtag('config', 'G-H3G33LRV8Y', { 'anonymize_ip': true});
 <h3 data-number="18.2.3" class="anchored" data-anchor-id="transfer-file"><span class="header-section-number">18.2.3</span> Transfer file</h3>
 <p>Transfer the zipped file from your client machine to the web server, using a tool like <a href="https://winscp.net/">WinSCP</a>. For this scenario, say it’s transferred to the “Downloads/upgrades/ems” directory of the user’s home directory.</p>
 </section>
-<section id="update-web-server" class="level3" data-number="18.2.4">
-<h3 data-number="18.2.4" class="anchored" data-anchor-id="update-web-server"><span class="header-section-number">18.2.4</span> Update Web Server</h3>
-<p>Upgrade the EM code residing on the web server, so log into the web server.</p>
-<p>Decompress the files and move them to the appropriate REDCap folder where they are visible and available to users.</p>
-<p>On a Linux distribution like RHEL, the code is:</p>
+<section id="install-on-web-server" class="level3" data-number="18.2.4">
+<h3 data-number="18.2.4" class="anchored" data-anchor-id="install-on-web-server"><span class="header-section-number">18.2.4</span> Install on Web Server</h3>
+<p>The EM code resides on the web server, so log into that machine.</p>
+<p>Decompress the files and move them to the appropriate REDCap modules folder where it is available to the service like Apache, nginx, or IIS.</p>
+<p>On a Linux distribution like RHEL, the <a href="https://github.com/OuhscBbmc/redcap-manual-v1/blob/main/adminser/em-install.sh">code</a> is:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co">#!/bin/bash</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="co"># sudo -v # might be necessary for Ubuntu</span></span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -773,14 +776,15 @@ gtag('config', 'G-H3G33LRV8Y', { 'anonymize_ip': true});
 <span id="cb1-66"><a href="#cb1-66" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"Successful installation of [</span><span class="va">$name_new</span><span class="st">]"</span></span>
 <span id="cb1-67"><a href="#cb1-67" aria-hidden="true" tabindex="-1"></a><span class="kw">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
-<section id="select-version-in-control-center" class="level3" data-number="18.2.5">
-<h3 data-number="18.2.5" class="anchored" data-anchor-id="select-version-in-control-center"><span class="header-section-number">18.2.5</span> Select Version in Control Center</h3>
+<section id="enable-version-in-control-center" class="level3" data-number="18.2.5">
+<h3 data-number="18.2.5" class="anchored" data-anchor-id="enable-version-in-control-center"><span class="header-section-number">18.2.5</span> Enable Version in Control Center</h3>
 <p>In the “External Modules - Module Manager” page of the Control Center, click the green “Enable a module” and find the EM’s corresponding entry.</p>
+<p>This is the first difference (of two) between installing vs upgrading an EM:</p>
 <p>New entries will say “(Not enabled)”, while existing entries to be updated will show the version like “(Current version: v2.0.1)”. Choose the most recent version from the dropdown, then click the green “Enable” button (visible for new EMs) or the green “Change Version” button (visible for existing EMs).</p>
 </section>
 <section id="double-check-em-is-available" class="level3" data-number="18.2.6">
 <h3 data-number="18.2.6" class="anchored" data-anchor-id="double-check-em-is-available"><span class="header-section-number">18.2.6</span> Double-check EM is Available</h3>
-<p>In the “External Modules - Module Manager” page, make sure it’s visible, with the correct version.</p>
+<p>Once installed and enabled, check the “External Modules - Module Manager” page to make sure the EM is visible, with the correct version specified.</p>
 <p>If something happened, it might be easiest to delete the new directory with something like</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> rm <span class="at">-rf</span> /var/www/html/redcap/modules/add_validation_types_v1.2.2/</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>then restart this section from the beginning.</p>
@@ -788,19 +792,19 @@ gtag('config', 'G-H3G33LRV8Y', { 'anonymize_ip': true});
 </section>
 <section id="clean-up" class="level2" data-number="18.3">
 <h2 data-number="18.3" class="anchored" data-anchor-id="clean-up"><span class="header-section-number">18.3</span> Clean Up</h2>
-<p>After the EMs are upgraded and stable, take time to uninstall unused EMs, and delete old EM versions.</p>
+<p>Take time to fight against the proliferation of unused EMs and old EM versions on your instance.</p>
 <section id="em-lifecycle" class="level3" data-number="18.3.1">
 <h3 data-number="18.3.1" class="anchored" data-anchor-id="em-lifecycle"><span class="header-section-number">18.3.1</span> EM Lifecycle</h3>
 <p>Remember that any unused piece of software (REDCap, EM, or otherwise) is both</p>
 <ol type="1">
-<li>a potential security vulnerability whose risk-reward ratio cannot be justified, and</li>
-<li>a feature that your team has to continue to support.</li>
+<li>a feature that your team has to continue to support, and</li>
+<li>a potential security vulnerability whose risk-reward ratio might not be justified.</li>
 </ol>
 <p>When you see an EM that’s no longer worth the support costs and security risks, consider pursuing the following steps.</p>
 <ol type="1">
 <li><p>Identify the projects still using the EM, by clicking the gray “View Usage” button.</p></li>
 <li><p>Identify the admins of those projects by then clicking the gray “Export List With Design Rights Users” button.</p></li>
-<li><p>Notify them that the EM eventually will be not available. Work with them to arrive at a reasonable timeline. (Let’s say it will take them three weeks to safely adopt another approach.)</p></li>
+<li><p>Notify the admins that the EM eventually will be not available. Work with them to arrive at a reasonable timeline. (Let’s say it will take them three weeks to safely adopt another approach.)</p></li>
 <li><p><em>Disable</em> the EM after three weeks.</p></li>
 <li><p><em>Delete</em> the EM after another few weeks.</p></li>
 </ol>
@@ -814,8 +818,8 @@ gtag('config', 'G-H3G33LRV8Y', { 'anonymize_ip': true});
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Feel empowered to abandon this slow-moving transition if there is reason to suspect the EM presents a security vulnerability.</p>
-<p>Both the PHP code of the EM, and any dependent packages should be considered.</p>
+<p>Feel empowered to abandon this slow transition if there is reason to suspect the EM presents a security vulnerability.</p>
+<p>Consider both (1) the PHP code of the EM, and (2) any dependent packages used by the EM.</p>
 </div>
 </div>
 </section>
@@ -831,22 +835,28 @@ gtag('config', 'G-H3G33LRV8Y', { 'anonymize_ip': true});
 <h3 data-number="18.3.3" class="anchored" data-anchor-id="delete"><span class="header-section-number">18.3.3</span> Delete</h3>
 <p>To delete the EM:</p>
 <ol type="1">
-<li><p>Disable it, as described in the previous section. Otherwise, it will un-delete itself.</p></li>
+<li><p>Disable it first, as described in the previous section. Otherwise, it will un-delete itself!</p></li>
 <li><p>Check you have the correct folder by</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> /var/www/html/redcap/modules</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>For this example, say you want to remove the deprecated “add_validation_types_v1.2.2” EM.</p></li>
-<li><p><em>R</em>e<em>m</em>ove the folder with something like</p>
+<p>As an example, say you want to remove the deprecated “add_validation_types_v1.2.2” EM.</p></li>
+<li><p>Remove the folder with something like</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> rm <span class="at">-rf</span> add_validation_types_v1.2.2/</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>If you are concerned about removing it forever<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a>, consider moving it to another directory that’s not accessible to the webserver.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Assuming the ~/old-ems directory already exists.</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Assuming the ~/old-ems directory already exists:</span></span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> mv add_validation_types_v1.2.2/ ~/old-ems</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>This is our slight preference, because it’s permitted a quick recovery when we messed up something, like when the directory names don’t align.</p></li>
+<p>This is our slight preference, because it has permitted a quick recovery when we messed up something, like when the directory names don’t align.</p></li>
 </ol>
+</section>
+<section id="delete-old-versions" class="level3" data-number="18.3.4">
+<h3 data-number="18.3.4" class="anchored" data-anchor-id="delete-old-versions"><span class="header-section-number">18.3.4</span> Delete Old Versions</h3>
+<p>This is the second difference (of two) between installing vs upgrading an EM:</p>
+<p>After an EM has been upgraded and is running stably, take time to delete old EM versions.</p>
 </section>
 </section>
 <section id="troubleshooting" class="level2" data-number="18.4">
 <h2 data-number="18.4" class="anchored" data-anchor-id="troubleshooting"><span class="header-section-number">18.4</span> Troubleshooting</h2>
+<p>Here are common snags we have encountered.</p>
 <section id="similar-names-between-different-ems" class="level3" data-number="18.4.1">
 <h3 data-number="18.4.1" class="anchored" data-anchor-id="similar-names-between-different-ems"><span class="header-section-number">18.4.1</span> Similar Names between Different EMs</h3>
 <p>Some obstacles are common enough that different developers have released similar, but different EMs. Pay attention that you track the correct one.</p>
@@ -855,16 +865,16 @@ gtag('config', 'G-H3G33LRV8Y', { 'anonymize_ip': true});
 <section id="em-name-changed-between-versions-of-the-same-em" class="level3" data-number="18.4.2">
 <h3 data-number="18.4.2" class="anchored" data-anchor-id="em-name-changed-between-versions-of-the-same-em"><span class="header-section-number">18.4.2</span> EM Name Changed between Versions of the Same EM</h3>
 <p>Here’s another illustration how the names within and between versions of a <em>the same</em> EM aren’t canonical.</p>
-<p>For example “Custom Imagemap - v1.17” changed only to “Custom Imagemap - v1.18”, despite the fact their directory names are much more different: “imagechecks_v1.17” vs “customimagemap_v1.18”. This was enough that the convenient upgrade mechanism described above got confused and didn’t link the two versions.</p>
+<p>For example, the name “Custom Imagemap - v1.17” changed only to “Custom Imagemap - v1.18”, despite the fact their directory names are much more different: “imagechecks_v1.17” vs “customimagemap_v1.18”. This was enough that the convenient upgrade mechanism described above got confused and didn’t link the two versions.</p>
 <p>A short-term solution is to rename the new version’s directory to match the old version’s style. (In this example, <code>sudo mv customimagemap_v1.18/ imagechecks_v1.18</code>).</p>
 <p>I’ll ask around about a long-term solution.</p>
 <p>If the connection between the new EM and the predecessor EM isn’t obvious to you, here are a few tricks as you poke around.</p>
 <ol type="1">
-<li><p>Poke around the <a href="https://redcap.vumc.org/consortium/modules/index.php">REDCap Repo for EMs</a>. Pay particular attention to the directory name in parentheses, that follows the EM’s name. In this example, it reads:</p>
+<li><p>Examine the <a href="https://redcap.vumc.org/consortium/modules/index.php">REDCap Repo for EMs</a>. Pay particular attention to the directory name in parentheses, that follows the EM’s name. In this example, it reads:</p>
 <blockquote class="blockquote">
 <p>Custom Imagemap (imagechecks_v1.18)</p>
 </blockquote></li>
-<li><p>A common source of discrepancy is the leading “redcap_” in the name. You may need to comment out the line <code>name_new="${name_new#redcap_}"</code>, and its neighbors.</p></li>
+<li><p>A common source of discrepancy is the leading “redcap_” in the name. You may need to comment out <code>name_new="${name_new#redcap_}"</code>, and its neighboring lines in order to stay consistent.</p></li>
 <li><p>Search the contents of the EMs’ files for the developer’s name with <a href="https://www.geeksforgeeks.org/linux-unix/grep-command-in-unixlinux/">grep</a><a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a></p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> /var/www/html/redcap/modules</span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> grep <span class="at">-ril</span> <span class="st">"vanderschaeghe"</span></span>
@@ -880,12 +890,12 @@ gtag('config', 'G-H3G33LRV8Y', { 'anonymize_ip': true});
 <span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Returned: ./imagechecks_v1.17</span></span>
 <span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> find . <span class="at">-type</span> d <span class="at">-name</span> <span class="st">'*v1.18*'</span></span>
 <span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Returned: ./customimagemap_v1.18</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
-<li><p>You <em>could</em> search for a word in the EM with something like <code>sudo  grep -ril "image"</code>. In this case, the term “image” is so common that hundreds of files are returned.</p></li>
+<li><p>You <em>could</em> search for a word in the EM with something like <code>sudo  grep -ril "image"</code>. Unfortunately in this case, the term “image” is so common that hundreds of files are returned.</p></li>
 </ol>
 </section>
 <section id="naming-convention-problems" class="level3" data-number="18.4.3">
 <h3 data-number="18.4.3" class="anchored" data-anchor-id="naming-convention-problems"><span class="header-section-number">18.4.3</span> Naming Convention Problems</h3>
-<p>The zip file download from the “Releases” page of the EM repo, typically doesn’t match REDCap’s desired naming convention. The script above tries to standardize the format programmatically in a few ways.</p>
+<p>The zip file downloaded from the “Releases” page of the EM repo typically doesn’t match REDCap’s desired naming convention. The script above tries to standardize the format programmatically in a few ways.</p>
 <p>If it doesn’t fit your desired name, then uncomment the following line in the script, and set it to the desired value: <code>name_new="manually_entered_name_v1.2.3"</code></p>
 <section id="snake-case-and-v" class="level4" data-number="18.4.3.1">
 <h4 data-number="18.4.3.1" class="anchored" data-anchor-id="snake-case-and-v"><span class="header-section-number">18.4.3.1</span> Snake Case and “v”</h4>
@@ -899,7 +909,7 @@ gtag('config', 'G-H3G33LRV8Y', { 'anonymize_ip': true});
 </section>
 <section id="removing-leading-redcap-in-name" class="level4" data-number="18.4.3.2">
 <h4 data-number="18.4.3.2" class="anchored" data-anchor-id="removing-leading-redcap-in-name"><span class="header-section-number">18.4.3.2</span> Removing Leading “redcap” in Name</h4>
-<p>The script also standardizes the name programmatically by removing “redcap_” from the beginning of the name. (As well as variations that started like “REDCap_” or “redcap_em_”) It won’t cause an error (like dashes will cause an error), but it seems like a lot of EMs will start with “redcap” in the name on the GitHub releases page, but drop it from the directory name. This script tries to keep things more consistent.</p>
+<p>The script also standardizes the name programmatically by removing “redcap_” from the beginning of the name. (As well as variations that started like “REDCap_” or “redcap_em_”) This prefix won’t cause an error (like dashes will cause an error). But it seems like a lot of EMs start with “redcap” in the name on the GitHub releases page, but drop it from the directory name. This script tries to keep the process more consistent.</p>
 <p>Note that this eventual directory name is <em>not</em> what is seen in the REDCap Control Center. That name is controlled by the <code>name</code> entry in its config.json file, which is found in the root directory of each EM.</p>
 <p>{Can someone please double-check this section especially?}</p>
 </section>
@@ -908,14 +918,14 @@ gtag('config', 'G-H3G33LRV8Y', { 'anonymize_ip': true});
 <h3 data-number="18.4.4" class="anchored" data-anchor-id="double-checking"><span class="header-section-number">18.4.4</span> Double-checking</h3>
 <section id="new-em-isnt-visible-in-the-available-modules-popout" class="level4" data-number="18.4.4.1">
 <h4 data-number="18.4.4.1" class="anchored" data-anchor-id="new-em-isnt-visible-in-the-available-modules-popout"><span class="header-section-number">18.4.4.1</span> New EM isn’t Visible in the “Available Modules” Popout</h4>
-<p>This is actually fine. EMs appear here only if they’re not enabled, or if they’re installed with another (newer or older) version visible in <code>.../redcap/modules/</code>.</p>
+<p>This is actually fine. EMs appear here only if they’re installed by not enabled, or if they’re installed with another (newer or older) version visible in <code>.../redcap/modules/</code>.</p>
 <p>If this is your first time installing the EM, or you’ve deleted the older versions, it <em>shouldn’t</em> appear when you click the green “Enable a Module” button.</p>
 </section>
 </section>
 </section>
 <section id="next-steps" class="level2" data-number="18.5">
 <h2 data-number="18.5" class="anchored" data-anchor-id="next-steps"><span class="header-section-number">18.5</span> Next Steps</h2>
-<p>This approach works well for small numbers of EMs. If you find that you’re installing and upgrading so many EMs that it is consuming a lot of your team’s time, consider using a script like the one Greg Neils <a href="https://redcap.vumc.org/community/post.php?id=217253&amp;comment=281939">has advocated</a>, which gets the new EMs directly from GitHub, and makes it more efficient to deploy to multiple web servers simultaneously.</p>
+<p>This approach works well for small numbers of EMs. If you find that you’re installing and upgrading so many EMs that it is consuming a lot of your team’s time, consider using a script like the one Greg Neils <a href="https://redcap.vumc.org/community/post.php?id=217253&amp;comment=281939">has advocated</a>, which clones an EM directly from GitHub, and makes it more efficient to deploy to multiple web servers simultaneously.</p>
 </section>
 <section id="sec-adminser-eminstall-resources" class="level2" data-number="18.6">
 <h2 data-number="18.6" class="anchored" data-anchor-id="sec-adminser-eminstall-resources"><span class="header-section-number">18.6</span> Resources</h2>
