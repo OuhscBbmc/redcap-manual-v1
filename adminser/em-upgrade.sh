@@ -1,16 +1,14 @@
 #!/bin/bash
-sudo -v
+# sudo -v # might be necesssary for Ubuntu
 
 # Define constants for your EM & environment
-# name_original="AddValidationTypes-1.2.2" # Do NOT include the zip file extension
-# name_original="redcap-auto-save-value-2.1.0" # Do NOT include the zip file extension
-name_original="redcap-em-survey-ui-tweaks-1.2.4" # Do NOT include the zip file extension
-
+name_original="AddValidationTypes-1.2.2"           # Do NOT include the zip file extension
+# name_original="redcap-auto-save-value-2.1.0"     # A second example name
+# name_original="redcap-em-survey-ui-tweaks-1.2.4" # A third example name
 web_redcap_modules_dir="/var/www/html/redcap/modules"
-# web_redcap_modules_dir="$HOME/Downloads/upgrades/em/modules"
 staging_dir="$HOME/Downloads/upgrades/ems"
-owner_group="root:apache"      # RHEL web server
-# owner_group="root:www-data"      # Ubuntu dev machine
+owner_group="root:apache"      # RHEL
+# owner_group="root:www-data"  # Ubuntu
 
 # Rename to fit REDCap expectations
 cd $staging_dir
@@ -58,8 +56,6 @@ if [[ ! -d "$to_module_dir" ]]; then
   exit 1
 fi
 
-echo "$to_module_dir"
-
 # Set file & directory permissions & ownership
 ls -al "$to_module_dir"
 find "$to_module_dir" -type d -exec chmod 750 {} + # 750 - Directories: owner read/write/execute, group read/execute, others no access
@@ -72,5 +68,3 @@ sudo ls -al "$to_module_dir"
 sudo chcon -u system_u -t httpd_sys_content_t -R "$to_module_dir"
 
 echo "Successful installation of [$name_new]"
-# Clean up on dev machine:
-# sudo rm -rf "$to_module_dir"

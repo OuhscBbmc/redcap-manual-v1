@@ -229,7 +229,8 @@ here are a few tricks as you poke around.
 
 1. A common source of discrepancy is the leading "redcap_" in the name.
    You may need to comment out the line
-   `name_new="${name_new#redcap_}"`.
+   `name_new="${name_new#redcap_}"`,
+   and it's neighbors.
 
 1. Search the contents of the files for
    the EMs for the package developer's name
