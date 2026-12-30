@@ -198,7 +198,7 @@ Some obstacles are common enough that different developers have released similar
 but different EMs.
 Pay attention that you track the correct one.
 
-For example, thera are currently six hits for "image map"
+For example, there are currently six hits for "image map"
 on the [REDCap Repo of EMs](https://redcap.vumc.org/consortium/modules/index.php).
 
 ### EM Name Changed between Versions of the Same EM
@@ -246,8 +246,7 @@ here are a few tricks as you poke around.
    ```
 
    [^grep-options]:
-     Explanation of grep options:
-
+     Explanation of `grep` options:
      * `r`: recursively search subdirectories
      * `i`: case-insensitive matching
      * `l`: prints only the filenames with matching content
@@ -316,9 +315,22 @@ If this is your first time installing the EM,
 or you've deleted the older versions, it _shouldn't_ appear
 when you click the green "Enable a Module" button.
 
+## Next Steps
+
+This approach works well for small numbers of EMs.
+If you find that you're installing and upgrading so many EMs that it
+is consuming a lot of your team's time,
+consider using a script like the one Greg Neils
+[has advocated](https://redcap.vumc.org/community/post.php?id=217253&comment=281939),
+which gets the new EMs directly from GitHub,
+and makes it more efficient to deploy to multiple webservers simultaneously.
+
 ## Resources
 
+The core of this approach was based on Daniel and Greg's Community posts.
+
 1. [Daniel Laxar](https://dhps.lbg.ac.at/team/daniel-laxar/?lang=en)'s Community post [217253](https://redcap.vumc.org/community/post.php?id=217253)
+
 1. [Greg Neil](https://www.linkedin.com/in/greg-neils/)'s script [attached](https://redcap.vumc.org/community/post.php?id=217253&comment=281939) in a comment of
    Community post [217253](https://redcap.vumc.org/community/post.php?id=217253).
 
