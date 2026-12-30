@@ -122,9 +122,12 @@ consider pursuing the following steps.
 
 1. Identify the projects still using the EM,
    by clicking the gray "View Usage" button.
-1. Notify those projects' admins that it eventually will be not be available.
+1. Identify the admins of those projects
+   by then clicking the gray "Export List With Design Rights Users" button.
+1. Notify them that the EM eventually will be not be available.
    Work with them to arrive at a reasonable timeline.
    (Let's say it will take them three weeks to safely adopt another approach.)
+
 1. _Disable_ the EM after three weeks.
 1. _Delete_ them EM after another few weeks.
 
