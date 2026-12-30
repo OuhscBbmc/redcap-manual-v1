@@ -599,9 +599,10 @@ gtag('config', 'G-H3G33LRV8Y', { 'anonymize_ip': true});
   </ul></li>
   <li><a href="#troubleshooting" id="toc-troubleshooting" class="nav-link" data-scroll-target="#troubleshooting"><span class="header-section-number">18.3</span> Troubleshooting</a>
   <ul class="collapse">
-  <li><a href="#em-name-changed-between-versions" id="toc-em-name-changed-between-versions" class="nav-link" data-scroll-target="#em-name-changed-between-versions"><span class="header-section-number">18.3.1</span> EM Name Changed between Versions</a></li>
-  <li><a href="#naming-convention-problems" id="toc-naming-convention-problems" class="nav-link" data-scroll-target="#naming-convention-problems"><span class="header-section-number">18.3.2</span> Naming Convention Problems</a></li>
-  <li><a href="#double-checking" id="toc-double-checking" class="nav-link" data-scroll-target="#double-checking"><span class="header-section-number">18.3.3</span> Double-checking</a></li>
+  <li><a href="#similar-names-between-different-ems" id="toc-similar-names-between-different-ems" class="nav-link" data-scroll-target="#similar-names-between-different-ems"><span class="header-section-number">18.3.1</span> Similar Names between Different EMs</a></li>
+  <li><a href="#em-name-changed-between-versions-of-the-same-em" id="toc-em-name-changed-between-versions-of-the-same-em" class="nav-link" data-scroll-target="#em-name-changed-between-versions-of-the-same-em"><span class="header-section-number">18.3.2</span> EM Name Changed between Versions of the Same EM</a></li>
+  <li><a href="#naming-convention-problems" id="toc-naming-convention-problems" class="nav-link" data-scroll-target="#naming-convention-problems"><span class="header-section-number">18.3.3</span> Naming Convention Problems</a></li>
+  <li><a href="#double-checking" id="toc-double-checking" class="nav-link" data-scroll-target="#double-checking"><span class="header-section-number">18.3.4</span> Double-checking</a></li>
   </ul></li>
   <li><a href="#resources" id="toc-resources" class="nav-link" data-scroll-target="#resources"><span class="header-section-number">18.4</span> Resources</a></li>
   </ul>
@@ -830,20 +831,30 @@ gtag('config', 'G-H3G33LRV8Y', { 'anonymize_ip': true});
 <p>For this example, say you want to remove the deprecated “add_validation_types_v1.2.2” EM.</p></li>
 <li><p><em>R</em>e<em>m</em>ove the folder with something like</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> rm <span class="at">-rf</span> add_validation_types_v1.2.2/</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>If you are concerned about removing it forever<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a>, consider moving it to another directory that’s not accessible to the webserver, like</p>
+<p>If you are concerned about removing it forever<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a>, consider moving it to another directory that’s not accessible to the webserver.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Assuming the ~/old-ems directory already exists.</span></span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> mv add_validation_types_v1.2.2/ ~/old-ems</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> mv add_validation_types_v1.2.2/ ~/old-ems</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>This is our slight preference, because it’s permitted a quick recovery when I messed up something, like when the directory names don’t align.</p></li>
 </ol>
 </section>
 </section>
 <section id="troubleshooting" class="level2" data-number="18.3">
 <h2 data-number="18.3" class="anchored" data-anchor-id="troubleshooting"><span class="header-section-number">18.3</span> Troubleshooting</h2>
-<section id="em-name-changed-between-versions" class="level3" data-number="18.3.1">
-<h3 data-number="18.3.1" class="anchored" data-anchor-id="em-name-changed-between-versions"><span class="header-section-number">18.3.1</span> EM Name Changed between Versions</h3>
-<p>Here’s another illustration how the names within and between versions of an EM aren’t canonical.</p>
+<section id="similar-names-between-different-ems" class="level3" data-number="18.3.1">
+<h3 data-number="18.3.1" class="anchored" data-anchor-id="similar-names-between-different-ems"><span class="header-section-number">18.3.1</span> Similar Names between Different EMs</h3>
+<p>Some obstacles are common enough that different developers have released similar, but different EMs. Pay attention that you track the correct one.</p>
+<p>For example, thera are currently six hits for “image map” on the <a href="https://redcap.vumc.org/consortium/modules/index.php">REDCap Repo of EMs</a>.</p>
+</section>
+<section id="em-name-changed-between-versions-of-the-same-em" class="level3" data-number="18.3.2">
+<h3 data-number="18.3.2" class="anchored" data-anchor-id="em-name-changed-between-versions-of-the-same-em"><span class="header-section-number">18.3.2</span> EM Name Changed between Versions of the Same EM</h3>
+<p>Here’s another illustration how the names within and between versions of a <em>the same</em> EM aren’t canonical.</p>
 <p>For example “Custom Imagemap - v1.17” changed only to “Custom Imagemap - v1.18”, despite the fact their directory names are much more different: “imagechecks_v1.17” vs “customimagemap_v1.18”. This was enough that the convenient upgrade mechanism described above got confused and didn’t link the two versions.</p>
+<p>A short-term solution is to rename the new version’s directory to match the old version’s style. (In this example, <code>sudo mv customimagemap_v1.18/ imagechecks_v1.18</code>).</p>
+<p>I’ll ask around about a long-term solution.</p>
 <p>If the connection between the new EM and the predecessor EM isn’t obvious to you, here are a few tricks as you poke around.</p>
 <ol type="1">
+<li><p>Poke around the <a href="https://redcap.vumc.org/consortium/modules/index.php">REDCap Repo for EMs</a>. Pay particular attention to the directory name in parentheses, that follows the EM’s name. In this example, it reads: &gt; Custom Imagemap (imagechecks_v1.18)</p></li>
+<li><p>A common source of discrepancy is the leading “redcap_” in the name. You may need to comment out the line <code>name_new="${name_new#redcap_}"</code>.</p></li>
 <li><p>Search the contents of the files for the EMs for the package developer’s name with <a href="https://www.geeksforgeeks.org/linux-unix/grep-command-in-unixlinux/">grep</a><a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a></p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> grep <span class="at">-ril</span> <span class="st">"vanderschaeghe"</span></span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a></span>
@@ -865,12 +876,12 @@ gtag('config', 'G-H3G33LRV8Y', { 'anonymize_ip': true});
 <li><p>You <em>could</em> search for a word in the EM with something like <code>sudo  grep -ril "image"</code>. In this case, the term “image” is so common that hundreds of files are returned.</p></li>
 </ol>
 </section>
-<section id="naming-convention-problems" class="level3" data-number="18.3.2">
-<h3 data-number="18.3.2" class="anchored" data-anchor-id="naming-convention-problems"><span class="header-section-number">18.3.2</span> Naming Convention Problems</h3>
+<section id="naming-convention-problems" class="level3" data-number="18.3.3">
+<h3 data-number="18.3.3" class="anchored" data-anchor-id="naming-convention-problems"><span class="header-section-number">18.3.3</span> Naming Convention Problems</h3>
 <p>The zip file download from the “Releases” page of the EM repo, typically doesn’t match REDCap’s desired naming convention. The script above tries to standardize the format programmatically in a few ways.</p>
 <p>If it doesn’t fit your desired name, then uncomment the following line in the script, and set it to the desired value: <code>name_new="manually_entered_name_v1.2.3"</code></p>
-<section id="snake-case-and-v" class="level4" data-number="18.3.2.1">
-<h4 data-number="18.3.2.1" class="anchored" data-anchor-id="snake-case-and-v"><span class="header-section-number">18.3.2.1</span> Snake Case and “v”</h4>
+<section id="snake-case-and-v" class="level4" data-number="18.3.3.1">
+<h4 data-number="18.3.3.1" class="anchored" data-anchor-id="snake-case-and-v"><span class="header-section-number">18.3.3.1</span> Snake Case and “v”</h4>
 <p>The script above tries to standardize the format programmatically by</p>
 <ol type="1">
 <li>replacing dashes with underscores,</li>
@@ -879,17 +890,17 @@ gtag('config', 'G-H3G33LRV8Y', { 'anonymize_ip': true});
 </ol>
 <p>If you need to manually specify the eventual name, just directly set the value of <code>name_new</code> before the line that starts with <code>echo Renaming</code>.</p>
 </section>
-<section id="removing-leading-redcap-in-name" class="level4" data-number="18.3.2.2">
-<h4 data-number="18.3.2.2" class="anchored" data-anchor-id="removing-leading-redcap-in-name"><span class="header-section-number">18.3.2.2</span> Removing Leading “redcap” in Name</h4>
+<section id="removing-leading-redcap-in-name" class="level4" data-number="18.3.3.2">
+<h4 data-number="18.3.3.2" class="anchored" data-anchor-id="removing-leading-redcap-in-name"><span class="header-section-number">18.3.3.2</span> Removing Leading “redcap” in Name</h4>
 <p>The script also standardizes the programmatically by removing “redcap_” from the beginning of the name. It won’t cause an error (like dashes will cause an error), but it seems like a lot of EMs will start with “redcap” in the name on the GitHub releases page, but drop it for the name. This script tries to keep things more consistent.</p>
 <p>Note that this eventual directory name is <em>not</em> what is seen in the REDCap Control Center. That name is controlled by the <code>name</code> entry in its config.json file, which is found in the root directory of each EM.</p>
 <p>{Can someone please double-check this section especially?}</p>
 </section>
 </section>
-<section id="double-checking" class="level3" data-number="18.3.3">
-<h3 data-number="18.3.3" class="anchored" data-anchor-id="double-checking"><span class="header-section-number">18.3.3</span> Double-checking</h3>
-<section id="new-em-isnt-visible-in-the-available-modules-popout" class="level4" data-number="18.3.3.1">
-<h4 data-number="18.3.3.1" class="anchored" data-anchor-id="new-em-isnt-visible-in-the-available-modules-popout"><span class="header-section-number">18.3.3.1</span> New EM isn’t Visible in the “Available Modules” Popout</h4>
+<section id="double-checking" class="level3" data-number="18.3.4">
+<h3 data-number="18.3.4" class="anchored" data-anchor-id="double-checking"><span class="header-section-number">18.3.4</span> Double-checking</h3>
+<section id="new-em-isnt-visible-in-the-available-modules-popout" class="level4" data-number="18.3.4.1">
+<h4 data-number="18.3.4.1" class="anchored" data-anchor-id="new-em-isnt-visible-in-the-available-modules-popout"><span class="header-section-number">18.3.4.1</span> New EM isn’t Visible in the “Available Modules” Popout</h4>
 <p>This is actually fine. EMs appear here only if they’re not installed, or if they’re installed with another (newer or older) version visible in <code>.../redcap/modules/</code>.</p>
 <p>If this is your first time installing the EM, or you’ve deleted the older versions, it <em>shouldn’t</em> appear when you click the green “Enable a Module” button.</p>
 </section>
