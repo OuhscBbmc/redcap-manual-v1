@@ -189,9 +189,18 @@ To delete the EM:
 
 ## Troubleshooting
 
-### EM Name Changed between Versions
+### Similar Names between Different EMs
 
-Here's another illustration how the names within and between versions of an EM aren't canonical.
+Some obstacles are common enough that different developers have released similar,
+but different EMs.
+Pay attention that you track the correct one.
+
+For example, thera are currently six hits for "image map"
+on the [REDCap Repo of EMs](https://redcap.vumc.org/consortium/modules/index.php).
+
+### EM Name Changed between Versions of the Same EM
+
+Here's another illustration how the names within and between versions of a _the same_ EM aren't canonical.
 
 For example "Custom Imagemap - v1.17"
 changed only to "Custom Imagemap - v1.18",
