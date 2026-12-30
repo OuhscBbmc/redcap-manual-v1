@@ -15,7 +15,7 @@ author:
 csl: ../assets/csl/apa-7e.csl
 ---
 
-# External Module Management {#sec-adminser-em}
+# External Module Installation {#sec-adminser-eminstall}
 
 **Chapter Leads**: Will Beasley
 
@@ -29,17 +29,32 @@ and is available during development in case the preliminary version is helpful t
 If you have suggested modifications or additions, please see [How to Contribute](../index.qmd#sec-welcome-contribute) on the book's welcome page.
 :::
 
+## Overview
+
+As described in the Control Center's page for External Modules (EMs):
+
+> External Modules are individual packages of software that can be downloaded and installed by a REDCap administrator.
+> Modules can extend REDCap's current functionality, and can also provide customizations and enhancements
+> for REDCap's existing behavior and appearance at the system level or project level.
+
+This chapter focuses on installing and upgrading an EM.
+
+See the @sec-adminser-eminstall-resources for coverage of other topics, such as
+configuring an EM for your institution's risk profile and,
+developing a new EM to fit an unmet need.
+
 ## Install/Upgrade
 
-The process to install an External Module (EM) is fairly similar to
-the process to upgrade.
+The process to install an EM is fairly similar to the process to upgrade,
+so they will be covered together.
 
 ### Identify an EM to Install or Update
 
 #### Install
 
-The need for an EM typically arises because it provides a solution.
-You can find candidates in [Community](https://redcap.vumc.org/community) posts and the
+The need for an EM typically arises because it provides a solution to a problem
+not easily handled by the standard REDCap capabilities.
+You can find  in [Community](https://redcap.vumc.org/community) posts and the
 [REDCap Repo of External Modules](https://redcap.vumc.org/consortium/modules/index.php).
 
 #### Update
@@ -328,13 +343,26 @@ is consuming a lot of your team's time,
 consider using a script like the one Greg Neils
 [has advocated](https://redcap.vumc.org/community/post.php?id=217253&comment=281939),
 which gets the new EMs directly from GitHub,
-and makes it more efficient to deploy to multiple webservers simultaneously.
+and makes it more efficient to deploy to multiple web servers simultaneously.
 
-## Resources
+## Resources {#sec-adminser-eminstall-resources}
 
 The core of this approach was based on Daniel and Greg's Community posts.
 Bas's material discusses many important details not covered here,
 such as configuration, developer tools, and system- and project-level module management.
+Developers should start with the external-module-framework-docs repo.
+
+1. [REDCap Repo](https://redcap.vumc.org/consortium/modules/index.php) of EMs.
+
+1. [REDCap Community](https://redcap.vumc.org/community/) has several resources, including
+
+   * [EM Group](https://redcap.vumc.org/community/index.php?space=173)
+   * [EM Development Corner - Monthly Call](https://redcap.vumc.org/community/post.php?id=250608)
+   * [EM _Space_](https://redcap.vumc.org/community/index.php?space=93)
+   * Many _Topics_ such as
+     [external modules](https://redcap.vumc.org/community/index.php?&topic=25866),
+     [external module development](https://redcap.vumc.org/community/index.php?&topic=71372), and
+     [external module framework](https://redcap.vumc.org/community/index.php?topic=126561)
 
 1. [Daniel Laxar](https://dhps.lbg.ac.at/team/daniel-laxar/?lang=en)'s Community post [217253](https://redcap.vumc.org/community/post.php?id=217253)
 
@@ -346,6 +374,8 @@ such as configuration, developer tools, and system- and project-level module man
    [REDCap Knowledge Base](https://bdeveer.github.io/REDCap_KB_RAG/) by Bas de Veer.
 
 1. Chapter 24 of [The REDCap Handbook](https://basdeveer.com/) by Bas de Veer.
+
+1. [external-module-framework-docs](https://github.com/vanderbilt-redcap/external-module-framework-docs/) repo, maintained by Vanderbilt.
 
 ::: {.callout-note appearance="simple"}
 
