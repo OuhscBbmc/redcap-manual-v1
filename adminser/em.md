@@ -209,6 +209,12 @@ despite the fact their directory names are much more different:
 This was enough that the convenient upgrade mechanism described above got confused and
 didn't link the two versions.
 
+A short-term solution is to rename the new version's directory
+to match the old version's style.
+(In this example, `sudo mv customimagemap_v1.18/ imagechecks_v1.18`).
+
+I'll ask around about a long-term solution.
+
 If the connection between the new EM
 and the predecessor EM isn't obvious to you,
 here are a few tricks as you poke around.
