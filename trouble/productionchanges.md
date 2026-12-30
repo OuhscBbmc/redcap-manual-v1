@@ -250,13 +250,13 @@ Hi, I just reviewed your submission that involves altering the choices in the `{
 
 I'm reluctant to approve your changes,
 because all the existing records with the old label would point to the new label,
-and it would nearly impossible to later determine which was the intended label.
+and it would be nearly impossible to later determine which was the intended label.
 For example,
 all {#qq} records that say "{male}" would now incorrectly reflect "{female}",
 because they share the code of "{1}".
 
 Will you please read [this
-section](https://ouhscbbmc.github.io/redcap-manual-v1/trouble/productionchanges.html#sec-trouble-productionchanges-deletemcoption),
+section](https://ouhscbbmc.github.io/redcap-manual-v1/trouble/productionchanges.html#sec-trouble-productionchanges-rewordmcoption),
 and respond with your intended goal?
 
 {We also typically include a screenshot of the comparison between the old and new values.}
