@@ -766,7 +766,7 @@ gtag('config', 'G-H3G33LRV8Y', { 'anonymize_ip': true});
 <section id="select-version-in-control-center" class="level3" data-number="18.1.5">
 <h3 data-number="18.1.5" class="anchored" data-anchor-id="select-version-in-control-center"><span class="header-section-number">18.1.5</span> Select Version in Control Center</h3>
 <p>In the “External Modules - Module Manager” page of the Control Center, click the green “Enable a module” and find the EM’s corresponding entry.</p>
-<p>New entries will say “(Not enabled)”, while existing entries to updated will show the version like “(Current version: v2.0.1)”. Choose the most recent version from the dropdown, then click the green “Enable” button (visible for new EMs) or the green “Change Version” button (visible for existing EMs).</p>
+<p>New entries will say “(Not enabled)”, while existing entries to be updated will show the version like “(Current version: v2.0.1)”. Choose the most recent version from the dropdown, then click the green “Enable” button (visible for new EMs) or the green “Change Version” button (visible for existing EMs).</p>
 </section>
 <section id="double-check-em-is-available" class="level3" data-number="18.1.6">
 <h3 data-number="18.1.6" class="anchored" data-anchor-id="double-check-em-is-available"><span class="header-section-number">18.1.6</span> Double-check EM is Available</h3>
@@ -790,9 +790,9 @@ gtag('config', 'G-H3G33LRV8Y', { 'anonymize_ip': true});
 <ol type="1">
 <li><p>Identify the projects still using the EM, by clicking the gray “View Usage” button.</p></li>
 <li><p>Identify the admins of those projects by then clicking the gray “Export List With Design Rights Users” button.</p></li>
-<li><p>Notify them that the EM eventually will be not be available. Work with them to arrive at a reasonable timeline. (Let’s say it will take them three weeks to safely adopt another approach.)</p></li>
+<li><p>Notify them that the EM eventually will be not available. Work with them to arrive at a reasonable timeline. (Let’s say it will take them three weeks to safely adopt another approach.)</p></li>
 <li><p><em>Disable</em> the EM after three weeks.</p></li>
-<li><p><em>Delete</em> them EM after another few weeks.</p></li>
+<li><p><em>Delete</em> the EM after another few weeks.</p></li>
 </ol>
 <div class="callout callout-style-simple callout-warning callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -804,7 +804,7 @@ gtag('config', 'G-H3G33LRV8Y', { 'anonymize_ip': true});
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Feel empowered to abandon this slow-moving transition if there is reason to suspect the EM is presents a security vulnerability.</p>
+<p>Feel empowered to abandon this slow-moving transition if there is reason to suspect the EM presents a security vulnerability.</p>
 <p>Both the PHP code of the EM, and any dependent packages should be considered.</p>
 </div>
 </div>
@@ -831,7 +831,7 @@ gtag('config', 'G-H3G33LRV8Y', { 'anonymize_ip': true});
 <p>If you are concerned about removing it forever<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a>, consider moving it to another directory that’s not accessible to the webserver.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Assuming the ~/old-ems directory already exists.</span></span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> mv add_validation_types_v1.2.2/ ~/old-ems</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>This is our slight preference, because it’s permitted a quick recovery when I messed up something, like when the directory names don’t align.</p></li>
+<p>This is our slight preference, because it’s permitted a quick recovery when we messed up something, like when the directory names don’t align.</p></li>
 </ol>
 </section>
 </section>
@@ -850,21 +850,26 @@ gtag('config', 'G-H3G33LRV8Y', { 'anonymize_ip': true});
 <p>I’ll ask around about a long-term solution.</p>
 <p>If the connection between the new EM and the predecessor EM isn’t obvious to you, here are a few tricks as you poke around.</p>
 <ol type="1">
-<li><p>Poke around the <a href="https://redcap.vumc.org/consortium/modules/index.php">REDCap Repo for EMs</a>. Pay particular attention to the directory name in parentheses, that follows the EM’s name. In this example, it reads: &gt; Custom Imagemap (imagechecks_v1.18)</p></li>
-<li><p>A common source of discrepancy is the leading “redcap_” in the name. You may need to comment out the line <code>name_new="${name_new#redcap_}"</code>, and it’s neighbors.</p></li>
-<li><p>Search the contents of the files for the EMs for the package developer’s name with <a href="https://www.geeksforgeeks.org/linux-unix/grep-command-in-unixlinux/">grep</a><a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a></p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> grep <span class="at">-ril</span> <span class="st">"vanderschaeghe"</span></span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Returned four hits:</span></span>
-<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="co"># ./customimagemap_v1.18/config.json</span></span>
-<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="co"># ./imagechecks_v1.17/config.json</span></span>
-<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a><span class="co"># ./imagemap_radio_v1.9/config.json</span></span>
-<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a><span class="co"># ./hidden_by_role_v1.3/config.json</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
+<li><p>Poke around the <a href="https://redcap.vumc.org/consortium/modules/index.php">REDCap Repo for EMs</a>. Pay particular attention to the directory name in parentheses, that follows the EM’s name. In this example, it reads:</p>
+<blockquote class="blockquote">
+<p>Custom Imagemap (imagechecks_v1.18)</p>
+</blockquote></li>
+<li><p>A common source of discrepancy is the leading “redcap_” in the name. You may need to comment out the line <code>name_new="${name_new#redcap_}"</code>, and its neighbors.</p></li>
+<li><p>Search the contents of the EMs’ files for the developer’s name with <a href="https://www.geeksforgeeks.org/linux-unix/grep-command-in-unixlinux/">grep</a><a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> /var/www/html/redcap/modules</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> grep <span class="at">-ril</span> <span class="st">"vanderschaeghe"</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Returned four hits:</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="co"># ./customimagemap_v1.18/config.json</span></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a><span class="co"># ./imagechecks_v1.17/config.json</span></span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a><span class="co"># ./imagemap_radio_v1.9/config.json</span></span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a><span class="co"># ./hidden_by_role_v1.3/config.json</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
 <li><p>Search the top-level EM directory names for the old and new version numbers. (In this case 1.17 and 1.18).</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> find . <span class="at">-type</span> d <span class="at">-name</span> <span class="st">'*v1.17*'</span></span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Returned: ./imagechecks_v1.17</span></span>
-<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> find . <span class="at">-type</span> d <span class="at">-name</span> <span class="st">'*v1.18*'</span></span>
-<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Returned: ./customimagemap_v1.18</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> /var/www/html/redcap/modules</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> find . <span class="at">-type</span> d <span class="at">-name</span> <span class="st">'*v1.17*'</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Returned: ./imagechecks_v1.17</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> find . <span class="at">-type</span> d <span class="at">-name</span> <span class="st">'*v1.18*'</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Returned: ./customimagemap_v1.18</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
 <li><p>You <em>could</em> search for a word in the EM with something like <code>sudo  grep -ril "image"</code>. In this case, the term “image” is so common that hundreds of files are returned.</p></li>
 </ol>
 </section>
@@ -878,13 +883,13 @@ gtag('config', 'G-H3G33LRV8Y', { 'anonymize_ip': true});
 <ol type="1">
 <li>replacing dashes with underscores,</li>
 <li><a href="https://khalilstemmler.com/blogs/camel-case-snake-case-pascal-case/">converting</a> PascalCase and CamelCase to snake_case, and</li>
-<li>inserting a “v” before the semantic version number.</li>
+<li>inserting a “v” before the semantic version number, if it’s missing.</li>
 </ol>
 <p>If you need to manually specify the eventual name, just directly set the value of <code>name_new</code> before the line that starts with <code>echo Renaming</code>.</p>
 </section>
 <section id="removing-leading-redcap-in-name" class="level4" data-number="18.3.3.2">
 <h4 data-number="18.3.3.2" class="anchored" data-anchor-id="removing-leading-redcap-in-name"><span class="header-section-number">18.3.3.2</span> Removing Leading “redcap” in Name</h4>
-<p>The script also standardizes the programmatically by removing “redcap_” from the beginning of the name. It won’t cause an error (like dashes will cause an error), but it seems like a lot of EMs will start with “redcap” in the name on the GitHub releases page, but drop it for the name. This script tries to keep things more consistent.</p>
+<p>The script also standardizes the name programmatically by removing “redcap_” from the beginning of the name. (As well as variations that started like “REDCap_” or “redcap_em_”) It won’t cause an error (like dashes will cause an error), but it seems like a lot of EMs will start with “redcap” in the name on the GitHub releases page, but drop it from the directory name. This script tries to keep things more consistent.</p>
 <p>Note that this eventual directory name is <em>not</em> what is seen in the REDCap Control Center. That name is controlled by the <code>name</code> entry in its config.json file, which is found in the root directory of each EM.</p>
 <p>{Can someone please double-check this section especially?}</p>
 </section>
@@ -893,7 +898,7 @@ gtag('config', 'G-H3G33LRV8Y', { 'anonymize_ip': true});
 <h3 data-number="18.3.4" class="anchored" data-anchor-id="double-checking"><span class="header-section-number">18.3.4</span> Double-checking</h3>
 <section id="new-em-isnt-visible-in-the-available-modules-popout" class="level4" data-number="18.3.4.1">
 <h4 data-number="18.3.4.1" class="anchored" data-anchor-id="new-em-isnt-visible-in-the-available-modules-popout"><span class="header-section-number">18.3.4.1</span> New EM isn’t Visible in the “Available Modules” Popout</h4>
-<p>This is actually fine. EMs appear here only if they’re not installed, or if they’re installed with another (newer or older) version visible in <code>.../redcap/modules/</code>.</p>
+<p>This is actually fine. EMs appear here only if they’re not enabled, or if they’re installed with another (newer or older) version visible in <code>.../redcap/modules/</code>.</p>
 <p>If this is your first time installing the EM, or you’ve deleted the older versions, it <em>shouldn’t</em> appear when you click the green “Enable a Module” button.</p>
 </section>
 </section>
@@ -904,10 +909,12 @@ gtag('config', 'G-H3G33LRV8Y', { 'anonymize_ip': true});
 </section>
 <section id="resources" class="level2" data-number="18.5">
 <h2 data-number="18.5" class="anchored" data-anchor-id="resources"><span class="header-section-number">18.5</span> Resources</h2>
-<p>The core of this approach was based on Daniel and Greg’s Community posts.</p>
+<p>The core of this approach was based on Daniel and Greg’s Community posts. Bas’s material discusses many important details not covered here, such as configuration, developer tools, and system- and project-level module management.</p>
 <ol type="1">
 <li><p><a href="https://dhps.lbg.ac.at/team/daniel-laxar/?lang=en">Daniel Laxar</a>’s Community post <a href="https://redcap.vumc.org/community/post.php?id=217253">217253</a></p></li>
-<li><p><a href="https://www.linkedin.com/in/greg-neils/">Greg Neil</a>’s script <a href="https://redcap.vumc.org/community/post.php?id=217253&amp;comment=281939">attached</a> in a comment of Community post <a href="https://redcap.vumc.org/community/post.php?id=217253">217253</a>.</p></li>
+<li><p><a href="https://www.linkedin.com/in/greg-neils/">Greg Neils</a>’s script <a href="https://redcap.vumc.org/community/post.php?id=217253&amp;comment=281939">attached</a> in a comment of Community post <a href="https://redcap.vumc.org/community/post.php?id=217253">217253</a>.</p></li>
+<li><p>The <a href="https://bdeveer.github.io/REDCap_KB_RAG/RC-EM-01_External-Modules-Overview-and-Manager/">External Modules Overview and Manager</a> Chapter of <a href="https://bdeveer.github.io/REDCap_KB_RAG/">REDCap Knowledge Base</a> by Bas de Veer.</p></li>
+<li><p>Chapter 24 of <a href="https://basdeveer.com/">The REDCap Handbook</a> by Bas de Veer.</p></li>
 </ol>
 <div class="callout callout-style-simple callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
