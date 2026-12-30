@@ -840,8 +840,9 @@ gtag('config', 'G-H3G33LRV8Y', { 'anonymize_ip': true});
 <h2 data-number="18.3" class="anchored" data-anchor-id="troubleshooting"><span class="header-section-number">18.3</span> Troubleshooting</h2>
 <section id="em-name-changed-between-versions" class="level3" data-number="18.3.1">
 <h3 data-number="18.3.1" class="anchored" data-anchor-id="em-name-changed-between-versions"><span class="header-section-number">18.3.1</span> EM Name Changed between Versions</h3>
-<p>For example “Custom Imagemap - v1.17” to “”</p>
-<p>If the connection between the new EM and the predecessor EM isn’t obvious, here are a few tricks.</p>
+<p>Here’s another illustration how the names within and between versions of an EM aren’t canonical.</p>
+<p>For example “Custom Imagemap - v1.17” changed only to “Custom Imagemap - v1.18”, despite the fact their directory names are much more different: “imagechecks_v1.17” vs “customimagemap_v1.18”. This was enough that the convenient upgrade mechanism described above got confused and didn’t link the two versions.</p>
+<p>If the connection between the new EM and the predecessor EM isn’t obvious to you, here are a few tricks as you poke around.</p>
 <ol type="1">
 <li><p>Search the contents of the files for the EMs for the package developer’s name with <a href="https://www.geeksforgeeks.org/linux-unix/grep-command-in-unixlinux/">grep</a><a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a></p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> grep <span class="at">-ril</span> <span class="st">"vanderschaeghe"</span></span>
