@@ -604,7 +604,8 @@ gtag('config', 'G-H3G33LRV8Y', { 'anonymize_ip': true});
   <li><a href="#naming-convention-problems" id="toc-naming-convention-problems" class="nav-link" data-scroll-target="#naming-convention-problems"><span class="header-section-number">18.3.3</span> Naming Convention Problems</a></li>
   <li><a href="#double-checking" id="toc-double-checking" class="nav-link" data-scroll-target="#double-checking"><span class="header-section-number">18.3.4</span> Double-checking</a></li>
   </ul></li>
-  <li><a href="#resources" id="toc-resources" class="nav-link" data-scroll-target="#resources"><span class="header-section-number">18.4</span> Resources</a></li>
+  <li><a href="#next-steps" id="toc-next-steps" class="nav-link" data-scroll-target="#next-steps"><span class="header-section-number">18.4</span> Next Steps</a></li>
+  <li><a href="#resources" id="toc-resources" class="nav-link" data-scroll-target="#resources"><span class="header-section-number">18.5</span> Resources</a></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/OuhscBbmc/redcap-manual-v1/edit/main/adminser/em.md" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/OuhscBbmc/redcap-manual-v1/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li><li><a href="https://github.com/OuhscBbmc/redcap-manual-v1/blob/main/adminser/em.md" class="toc-action"><i class="bi empty"></i>View source</a></li></ul></div></nav>
     </div>
@@ -695,81 +696,75 @@ gtag('config', 'G-H3G33LRV8Y', { 'anonymize_ip': true});
 <p>Decompress the files and move them to the appropriate REDCap folder where they are visible and available to users.</p>
 <p>On a Linux distribution like RHEL, the code is:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co">#!/bin/bash</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> <span class="at">-v</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="co"># sudo -v # might be necesssary for Ubuntu</span></span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Define constants for your EM &amp; environment</span></span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="co"># name_original="AddValidationTypes-1.2.2" # Do NOT include the zip file extension</span></span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="co"># name_original="redcap-auto-save-value-2.1.0" # Do NOT include the zip file extension</span></span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="va">name_original</span><span class="op">=</span><span class="st">"redcap-em-survey-ui-tweaks-1.2.4"</span> <span class="co"># Do NOT include the zip file extension</span></span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="va">web_redcap_modules_dir</span><span class="op">=</span><span class="st">"/var/www/html/redcap/modules"</span></span>
-<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="co"># web_redcap_modules_dir="$HOME/Downloads/upgrades/em/modules"</span></span>
-<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="va">staging_dir</span><span class="op">=</span><span class="st">"</span><span class="va">$HOME</span><span class="st">/Downloads/upgrades/ems"</span></span>
-<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="va">owner_group</span><span class="op">=</span><span class="st">"root:apache"</span>      <span class="co"># RHEL web server</span></span>
-<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="co"># owner_group="root:www-data"      # Ubuntu dev machine</span></span>
-<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="co"># Rename to fit REDCap expectations</span></span>
-<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> <span class="va">$staging_dir</span></span>
-<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a><span class="va">name_new</span><span class="op">=</span><span class="st">"</span><span class="va">${name_original</span><span class="op">//</span><span class="ss">-</span><span class="op">/</span>_<span class="va">}</span><span class="st">"</span>             <span class="co"># replace all dashes with underscores</span></span>
-<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a><span class="va">name_new</span><span class="op">=</span><span class="st">"</span><span class="va">$(</span><span class="fu">sed</span> <span class="at">-E</span> <span class="st">'s/([A-Z]+)([A-Z][a-z])/\1_\2/g; s/([a-z0-9])([A-Z])/\1_\2/g'</span> <span class="op">&lt;&lt;&lt;</span> <span class="st">"</span><span class="va">$name_new</span><span class="st">"</span><span class="va">)</span><span class="st">"</span>  <span class="co"># split CamelCase words</span></span>
-<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a><span class="va">name_new</span><span class="op">=</span><span class="st">"</span><span class="va">${name_new</span><span class="op">,,</span><span class="va">}</span><span class="st">"</span>                     <span class="co"># convert to lowercase</span></span>
-<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a><span class="va">name_new</span><span class="op">=</span><span class="st">"</span><span class="va">${name_new</span><span class="op">%</span>_<span class="pp">*</span><span class="va">}</span><span class="st">_v</span><span class="va">${name_new</span><span class="op">##</span><span class="pp">*</span>_<span class="va">}</span><span class="st">"</span>   <span class="co"># insert "v" before the version</span></span>
-<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a><span class="va">name_new</span><span class="op">=</span><span class="st">"</span><span class="va">${name_new</span><span class="op">#</span>redcap_<span class="va">}</span><span class="st">"</span>               <span class="co"># remove "redcap_" prefix if present</span></span>
-<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a><span class="va">name_new</span><span class="op">=</span><span class="st">"</span><span class="va">${name_new</span><span class="op">#</span>red_cap_<span class="va">}</span><span class="st">"</span>              <span class="co"># remove "red_cap_" prefix if present</span></span>
-<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a><span class="va">name_new</span><span class="op">=</span><span class="st">"</span><span class="va">${name_new</span><span class="op">#</span>em_<span class="va">}</span><span class="st">"</span>                   <span class="co"># remove "em_" prefix if present</span></span>
-<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a><span class="co"># name_new="manually_entered_name_v1.2.3"    # uncomment this line to set the new name non-programmatically</span></span>
-<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> Renaming: <span class="pp">[</span><span class="st">"</span><span class="va">$name_original</span><span class="st">"</span><span class="pp">]</span> to <span class="pp">[</span><span class="st">"</span><span class="va">$name_new</span><span class="st">"</span><span class="pp">]</span></span>
-<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a><span class="co"># Verify the downloaded zip file exists</span></span>
-<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="kw">[[</span> <span class="ot">!</span> <span class="ot">-f</span> <span class="st">"</span><span class="va">${name_original}</span><span class="st">.zip"</span> <span class="kw">]];</span> <span class="cf">then</span></span>
-<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>  <span class="bu">echo</span> <span class="st">"Error: '</span><span class="va">${name_original}</span><span class="st">.zip' not found in </span><span class="va">$(</span><span class="bu">pwd</span><span class="va">)</span><span class="st">"</span> <span class="op">&gt;&amp;</span><span class="dv">2</span></span>
-<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a>  <span class="bu">echo</span> <span class="st">"Terminal session will close in 10 seconds."</span></span>
-<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a>  <span class="fu">sleep</span> 10</span>
-<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a>  <span class="bu">exit</span> 1</span>
-<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a><span class="cf">fi</span></span>
-<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a><span class="co"># Unzip the file into a directory.</span></span>
-<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a><span class="fu">unzip</span> <span class="st">"</span><span class="va">${name_original}</span><span class="st">.zip"</span></span>
-<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a><span class="co"># Rename the directory to fit REDCap expectations.</span></span>
-<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a><span class="fu">mv</span> <span class="st">"</span><span class="va">$name_original</span><span class="st">"</span> <span class="st">"</span><span class="va">$name_new</span><span class="st">"</span></span>
-<span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a><span class="co"># Move to the module directory</span></span>
-<span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> mv <span class="st">"</span><span class="va">$name_new</span><span class="st">"</span> <span class="st">"</span><span class="va">$web_redcap_modules_dir</span><span class="st">/</span><span class="va">$name_new</span><span class="st">"</span></span>
-<span id="cb1-43"><a href="#cb1-43" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-44"><a href="#cb1-44" aria-hidden="true" tabindex="-1"></a><span class="co"># Verify it was moved to the correct location.</span></span>
-<span id="cb1-45"><a href="#cb1-45" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> <span class="va">$web_redcap_modules_dir</span></span>
-<span id="cb1-46"><a href="#cb1-46" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-47"><a href="#cb1-47" aria-hidden="true" tabindex="-1"></a><span class="co"># Should see the new directory, as well as the existing one</span></span>
-<span id="cb1-48"><a href="#cb1-48" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span> <span class="at">-al</span></span>
-<span id="cb1-49"><a href="#cb1-49" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-50"><a href="#cb1-50" aria-hidden="true" tabindex="-1"></a><span class="va">to_module_dir</span><span class="op">=</span><span class="st">"</span><span class="va">$web_redcap_modules_dir</span><span class="st">/</span><span class="va">$name_new</span><span class="st">"</span></span>
-<span id="cb1-51"><a href="#cb1-51" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"</span><span class="va">$to_module_dir</span><span class="st">"</span></span>
-<span id="cb1-52"><a href="#cb1-52" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-53"><a href="#cb1-53" aria-hidden="true" tabindex="-1"></a><span class="co"># Verify the EM file exists</span></span>
-<span id="cb1-54"><a href="#cb1-54" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="kw">[[</span> <span class="ot">!</span> <span class="ot">-d</span> <span class="st">"</span><span class="va">$to_module_dir</span><span class="st">"</span> <span class="kw">]];</span> <span class="cf">then</span></span>
-<span id="cb1-55"><a href="#cb1-55" aria-hidden="true" tabindex="-1"></a>  <span class="bu">echo</span> <span class="st">"Error: '</span><span class="va">$to_module_dir</span><span class="st">' not found in </span><span class="va">$(</span><span class="bu">pwd</span><span class="va">)</span><span class="st">"</span> <span class="op">&gt;&amp;</span><span class="dv">2</span></span>
-<span id="cb1-56"><a href="#cb1-56" aria-hidden="true" tabindex="-1"></a>  <span class="bu">echo</span> <span class="st">"Terminal session will close in 10 seconds."</span></span>
-<span id="cb1-57"><a href="#cb1-57" aria-hidden="true" tabindex="-1"></a>  <span class="fu">sleep</span> 10</span>
-<span id="cb1-58"><a href="#cb1-58" aria-hidden="true" tabindex="-1"></a>  <span class="bu">exit</span> 1</span>
-<span id="cb1-59"><a href="#cb1-59" aria-hidden="true" tabindex="-1"></a><span class="cf">fi</span></span>
-<span id="cb1-60"><a href="#cb1-60" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-61"><a href="#cb1-61" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"</span><span class="va">$to_module_dir</span><span class="st">"</span></span>
-<span id="cb1-62"><a href="#cb1-62" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-63"><a href="#cb1-63" aria-hidden="true" tabindex="-1"></a><span class="co"># Set file &amp; directory permissions &amp; ownership</span></span>
-<span id="cb1-64"><a href="#cb1-64" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span> <span class="at">-al</span> <span class="st">"</span><span class="va">$to_module_dir</span><span class="st">"</span></span>
-<span id="cb1-65"><a href="#cb1-65" aria-hidden="true" tabindex="-1"></a><span class="fu">find</span> <span class="st">"</span><span class="va">$to_module_dir</span><span class="st">"</span> <span class="at">-type</span> d <span class="at">-exec</span> chmod 750 {} + <span class="co"># 750 - Directories: owner read/write/execute, group read/execute, others no access</span></span>
-<span id="cb1-66"><a href="#cb1-66" aria-hidden="true" tabindex="-1"></a><span class="fu">find</span> <span class="st">"</span><span class="va">$to_module_dir</span><span class="st">"</span> <span class="at">-type</span> f <span class="at">-exec</span> chmod 644 {} + <span class="co"># 644 - Files: owner read/write, group/others read only</span></span>
-<span id="cb1-67"><a href="#cb1-67" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> chown <span class="at">-R</span> <span class="at">--</span> <span class="st">"</span><span class="va">$owner_group</span><span class="st">"</span> <span class="st">"</span><span class="va">$to_module_dir</span><span class="st">"</span></span>
-<span id="cb1-68"><a href="#cb1-68" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-69"><a href="#cb1-69" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> ls <span class="at">-al</span> <span class="st">"</span><span class="va">$to_module_dir</span><span class="st">"</span></span>
-<span id="cb1-70"><a href="#cb1-70" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-71"><a href="#cb1-71" aria-hidden="true" tabindex="-1"></a><span class="co"># For SELinux context, typical on RHEL</span></span>
-<span id="cb1-72"><a href="#cb1-72" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> chcon <span class="at">-u</span> system_u <span class="at">-t</span> httpd_sys_content_t <span class="at">-R</span> <span class="st">"</span><span class="va">$to_module_dir</span><span class="st">"</span></span>
-<span id="cb1-73"><a href="#cb1-73" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-74"><a href="#cb1-74" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"Successful installation of [</span><span class="va">$name_new</span><span class="st">]"</span></span>
-<span id="cb1-75"><a href="#cb1-75" aria-hidden="true" tabindex="-1"></a><span class="co"># Clean up on dev machine:</span></span>
-<span id="cb1-76"><a href="#cb1-76" aria-hidden="true" tabindex="-1"></a><span class="co"># sudo rm -rf "$to_module_dir"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="va">name_original</span><span class="op">=</span><span class="st">"AddValidationTypes-1.2.2"</span>           <span class="co"># Do NOT include the zip file extension</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="co"># name_original="redcap-auto-save-value-2.1.0"     # A second example name</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="co"># name_original="redcap-em-survey-ui-tweaks-1.2.4" # A third example name</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="va">web_redcap_modules_dir</span><span class="op">=</span><span class="st">"/var/www/html/redcap/modules"</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="va">staging_dir</span><span class="op">=</span><span class="st">"</span><span class="va">$HOME</span><span class="st">/Downloads/upgrades/ems"</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="va">owner_group</span><span class="op">=</span><span class="st">"root:apache"</span>      <span class="co"># RHEL</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="co"># owner_group="root:www-data"  # Ubuntu</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="co"># Rename to fit REDCap expectations</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> <span class="va">$staging_dir</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="va">name_new</span><span class="op">=</span><span class="st">"</span><span class="va">${name_original</span><span class="op">//</span><span class="ss">-</span><span class="op">/</span>_<span class="va">}</span><span class="st">"</span>             <span class="co"># replace all dashes with underscores</span></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="va">name_new</span><span class="op">=</span><span class="st">"</span><span class="va">$(</span><span class="fu">sed</span> <span class="at">-E</span> <span class="st">'s/([A-Z]+)([A-Z][a-z])/\1_\2/g; s/([a-z0-9])([A-Z])/\1_\2/g'</span> <span class="op">&lt;&lt;&lt;</span> <span class="st">"</span><span class="va">$name_new</span><span class="st">"</span><span class="va">)</span><span class="st">"</span>  <span class="co"># split CamelCase words</span></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a><span class="va">name_new</span><span class="op">=</span><span class="st">"</span><span class="va">${name_new</span><span class="op">,,</span><span class="va">}</span><span class="st">"</span>                     <span class="co"># convert to lowercase</span></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a><span class="va">name_new</span><span class="op">=</span><span class="st">"</span><span class="va">${name_new</span><span class="op">%</span>_<span class="pp">*</span><span class="va">}</span><span class="st">_v</span><span class="va">${name_new</span><span class="op">##</span><span class="pp">*</span>_<span class="va">}</span><span class="st">"</span>   <span class="co"># insert "v" before the version</span></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a><span class="va">name_new</span><span class="op">=</span><span class="st">"</span><span class="va">${name_new</span><span class="op">#</span>redcap_<span class="va">}</span><span class="st">"</span>               <span class="co"># remove "redcap_" prefix if present</span></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a><span class="va">name_new</span><span class="op">=</span><span class="st">"</span><span class="va">${name_new</span><span class="op">#</span>red_cap_<span class="va">}</span><span class="st">"</span>              <span class="co"># remove "red_cap_" prefix if present</span></span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a><span class="va">name_new</span><span class="op">=</span><span class="st">"</span><span class="va">${name_new</span><span class="op">#</span>em_<span class="va">}</span><span class="st">"</span>                   <span class="co"># remove "em_" prefix if present</span></span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a><span class="co"># name_new="manually_entered_name_v1.2.3"    # uncomment this line to set the new name non-programmatically</span></span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> Renaming: <span class="pp">[</span><span class="st">"</span><span class="va">$name_original</span><span class="st">"</span><span class="pp">]</span> to <span class="pp">[</span><span class="st">"</span><span class="va">$name_new</span><span class="st">"</span><span class="pp">]</span></span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a><span class="co"># Verify the downloaded zip file exists</span></span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="kw">[[</span> <span class="ot">!</span> <span class="ot">-f</span> <span class="st">"</span><span class="va">${name_original}</span><span class="st">.zip"</span> <span class="kw">]];</span> <span class="cf">then</span></span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>  <span class="bu">echo</span> <span class="st">"Error: '</span><span class="va">${name_original}</span><span class="st">.zip' not found in </span><span class="va">$(</span><span class="bu">pwd</span><span class="va">)</span><span class="st">"</span> <span class="op">&gt;&amp;</span><span class="dv">2</span></span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>  <span class="bu">echo</span> <span class="st">"Terminal session will close in 10 seconds."</span></span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>  <span class="fu">sleep</span> 10</span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a>  <span class="bu">exit</span> 1</span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a><span class="cf">fi</span></span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a><span class="co"># Unzip the file into a directory.</span></span>
+<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a><span class="fu">unzip</span> <span class="st">"</span><span class="va">${name_original}</span><span class="st">.zip"</span></span>
+<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a><span class="co"># Rename the directory to fit REDCap expectations.</span></span>
+<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a><span class="fu">mv</span> <span class="st">"</span><span class="va">$name_original</span><span class="st">"</span> <span class="st">"</span><span class="va">$name_new</span><span class="st">"</span></span>
+<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a><span class="co"># Move to the module directory</span></span>
+<span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> mv <span class="st">"</span><span class="va">$name_new</span><span class="st">"</span> <span class="st">"</span><span class="va">$web_redcap_modules_dir</span><span class="st">/</span><span class="va">$name_new</span><span class="st">"</span></span>
+<span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1"></a><span class="co"># Verify it was moved to the correct location.</span></span>
+<span id="cb1-43"><a href="#cb1-43" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> <span class="va">$web_redcap_modules_dir</span></span>
+<span id="cb1-44"><a href="#cb1-44" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-45"><a href="#cb1-45" aria-hidden="true" tabindex="-1"></a><span class="co"># Should see the new directory, as well as the existing one</span></span>
+<span id="cb1-46"><a href="#cb1-46" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span> <span class="at">-al</span></span>
+<span id="cb1-47"><a href="#cb1-47" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-48"><a href="#cb1-48" aria-hidden="true" tabindex="-1"></a><span class="va">to_module_dir</span><span class="op">=</span><span class="st">"</span><span class="va">$web_redcap_modules_dir</span><span class="st">/</span><span class="va">$name_new</span><span class="st">"</span></span>
+<span id="cb1-49"><a href="#cb1-49" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"</span><span class="va">$to_module_dir</span><span class="st">"</span></span>
+<span id="cb1-50"><a href="#cb1-50" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-51"><a href="#cb1-51" aria-hidden="true" tabindex="-1"></a><span class="co"># Verify the EM file exists</span></span>
+<span id="cb1-52"><a href="#cb1-52" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="kw">[[</span> <span class="ot">!</span> <span class="ot">-d</span> <span class="st">"</span><span class="va">$to_module_dir</span><span class="st">"</span> <span class="kw">]];</span> <span class="cf">then</span></span>
+<span id="cb1-53"><a href="#cb1-53" aria-hidden="true" tabindex="-1"></a>  <span class="bu">echo</span> <span class="st">"Error: '</span><span class="va">$to_module_dir</span><span class="st">' not found in </span><span class="va">$(</span><span class="bu">pwd</span><span class="va">)</span><span class="st">"</span> <span class="op">&gt;&amp;</span><span class="dv">2</span></span>
+<span id="cb1-54"><a href="#cb1-54" aria-hidden="true" tabindex="-1"></a>  <span class="bu">echo</span> <span class="st">"Terminal session will close in 10 seconds."</span></span>
+<span id="cb1-55"><a href="#cb1-55" aria-hidden="true" tabindex="-1"></a>  <span class="fu">sleep</span> 10</span>
+<span id="cb1-56"><a href="#cb1-56" aria-hidden="true" tabindex="-1"></a>  <span class="bu">exit</span> 1</span>
+<span id="cb1-57"><a href="#cb1-57" aria-hidden="true" tabindex="-1"></a><span class="cf">fi</span></span>
+<span id="cb1-58"><a href="#cb1-58" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-59"><a href="#cb1-59" aria-hidden="true" tabindex="-1"></a><span class="co"># Set file &amp; directory permissions &amp; ownership</span></span>
+<span id="cb1-60"><a href="#cb1-60" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span> <span class="at">-al</span> <span class="st">"</span><span class="va">$to_module_dir</span><span class="st">"</span></span>
+<span id="cb1-61"><a href="#cb1-61" aria-hidden="true" tabindex="-1"></a><span class="fu">find</span> <span class="st">"</span><span class="va">$to_module_dir</span><span class="st">"</span> <span class="at">-type</span> d <span class="at">-exec</span> chmod 750 {} + <span class="co"># 750 - Directories: owner read/write/execute, group read/execute, others no access</span></span>
+<span id="cb1-62"><a href="#cb1-62" aria-hidden="true" tabindex="-1"></a><span class="fu">find</span> <span class="st">"</span><span class="va">$to_module_dir</span><span class="st">"</span> <span class="at">-type</span> f <span class="at">-exec</span> chmod 644 {} + <span class="co"># 644 - Files: owner read/write, group/others read only</span></span>
+<span id="cb1-63"><a href="#cb1-63" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> chown <span class="at">-R</span> <span class="at">--</span> <span class="st">"</span><span class="va">$owner_group</span><span class="st">"</span> <span class="st">"</span><span class="va">$to_module_dir</span><span class="st">"</span></span>
+<span id="cb1-64"><a href="#cb1-64" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-65"><a href="#cb1-65" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> ls <span class="at">-al</span> <span class="st">"</span><span class="va">$to_module_dir</span><span class="st">"</span></span>
+<span id="cb1-66"><a href="#cb1-66" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-67"><a href="#cb1-67" aria-hidden="true" tabindex="-1"></a><span class="co"># For SELinux context, typical on RHEL</span></span>
+<span id="cb1-68"><a href="#cb1-68" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> chcon <span class="at">-u</span> system_u <span class="at">-t</span> httpd_sys_content_t <span class="at">-R</span> <span class="st">"</span><span class="va">$to_module_dir</span><span class="st">"</span></span>
+<span id="cb1-69"><a href="#cb1-69" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-70"><a href="#cb1-70" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"Successful installation of [</span><span class="va">$name_new</span><span class="st">]"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="select-version-in-control-center" class="level3" data-number="18.1.5">
 <h3 data-number="18.1.5" class="anchored" data-anchor-id="select-version-in-control-center"><span class="header-section-number">18.1.5</span> Select Version in Control Center</h3>
@@ -848,7 +843,7 @@ gtag('config', 'G-H3G33LRV8Y', { 'anonymize_ip': true});
 <section id="similar-names-between-different-ems" class="level3" data-number="18.3.1">
 <h3 data-number="18.3.1" class="anchored" data-anchor-id="similar-names-between-different-ems"><span class="header-section-number">18.3.1</span> Similar Names between Different EMs</h3>
 <p>Some obstacles are common enough that different developers have released similar, but different EMs. Pay attention that you track the correct one.</p>
-<p>For example, thera are currently six hits for “image map” on the <a href="https://redcap.vumc.org/consortium/modules/index.php">REDCap Repo of EMs</a>.</p>
+<p>For example, there are currently six hits for “image map” on the <a href="https://redcap.vumc.org/consortium/modules/index.php">REDCap Repo of EMs</a>.</p>
 </section>
 <section id="em-name-changed-between-versions-of-the-same-em" class="level3" data-number="18.3.2">
 <h3 data-number="18.3.2" class="anchored" data-anchor-id="em-name-changed-between-versions-of-the-same-em"><span class="header-section-number">18.3.2</span> EM Name Changed between Versions of the Same EM</h3>
@@ -859,7 +854,7 @@ gtag('config', 'G-H3G33LRV8Y', { 'anonymize_ip': true});
 <p>If the connection between the new EM and the predecessor EM isn’t obvious to you, here are a few tricks as you poke around.</p>
 <ol type="1">
 <li><p>Poke around the <a href="https://redcap.vumc.org/consortium/modules/index.php">REDCap Repo for EMs</a>. Pay particular attention to the directory name in parentheses, that follows the EM’s name. In this example, it reads: &gt; Custom Imagemap (imagechecks_v1.18)</p></li>
-<li><p>A common source of discrepancy is the leading “redcap_” in the name. You may need to comment out the line <code>name_new="${name_new#redcap_}"</code>.</p></li>
+<li><p>A common source of discrepancy is the leading “redcap_” in the name. You may need to comment out the line <code>name_new="${name_new#redcap_}"</code>, and it’s neighbors.</p></li>
 <li><p>Search the contents of the files for the EMs for the package developer’s name with <a href="https://www.geeksforgeeks.org/linux-unix/grep-command-in-unixlinux/">grep</a><a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a></p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> grep <span class="at">-ril</span> <span class="st">"vanderschaeghe"</span></span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a></span>
@@ -867,12 +862,7 @@ gtag('config', 'G-H3G33LRV8Y', { 'anonymize_ip': true});
 <span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="co"># ./customimagemap_v1.18/config.json</span></span>
 <span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="co"># ./imagechecks_v1.17/config.json</span></span>
 <span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a><span class="co"># ./imagemap_radio_v1.9/config.json</span></span>
-<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a><span class="co"># ./hidden_by_role_v1.3/config.json</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<ul>
-<li><code>r</code>: recursively search subdirectories</li>
-<li><code>i</code>: case-insensitive matching</li>
-<li><code>l</code>: prints only the filenames with matching content</li>
-</ul></li>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a><span class="co"># ./hidden_by_role_v1.3/config.json</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
 <li><p>Search the top-level EM directory names for the old and new version numbers. (In this case 1.17 and 1.18).</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> find . <span class="at">-type</span> d <span class="at">-name</span> <span class="st">'*v1.17*'</span></span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Returned: ./imagechecks_v1.17</span></span>
@@ -911,11 +901,16 @@ gtag('config', 'G-H3G33LRV8Y', { 'anonymize_ip': true});
 </section>
 </section>
 </section>
-<section id="resources" class="level2" data-number="18.4">
-<h2 data-number="18.4" class="anchored" data-anchor-id="resources"><span class="header-section-number">18.4</span> Resources</h2>
+<section id="next-steps" class="level2" data-number="18.4">
+<h2 data-number="18.4" class="anchored" data-anchor-id="next-steps"><span class="header-section-number">18.4</span> Next Steps</h2>
+<p>This approach works well for small numbers of EMs. If you find that you’re installing and upgrading so many EMs that it is consuming a lot of your team’s time, consider using a script like the one Greg Neils <a href="https://redcap.vumc.org/community/post.php?id=217253&amp;comment=281939">has advocated</a>, which gets the new EMs directly from GitHub, and makes it more efficient to deploy to multiple webservers simultaneously.</p>
+</section>
+<section id="resources" class="level2" data-number="18.5">
+<h2 data-number="18.5" class="anchored" data-anchor-id="resources"><span class="header-section-number">18.5</span> Resources</h2>
+<p>The core of this approach was based on Daniel and Greg’s Community posts.</p>
 <ol type="1">
-<li><a href="https://dhps.lbg.ac.at/team/daniel-laxar/?lang=en">Daniel Laxar</a>’s Community post <a href="https://redcap.vumc.org/community/post.php?id=217253">217253</a></li>
-<li><a href="https://www.linkedin.com/in/greg-neils/">Greg Neil</a>’s script <a href="https://redcap.vumc.org/community/post.php?id=217253&amp;comment=281939">attached</a> in a comment of Community post <a href="https://redcap.vumc.org/community/post.php?id=217253">217253</a>.</li>
+<li><p><a href="https://dhps.lbg.ac.at/team/daniel-laxar/?lang=en">Daniel Laxar</a>’s Community post <a href="https://redcap.vumc.org/community/post.php?id=217253">217253</a></p></li>
+<li><p><a href="https://www.linkedin.com/in/greg-neils/">Greg Neil</a>’s script <a href="https://redcap.vumc.org/community/post.php?id=217253&amp;comment=281939">attached</a> in a comment of Community post <a href="https://redcap.vumc.org/community/post.php?id=217253">217253</a>.</p></li>
 </ol>
 <div class="callout callout-style-simple callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -937,7 +932,13 @@ gtag('config', 'G-H3G33LRV8Y', { 'anonymize_ip': true});
 <hr>
 <ol>
 <li id="fn1"><p>This threat is small, because as Greg Neils and others have said, almost always you can go back to the EM’s repository to download and install a previous version.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn2"><p>Explanation of grep options:<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2">Explanation of <code>grep</code> options:
+<ul>
+<li><code>r</code>: recursively search subdirectories</li>
+<li><code>i</code>: case-insensitive matching</li>
+<li><code>l</code>: prints only the filenames with matching content</li>
+</ul>
+<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></li>
 </ol>
 </section>
 
