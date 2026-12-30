@@ -174,12 +174,15 @@ To delete the EM:
    ```
 
    If you are concerned about removing it forever[^reinstall-em],
-   consider moving it to another directory that's not accessible to the webserver, like
+   consider moving it to another directory that's not accessible to the webserver.
 
    ```bash
    # Assuming the ~/old-ems directory already exists.
    sudo mv add_validation_types_v1.2.2/ ~/old-ems
    ```
+
+   This is our slight preference, because it's permitted a quick recovery when I messed up something,
+   like when the directory names don't align.
 
    [^reinstall-em]:
      This threat is small, because
@@ -219,6 +222,11 @@ If the connection between the new EM
 and the predecessor EM isn't obvious to you,
 here are a few tricks as you poke around.
 
+1. Poke around the [REDCap Repo for EMs](https://redcap.vumc.org/consortium/modules/index.php).
+   Pay particular attention to the directory name in parentheses, that follows the EM's name.
+   In this example, it reads:
+   > Custom Imagemap   (imagechecks_v1.18)
+
 1. Search the contents of the files for
    the EMs for the package developer's name
    with [grep](https://www.geeksforgeeks.org/linux-unix/grep-command-in-unixlinux/)[^grep-options]
@@ -254,11 +262,6 @@ here are a few tricks as you poke around.
    something like `sudo  grep -ril "image"`.
    In this case, the term "image" is so common
    that hundreds of files are returned.
-
-1. Poke around the [REDCap Repo for EMs](https://redcap.vumc.org/consortium/modules/index.php).
-   Pay particular attention to the directory name in parentheses, that follows the EM's name.
-   In this example, it reads:
-   > Custom Imagemap   (imagechecks_v1.18)
 
 ### Naming Convention Problems
 
