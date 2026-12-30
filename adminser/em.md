@@ -191,12 +191,18 @@ To delete the EM:
 
 ### EM Name Changed between Versions
 
+Here's another illustration how the names within and between versions of an EM aren't canonical.
+
 For example "Custom Imagemap - v1.17"
-to ""
+changed only to "Custom Imagemap - v1.18",
+despite the fact their directory names are much more different:
+"imagechecks_v1.17" vs "customimagemap_v1.18".
+This was enough that the convenient upgrade mechanism described above got confused and
+didn't link the two versions.
 
 If the connection between the new EM
-and the predecessor EM isn't obvious,
-here are a few tricks.
+and the predecessor EM isn't obvious to you,
+here are a few tricks as you poke around.
 
 1. Search the contents of the files for
    the EMs for the package developer's name
