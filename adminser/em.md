@@ -333,11 +333,19 @@ and makes it more efficient to deploy to multiple webservers simultaneously.
 ## Resources
 
 The core of this approach was based on Daniel and Greg's Community posts.
+Bas's material discusses many important details not covered here,
+such as configuration, developer tools, and system- and project-level module management.
 
 1. [Daniel Laxar](https://dhps.lbg.ac.at/team/daniel-laxar/?lang=en)'s Community post [217253](https://redcap.vumc.org/community/post.php?id=217253)
 
 1. [Greg Neils](https://www.linkedin.com/in/greg-neils/)'s script [attached](https://redcap.vumc.org/community/post.php?id=217253&comment=281939) in a comment of
    Community post [217253](https://redcap.vumc.org/community/post.php?id=217253).
+
+1. The [External Modules Overview and Manager](https://bdeveer.github.io/REDCap_KB_RAG/RC-EM-01_External-Modules-Overview-and-Manager/)
+   Chapter of
+   [REDCap Knowledge Base](https://bdeveer.github.io/REDCap_KB_RAG/) by Bas de Veer.
+
+1. Chapter 24 of [The REDCap Handbook](https://basdeveer.com/) by Bas de Veer.
 
 ::: {.callout-note appearance="simple"}
 
