@@ -99,7 +99,7 @@ make sure it's visible, with the correct version.
 If something happened, it might be easiest to delete the new directory with something like
 
 ```bash
-sudo rm -rf /var/www/html/redcap/add_validation_types_v1.2.2/
+sudo rm -rf /var/www/html/redcap/modules/add_validation_types_v1.2.2/
 ```
 
 then restart this section from the beginning.
