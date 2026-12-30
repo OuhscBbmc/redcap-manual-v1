@@ -599,8 +599,9 @@ gtag('config', 'G-H3G33LRV8Y', { 'anonymize_ip': true});
   </ul></li>
   <li><a href="#troubleshooting" id="toc-troubleshooting" class="nav-link" data-scroll-target="#troubleshooting"><span class="header-section-number">18.3</span> Troubleshooting</a>
   <ul class="collapse">
-  <li><a href="#naming-problems" id="toc-naming-problems" class="nav-link" data-scroll-target="#naming-problems"><span class="header-section-number">18.3.1</span> Naming Problems</a></li>
-  <li><a href="#double-checking" id="toc-double-checking" class="nav-link" data-scroll-target="#double-checking"><span class="header-section-number">18.3.2</span> Double-checking</a></li>
+  <li><a href="#em-name-changed-between-versions" id="toc-em-name-changed-between-versions" class="nav-link" data-scroll-target="#em-name-changed-between-versions"><span class="header-section-number">18.3.1</span> EM Name Changed between Versions</a></li>
+  <li><a href="#naming-convention-problems" id="toc-naming-convention-problems" class="nav-link" data-scroll-target="#naming-convention-problems"><span class="header-section-number">18.3.2</span> Naming Convention Problems</a></li>
+  <li><a href="#double-checking" id="toc-double-checking" class="nav-link" data-scroll-target="#double-checking"><span class="header-section-number">18.3.3</span> Double-checking</a></li>
   </ul></li>
   <li><a href="#resources" id="toc-resources" class="nav-link" data-scroll-target="#resources"><span class="header-section-number">18.4</span> Resources</a></li>
   </ul>
@@ -837,12 +838,38 @@ gtag('config', 'G-H3G33LRV8Y', { 'anonymize_ip': true});
 </section>
 <section id="troubleshooting" class="level2" data-number="18.3">
 <h2 data-number="18.3" class="anchored" data-anchor-id="troubleshooting"><span class="header-section-number">18.3</span> Troubleshooting</h2>
-<section id="naming-problems" class="level3" data-number="18.3.1">
-<h3 data-number="18.3.1" class="anchored" data-anchor-id="naming-problems"><span class="header-section-number">18.3.1</span> Naming Problems</h3>
+<section id="em-name-changed-between-versions" class="level3" data-number="18.3.1">
+<h3 data-number="18.3.1" class="anchored" data-anchor-id="em-name-changed-between-versions"><span class="header-section-number">18.3.1</span> EM Name Changed between Versions</h3>
+<p>For example “Custom Imagemap - v1.17” to “”</p>
+<p>If the connection between the new EM and the predecessor EM isn’t obvious, here are a few tricks.</p>
+<ol type="1">
+<li><p>Search the contents of the files for the EMs for the package developer’s name with <a href="https://www.geeksforgeeks.org/linux-unix/grep-command-in-unixlinux/">grep</a><a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> grep <span class="at">-ril</span> <span class="st">"vanderschaeghe"</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Returned four hits:</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="co"># ./customimagemap_v1.18/config.json</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="co"># ./imagechecks_v1.17/config.json</span></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a><span class="co"># ./imagemap_radio_v1.9/config.json</span></span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a><span class="co"># ./hidden_by_role_v1.3/config.json</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<ul>
+<li><code>r</code>: recursively search subdirectories</li>
+<li><code>i</code>: case-insensitive matching</li>
+<li><code>l</code>: prints only the filenames with matching content</li>
+</ul></li>
+<li><p>Search the top-level EM directory names for the old and new version numbers. (In this case 1.17 and 1.18).</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> find . <span class="at">-type</span> d <span class="at">-name</span> <span class="st">'*v1.17*'</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Returned: ./imagechecks_v1.17</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> find . <span class="at">-type</span> d <span class="at">-name</span> <span class="st">'*v1.18*'</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Returned: ./customimagemap_v1.18</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
+<li><p>You <em>could</em> search for a word in the EM with something like <code>sudo  grep -ril "image"</code>. In this case, the term “image” is so common that hundreds of files are returned.</p></li>
+</ol>
+</section>
+<section id="naming-convention-problems" class="level3" data-number="18.3.2">
+<h3 data-number="18.3.2" class="anchored" data-anchor-id="naming-convention-problems"><span class="header-section-number">18.3.2</span> Naming Convention Problems</h3>
 <p>The zip file download from the “Releases” page of the EM repo, typically doesn’t match REDCap’s desired naming convention. The script above tries to standardize the format programmatically in a few ways.</p>
 <p>If it doesn’t fit your desired name, then uncomment the following line in the script, and set it to the desired value: <code>name_new="manually_entered_name_v1.2.3"</code></p>
-<section id="snake-case-and-v" class="level4" data-number="18.3.1.1">
-<h4 data-number="18.3.1.1" class="anchored" data-anchor-id="snake-case-and-v"><span class="header-section-number">18.3.1.1</span> Snake Case and “v”</h4>
+<section id="snake-case-and-v" class="level4" data-number="18.3.2.1">
+<h4 data-number="18.3.2.1" class="anchored" data-anchor-id="snake-case-and-v"><span class="header-section-number">18.3.2.1</span> Snake Case and “v”</h4>
 <p>The script above tries to standardize the format programmatically by</p>
 <ol type="1">
 <li>replacing dashes with underscores,</li>
@@ -851,17 +878,17 @@ gtag('config', 'G-H3G33LRV8Y', { 'anonymize_ip': true});
 </ol>
 <p>If you need to manually specify the eventual name, just directly set the value of <code>name_new</code> before the line that starts with <code>echo Renaming</code>.</p>
 </section>
-<section id="removing-leading-redcap-in-name" class="level4" data-number="18.3.1.2">
-<h4 data-number="18.3.1.2" class="anchored" data-anchor-id="removing-leading-redcap-in-name"><span class="header-section-number">18.3.1.2</span> Removing Leading “redcap” in Name</h4>
+<section id="removing-leading-redcap-in-name" class="level4" data-number="18.3.2.2">
+<h4 data-number="18.3.2.2" class="anchored" data-anchor-id="removing-leading-redcap-in-name"><span class="header-section-number">18.3.2.2</span> Removing Leading “redcap” in Name</h4>
 <p>The script also standardizes the programmatically by removing “redcap_” from the beginning of the name. It won’t cause an error (like dashes will cause an error), but it seems like a lot of EMs will start with “redcap” in the name on the GitHub releases page, but drop it for the name. This script tries to keep things more consistent.</p>
 <p>Note that this eventual directory name is <em>not</em> what is seen in the REDCap Control Center. That name is controlled by the <code>name</code> entry in its config.json file, which is found in the root directory of each EM.</p>
 <p>{Can someone please double-check this section especially?}</p>
 </section>
 </section>
-<section id="double-checking" class="level3" data-number="18.3.2">
-<h3 data-number="18.3.2" class="anchored" data-anchor-id="double-checking"><span class="header-section-number">18.3.2</span> Double-checking</h3>
-<section id="new-em-isnt-visible-in-the-available-modules-popout" class="level4" data-number="18.3.2.1">
-<h4 data-number="18.3.2.1" class="anchored" data-anchor-id="new-em-isnt-visible-in-the-available-modules-popout"><span class="header-section-number">18.3.2.1</span> New EM isn’t Visible in the “Available Modules” Popout</h4>
+<section id="double-checking" class="level3" data-number="18.3.3">
+<h3 data-number="18.3.3" class="anchored" data-anchor-id="double-checking"><span class="header-section-number">18.3.3</span> Double-checking</h3>
+<section id="new-em-isnt-visible-in-the-available-modules-popout" class="level4" data-number="18.3.3.1">
+<h4 data-number="18.3.3.1" class="anchored" data-anchor-id="new-em-isnt-visible-in-the-available-modules-popout"><span class="header-section-number">18.3.3.1</span> New EM isn’t Visible in the “Available Modules” Popout</h4>
 <p>This is actually fine. EMs appear here only if they’re not installed, or if they’re installed with another (newer or older) version visible in <code>.../redcap/modules/</code>.</p>
 <p>If this is your first time installing the EM, or you’ve deleted the older versions, it <em>shouldn’t</em> appear when you click the green “Enable a Module” button.</p>
 </section>
@@ -893,6 +920,7 @@ gtag('config', 'G-H3G33LRV8Y', { 'anonymize_ip': true});
 <hr>
 <ol>
 <li id="fn1"><p>This threat is small, because as Greg Neils and others have said, almost always you can go back to the EM’s repository to download and install a previous version.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p>Explanation of grep options:<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 </ol>
 </section>
 
