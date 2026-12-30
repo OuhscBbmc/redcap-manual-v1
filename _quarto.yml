@@ -117,7 +117,7 @@ book:
     chapters:
     - adminser/security.md
     - adminser/upgrade.md
-    - adminser/em.md
+    - adminser/eminstall.md
 
   - part: Checklists
     chapters:
