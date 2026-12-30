@@ -92,7 +92,7 @@ where they are visible and available to users.
 On a Linux distribution like RHEL, the code is:
 
 ```bash
-{{< include em-upgrade.sh >}}
+{{< include em-install.sh >}}
 ```
 
 ### Select Version in Control Center
