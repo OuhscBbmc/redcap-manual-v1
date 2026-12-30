@@ -86,7 +86,7 @@ In the "External Modules - Module Manager" page of the Control Center,
 click the green "Enable a module" and find the EM's corresponding entry.
 
 New entries will say "(Not enabled)",
-while existing entries to updated will show the version like "(Current version: v2.0.1)".
+while existing entries to be updated will show the version like "(Current version: v2.0.1)".
 Choose the most recent version from the dropdown,
 then click the green "Enable" button (visible for new EMs) or
 the green "Change Version" button (visible for existing EMs).
@@ -124,19 +124,19 @@ consider pursuing the following steps.
    by clicking the gray "View Usage" button.
 1. Identify the admins of those projects
    by then clicking the gray "Export List With Design Rights Users" button.
-1. Notify them that the EM eventually will be not be available.
+1. Notify them that the EM eventually will be not available.
    Work with them to arrive at a reasonable timeline.
    (Let's say it will take them three weeks to safely adopt another approach.)
 
 1. _Disable_ the EM after three weeks.
-1. _Delete_ them EM after another few weeks.
+1. _Delete_ the EM after another few weeks.
 
 ::: {.callout-warning appearance="simple"}
 
 ## Delete Immediately if Security Concerns Exist
 
 Feel empowered to abandon this slow-moving transition
-if there is reason to suspect the EM is presents a security vulnerability.
+if there is reason to suspect the EM presents a security vulnerability.
 
 Both the PHP code of the EM,
 and any dependent packages should be considered.
@@ -181,7 +181,7 @@ To delete the EM:
    sudo mv add_validation_types_v1.2.2/ ~/old-ems
    ```
 
-   This is our slight preference, because it's permitted a quick recovery when I messed up something,
+   This is our slight preference, because it's permitted a quick recovery when we messed up something,
    like when the directory names don't align.
 
    [^reinstall-em]:
@@ -225,18 +225,19 @@ here are a few tricks as you poke around.
 1. Poke around the [REDCap Repo for EMs](https://redcap.vumc.org/consortium/modules/index.php).
    Pay particular attention to the directory name in parentheses, that follows the EM's name.
    In this example, it reads:
+
    > Custom Imagemap   (imagechecks_v1.18)
 
 1. A common source of discrepancy is the leading "redcap_" in the name.
    You may need to comment out the line
    `name_new="${name_new#redcap_}"`,
-   and it's neighbors.
+   and its neighbors.
 
-1. Search the contents of the files for
-   the EMs for the package developer's name
+1. Search the contents of the EMs' files for the developer's name
    with [grep](https://www.geeksforgeeks.org/linux-unix/grep-command-in-unixlinux/)[^grep-options]
 
    ```bash
+   cd /var/www/html/redcap/modules
    sudo grep -ril "vanderschaeghe"
 
    # Returned four hits:
@@ -256,6 +257,7 @@ here are a few tricks as you poke around.
    (In this case 1.17 and 1.18).
 
    ```bash
+   cd /var/www/html/redcap/modules
    sudo find . -type d -name '*v1.17*'
    # Returned: ./imagechecks_v1.17
    sudo find . -type d -name '*v1.18*'
@@ -282,7 +284,8 @@ The script above tries to standardize the format programmatically by
 
 1. replacing dashes with underscores,
 1. [converting](https://khalilstemmler.com/blogs/camel-case-snake-case-pascal-case/) PascalCase and CamelCase to snake_case, and
-1. inserting a "v" before the semantic version number.
+1. inserting a "v" before the semantic version number,
+   if it's missing.
 
 If you need to manually specify the eventual name,
 just directly set the value of `name_new`
@@ -290,11 +293,12 @@ before the line that starts with `echo Renaming`.
 
 #### Removing Leading "redcap" in Name
 
-The script also standardizes the programmatically by removing "redcap_"
+The script also standardizes the name programmatically by removing "redcap_"
 from the beginning of the name.
+(As well as variations that started like "REDCap_" or "redcap_em_")
 It won't cause an error (like dashes will cause an error),
 but it seems like a lot of EMs will start with "redcap" in the name on the GitHub releases page,
-but drop it for the name.
+but drop it from the directory name.
 This script tries to keep things more consistent.
 
 Note that this eventual directory name is _not_ what is seen in the REDCap Control Center.
@@ -308,7 +312,7 @@ which is found in the root directory of each EM.
 #### New EM isn't Visible in the "Available Modules" Popout
 
 This is actually fine.
-EMs appear here only if they're not installed,
+EMs appear here only if they're not enabled,
 or if they're installed with another (newer or older) version visible in
 `.../redcap/modules/`.
 
@@ -332,7 +336,7 @@ The core of this approach was based on Daniel and Greg's Community posts.
 
 1. [Daniel Laxar](https://dhps.lbg.ac.at/team/daniel-laxar/?lang=en)'s Community post [217253](https://redcap.vumc.org/community/post.php?id=217253)
 
-1. [Greg Neil](https://www.linkedin.com/in/greg-neils/)'s script [attached](https://redcap.vumc.org/community/post.php?id=217253&comment=281939) in a comment of
+1. [Greg Neils](https://www.linkedin.com/in/greg-neils/)'s script [attached](https://redcap.vumc.org/community/post.php?id=217253&comment=281939) in a comment of
    Community post [217253](https://redcap.vumc.org/community/post.php?id=217253).
 
 ::: {.callout-note appearance="simple"}
