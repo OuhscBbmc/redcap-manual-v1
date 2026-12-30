@@ -39,8 +39,8 @@ As described in the Control Center's page for External Modules (EMs):
 
 This chapter focuses on installing and upgrading an EM.
 
-See the @sec-adminser-eminstall-resources for coverage of other topics, such as
-configuring an EM for your institution's risk profile and,
+See the @sec-adminser-eminstall-resources for resources for other important topics, such as
+configuring an EM for your institution's risk profile, and
 developing a new EM to fit an unmet need.
 
 ## Install/Upgrade
@@ -92,14 +92,19 @@ of the user's home directory.
 
 ### Install on Web Server
 
-The EM code resides on the web server, so log into that machine.
+Log into the web server, where the EM code resides.
+Then the process involves a handful of steps.
 
-Decompress the files and
-move them to the appropriate REDCap modules folder
-where it is available to the service like Apache, nginx, or IIS.
+1. Determine the new name for the EM's directory.
+1. Decompress the zip file
+1. Set permissions and owners for the directory files.
+1. Move the files to the appropriate REDCap modules folder
+   where it is available to the service like Apache, nginx, or IIS.
 
 On a Linux distribution like RHEL,
-the [code](https://github.com/OuhscBbmc/redcap-manual-v1/blob/main/adminser/em-install.sh) is:
+the [code](https://github.com/OuhscBbmc/redcap-manual-v1/blob/main/adminser/em-install.sh)
+will be something like this,
+which includes some precautionary checks along the way:
 
 ```bash
 {{< include em-install.sh >}}
@@ -112,11 +117,14 @@ click the green "Enable a module" and find the EM's corresponding entry.
 
 This is the first difference (of two) between installing vs upgrading an EM:
 
-New entries will say "(Not enabled)",
-while existing entries to be updated will show the version like "(Current version: v2.0.1)".
+When _installing_, the new entry will say "(Not enabled)".
 Choose the most recent version from the dropdown,
-then click the green "Enable" button (visible for new EMs) or
-the green "Change Version" button (visible for existing EMs).
+then click the green "Enable" button.
+
+However when _updating_, the existing entry will show the version like
+"(Current version: v2.0.1)".
+Choose the most recent version from the dropdown,
+the green "Change Version" button.
 
 ### Double-check EM is Available
 
@@ -144,14 +152,16 @@ Remember that any unused piece of software (REDCap, EM, or otherwise) is both
 1. a potential security vulnerability whose risk-reward ratio might not be justified.
 
 When you see an EM that's no longer worth the support costs and security risks,
-consider pursuing the following steps.
+consider the following path.
 
 1. Identify the projects still using the EM,
    by clicking the gray "View Usage" button.
+   Note that some project may be merely test projects
+   that aren't involved in any research workflow.
 1. Identify the admins of those projects
    by then clicking the gray "Export List With Design Rights Users" button.
 1. Notify the admins that the EM eventually will be not available.
-   Work with them to arrive at a reasonable timeline.
+   Work with them to set a reasonable timeline.
    (Let's say it will take them three weeks to safely adopt another approach.)
 
 1. _Disable_ the EM after three weeks.
@@ -222,6 +232,8 @@ This is the second difference (of two) between installing vs upgrading an EM:
 
 After an EM has been upgraded and is running stably,
 take time to delete old EM versions.
+After installing an EM for the first time,
+there shouldn't be a previous version to delete.
 
 ## Troubleshooting
 
@@ -231,7 +243,7 @@ Here are common snags we have encountered.
 
 Some obstacles are common enough that different developers have released similar,
 but different EMs.
-Pay attention that you track the correct one.
+Pay attention to subtle naming differences.
 
 For example, there are currently six hits for "image map"
 on the [REDCap Repo of EMs](https://redcap.vumc.org/consortium/modules/index.php).
@@ -244,8 +256,8 @@ For example, the name "Custom Imagemap - v1.17"
 changed only to "Custom Imagemap - v1.18",
 despite the fact their directory names are much more different:
 "imagechecks_v1.17" vs "customimagemap_v1.18".
-This was enough that the convenient upgrade mechanism described above got confused and
-didn't link the two versions.
+This difference was enough that the convenient upgrade mechanism described above got confused,
+and didn't link the two versions to provide a straight-forward upgrade.
 
 A short-term solution is to rename the new version's directory
 to match the old version's style.
@@ -258,7 +270,7 @@ and the predecessor EM isn't obvious to you,
 here are a few tricks as you poke around.
 
 1. Examine the [REDCap Repo for EMs](https://redcap.vumc.org/consortium/modules/index.php).
-   Pay particular attention to the directory name in parentheses, that follows the EM's name.
+   Pay attention particularly to the directory name in parentheses, that follows the EM's name.
    In this example, it reads:
 
    > Custom Imagemap   (imagechecks_v1.18)
@@ -270,7 +282,7 @@ here are a few tricks as you poke around.
    in order to stay consistent.
 
 1. Search the contents of the EMs' files for the developer's name
-   with [grep](https://www.geeksforgeeks.org/linux-unix/grep-command-in-unixlinux/)[^grep-options]
+   with [grep](https://www.geeksforgeeks.org/linux-unix/grep-command-in-unixlinux/)[^grep-options].
 
    ```bash
    cd /var/www/html/redcap/modules
@@ -290,7 +302,7 @@ here are a few tricks as you poke around.
      * `l`: prints only the filenames with matching content
 
 1. Search the top-level EM directory names for the old and new version numbers.
-   (In this case 1.17 and 1.18).
+   (In this case, 1.17 and 1.18).
 
    ```bash
    cd /var/www/html/redcap/modules
@@ -300,14 +312,14 @@ here are a few tricks as you poke around.
    # Returned: ./customimagemap_v1.18
    ```
 
-1. You _could_ search for a word in the EM with
+1. You could search for a word in the EM with
    something like `sudo  grep -ril "image"`.
    Unfortunately in this case, the term "image" is so common
    that hundreds of files are returned.
 
 ### Naming Convention Problems
 
-The zip file downloaded from the "Releases" page of the EM repo
+The zip file downloaded from the Releases page of the EM repo
 typically doesn't match REDCap's desired naming convention.
 The script above tries to standardize the format programmatically in a few ways.
 
@@ -319,7 +331,7 @@ and set it to the desired value: `name_new="manually_entered_name_v1.2.3"`
 The script above tries to standardize the format programmatically by
 
 1. replacing dashes with underscores,
-1. [converting](https://khalilstemmler.com/blogs/camel-case-snake-case-pascal-case/) PascalCase and CamelCase to snake_case, and
+1. [converting](https://khalilstemmler.com/blogs/camel-case-snake-case-pascal-case/) PascalCase and camelCase to snake_case, and
 1. inserting a "v" before the semantic version number,
    if it's missing.
 

@@ -13,7 +13,7 @@ staging_dir="$HOME/Downloads/upgrades/ems"
 owner_group="root:apache"      # RHEL
 # owner_group="root:www-data"  # Ubuntu
 
-# Rename to fit REDCap expectations
+# Rename directory to fit REDCap expectations
 cd "$staging_dir"
 name_new="${name_original//-/_}"             # replace all dashes with underscores
 name_new="$(sed -E 's/([A-Z]+)([A-Z][a-z])/\1_\2/g; s/([a-z0-9])([A-Z])/\1_\2/g' <<< "$name_new")"  # split CamelCase words
