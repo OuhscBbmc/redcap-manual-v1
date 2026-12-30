@@ -186,7 +186,52 @@ To delete the EM:
 
 ## Troubleshooting
 
-### Naming Problems
+### EM Name Changed between Versions
+
+For example "Custom Imagemap - v1.17"
+to ""
+
+If the connection between the new EM
+and the predecessor EM isn't obvious,
+here are a few tricks.
+
+1. Search the contents of the files for
+   the EMs for the package developer's name
+   with [grep](https://www.geeksforgeeks.org/linux-unix/grep-command-in-unixlinux/)[^grep-options]
+
+   ```bash
+   sudo grep -ril "vanderschaeghe"
+
+   # Returned four hits:
+   # ./customimagemap_v1.18/config.json
+   # ./imagechecks_v1.17/config.json
+   # ./imagemap_radio_v1.9/config.json
+   # ./hidden_by_role_v1.3/config.json
+   ```
+
+   [^grep-options]:
+     Explanation of grep options:
+
+     * `r`: recursively search subdirectories
+     * `i`: case-insensitive matching
+     * `l`: prints only the filenames with matching content
+
+1. Search the top-level EM directory names for the old and new version numbers.
+   (In this case 1.17 and 1.18).
+
+   ```bash
+   sudo find . -type d -name '*v1.17*'
+   # Returned: ./imagechecks_v1.17
+   sudo find . -type d -name '*v1.18*'
+   # Returned: ./customimagemap_v1.18
+   ```
+
+1. You _could_ search for a word in the EM with
+   something like `sudo  grep -ril "image"`.
+   In this case, the term "image" is so common
+   that hundreds of files are returned.
+
+### Naming Convention Problems
 
 The zip file download from the "Releases" page of the EM repo,
 typically doesn't match REDCap's desired naming convention.
