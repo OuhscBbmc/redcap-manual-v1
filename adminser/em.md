@@ -227,6 +227,10 @@ here are a few tricks as you poke around.
    In this example, it reads:
    > Custom Imagemap   (imagechecks_v1.18)
 
+1. A common source of discrepancy is the leading "redcap_" in the name.
+   You may need to comment out the line
+   `name_new="${name_new#redcap_}"`.
+
 1. Search the contents of the files for
    the EMs for the package developer's name
    with [grep](https://www.geeksforgeeks.org/linux-unix/grep-command-in-unixlinux/)[^grep-options]
