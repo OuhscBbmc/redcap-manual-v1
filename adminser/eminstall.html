@@ -8,7 +8,7 @@
 
 <meta name="author" content="Will Beasley">
 
-<title>18&nbsp; External Module Management – REDCap Manual for OU</title>
+<title>18&nbsp; External Module Installation – REDCap Manual for OU</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -129,7 +129,7 @@ gtag('config', 'G-H3G33LRV8Y', { 'anonymize_ip': true});
 
 <link rel="stylesheet" href="../assets/font-awesome.css">
 <link rel="stylesheet" href="../assets/tables.css">
-<meta name="citation_title" content="External Module Management">
+<meta name="citation_title" content="External Module Installation">
 <meta name="citation_abstract" content="Keep your server's EMs updated with the newest features and security fixes.
 ">
 <meta name="citation_author" content="Will Beasley">
@@ -315,7 +315,7 @@ gtag('config', 'G-H3G33LRV8Y', { 'anonymize_ip': true});
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../adminser/security.html">Server Admin</a></li><li class="breadcrumb-item"><a href="../adminser/em.html"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">External Module Management</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../adminser/security.html">Server Admin</a></li><li class="breadcrumb-item"><a href="../adminser/eminstall.html"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">External Module Installation</span></a></li></ol></nav>
         <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
@@ -526,8 +526,8 @@ gtag('config', 'G-H3G33LRV8Y', { 'anonymize_ip': true});
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../adminser/em.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">External Module Management</span></span></a>
+  <a href="../adminser/eminstall.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">External Module Installation</span></span></a>
   </div>
 </li>
       </ul>
@@ -582,40 +582,41 @@ gtag('config', 'G-H3G33LRV8Y', { 'anonymize_ip': true});
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#installupgrade" id="toc-installupgrade" class="nav-link active" data-scroll-target="#installupgrade"><span class="header-section-number">18.1</span> Install/Upgrade</a>
+  <li><a href="#overview" id="toc-overview" class="nav-link active" data-scroll-target="#overview"><span class="header-section-number">18.1</span> Overview</a></li>
+  <li><a href="#installupgrade" id="toc-installupgrade" class="nav-link" data-scroll-target="#installupgrade"><span class="header-section-number">18.2</span> Install/Upgrade</a>
   <ul class="collapse">
-  <li><a href="#identify-an-em-to-install-or-update" id="toc-identify-an-em-to-install-or-update" class="nav-link" data-scroll-target="#identify-an-em-to-install-or-update"><span class="header-section-number">18.1.1</span> Identify an EM to Install or Update</a></li>
-  <li><a href="#download-new-version-from-github" id="toc-download-new-version-from-github" class="nav-link" data-scroll-target="#download-new-version-from-github"><span class="header-section-number">18.1.2</span> Download New Version from GitHub</a></li>
-  <li><a href="#transfer-file" id="toc-transfer-file" class="nav-link" data-scroll-target="#transfer-file"><span class="header-section-number">18.1.3</span> Transfer file</a></li>
-  <li><a href="#update-web-server" id="toc-update-web-server" class="nav-link" data-scroll-target="#update-web-server"><span class="header-section-number">18.1.4</span> Update Web Server</a></li>
-  <li><a href="#select-version-in-control-center" id="toc-select-version-in-control-center" class="nav-link" data-scroll-target="#select-version-in-control-center"><span class="header-section-number">18.1.5</span> Select Version in Control Center</a></li>
-  <li><a href="#double-check-em-is-available" id="toc-double-check-em-is-available" class="nav-link" data-scroll-target="#double-check-em-is-available"><span class="header-section-number">18.1.6</span> Double-check EM is Available</a></li>
+  <li><a href="#identify-an-em-to-install-or-update" id="toc-identify-an-em-to-install-or-update" class="nav-link" data-scroll-target="#identify-an-em-to-install-or-update"><span class="header-section-number">18.2.1</span> Identify an EM to Install or Update</a></li>
+  <li><a href="#download-new-version-from-github" id="toc-download-new-version-from-github" class="nav-link" data-scroll-target="#download-new-version-from-github"><span class="header-section-number">18.2.2</span> Download New Version from GitHub</a></li>
+  <li><a href="#transfer-file" id="toc-transfer-file" class="nav-link" data-scroll-target="#transfer-file"><span class="header-section-number">18.2.3</span> Transfer file</a></li>
+  <li><a href="#update-web-server" id="toc-update-web-server" class="nav-link" data-scroll-target="#update-web-server"><span class="header-section-number">18.2.4</span> Update Web Server</a></li>
+  <li><a href="#select-version-in-control-center" id="toc-select-version-in-control-center" class="nav-link" data-scroll-target="#select-version-in-control-center"><span class="header-section-number">18.2.5</span> Select Version in Control Center</a></li>
+  <li><a href="#double-check-em-is-available" id="toc-double-check-em-is-available" class="nav-link" data-scroll-target="#double-check-em-is-available"><span class="header-section-number">18.2.6</span> Double-check EM is Available</a></li>
   </ul></li>
-  <li><a href="#clean-up" id="toc-clean-up" class="nav-link" data-scroll-target="#clean-up"><span class="header-section-number">18.2</span> Clean Up</a>
+  <li><a href="#clean-up" id="toc-clean-up" class="nav-link" data-scroll-target="#clean-up"><span class="header-section-number">18.3</span> Clean Up</a>
   <ul class="collapse">
-  <li><a href="#em-lifecycle" id="toc-em-lifecycle" class="nav-link" data-scroll-target="#em-lifecycle"><span class="header-section-number">18.2.1</span> EM Lifecycle</a></li>
-  <li><a href="#disable" id="toc-disable" class="nav-link" data-scroll-target="#disable"><span class="header-section-number">18.2.2</span> Disable</a></li>
-  <li><a href="#delete" id="toc-delete" class="nav-link" data-scroll-target="#delete"><span class="header-section-number">18.2.3</span> Delete</a></li>
+  <li><a href="#em-lifecycle" id="toc-em-lifecycle" class="nav-link" data-scroll-target="#em-lifecycle"><span class="header-section-number">18.3.1</span> EM Lifecycle</a></li>
+  <li><a href="#disable" id="toc-disable" class="nav-link" data-scroll-target="#disable"><span class="header-section-number">18.3.2</span> Disable</a></li>
+  <li><a href="#delete" id="toc-delete" class="nav-link" data-scroll-target="#delete"><span class="header-section-number">18.3.3</span> Delete</a></li>
   </ul></li>
-  <li><a href="#troubleshooting" id="toc-troubleshooting" class="nav-link" data-scroll-target="#troubleshooting"><span class="header-section-number">18.3</span> Troubleshooting</a>
+  <li><a href="#troubleshooting" id="toc-troubleshooting" class="nav-link" data-scroll-target="#troubleshooting"><span class="header-section-number">18.4</span> Troubleshooting</a>
   <ul class="collapse">
-  <li><a href="#similar-names-between-different-ems" id="toc-similar-names-between-different-ems" class="nav-link" data-scroll-target="#similar-names-between-different-ems"><span class="header-section-number">18.3.1</span> Similar Names between Different EMs</a></li>
-  <li><a href="#em-name-changed-between-versions-of-the-same-em" id="toc-em-name-changed-between-versions-of-the-same-em" class="nav-link" data-scroll-target="#em-name-changed-between-versions-of-the-same-em"><span class="header-section-number">18.3.2</span> EM Name Changed between Versions of the Same EM</a></li>
-  <li><a href="#naming-convention-problems" id="toc-naming-convention-problems" class="nav-link" data-scroll-target="#naming-convention-problems"><span class="header-section-number">18.3.3</span> Naming Convention Problems</a></li>
-  <li><a href="#double-checking" id="toc-double-checking" class="nav-link" data-scroll-target="#double-checking"><span class="header-section-number">18.3.4</span> Double-checking</a></li>
+  <li><a href="#similar-names-between-different-ems" id="toc-similar-names-between-different-ems" class="nav-link" data-scroll-target="#similar-names-between-different-ems"><span class="header-section-number">18.4.1</span> Similar Names between Different EMs</a></li>
+  <li><a href="#em-name-changed-between-versions-of-the-same-em" id="toc-em-name-changed-between-versions-of-the-same-em" class="nav-link" data-scroll-target="#em-name-changed-between-versions-of-the-same-em"><span class="header-section-number">18.4.2</span> EM Name Changed between Versions of the Same EM</a></li>
+  <li><a href="#naming-convention-problems" id="toc-naming-convention-problems" class="nav-link" data-scroll-target="#naming-convention-problems"><span class="header-section-number">18.4.3</span> Naming Convention Problems</a></li>
+  <li><a href="#double-checking" id="toc-double-checking" class="nav-link" data-scroll-target="#double-checking"><span class="header-section-number">18.4.4</span> Double-checking</a></li>
   </ul></li>
-  <li><a href="#next-steps" id="toc-next-steps" class="nav-link" data-scroll-target="#next-steps"><span class="header-section-number">18.4</span> Next Steps</a></li>
-  <li><a href="#resources" id="toc-resources" class="nav-link" data-scroll-target="#resources"><span class="header-section-number">18.5</span> Resources</a></li>
+  <li><a href="#next-steps" id="toc-next-steps" class="nav-link" data-scroll-target="#next-steps"><span class="header-section-number">18.5</span> Next Steps</a></li>
+  <li><a href="#sec-adminser-eminstall-resources" id="toc-sec-adminser-eminstall-resources" class="nav-link" data-scroll-target="#sec-adminser-eminstall-resources"><span class="header-section-number">18.6</span> Resources</a></li>
   </ul>
-<div class="toc-actions"><ul><li><a href="https://github.com/OuhscBbmc/redcap-manual-v1/edit/main/adminser/em.md" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/OuhscBbmc/redcap-manual-v1/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li><li><a href="https://github.com/OuhscBbmc/redcap-manual-v1/blob/main/adminser/em.md" class="toc-action"><i class="bi empty"></i>View source</a></li></ul></div></nav>
+<div class="toc-actions"><ul><li><a href="https://github.com/OuhscBbmc/redcap-manual-v1/edit/main/adminser/eminstall.md" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/OuhscBbmc/redcap-manual-v1/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li><li><a href="https://github.com/OuhscBbmc/redcap-manual-v1/blob/main/adminser/eminstall.md" class="toc-action"><i class="bi empty"></i>View source</a></li></ul></div></nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content" tabindex="-1">
 
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../adminser/security.html">Server Admin</a></li><li class="breadcrumb-item"><a href="../adminser/em.html"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">External Module Management</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../adminser/security.html">Server Admin</a></li><li class="breadcrumb-item"><a href="../adminser/eminstall.html"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">External Module Installation</span></a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title"><span id="sec-adminser-em" class="quarto-section-identifier"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">External Module Management</span></span></h1>
+<h1 class="title"><span id="sec-adminser-eminstall" class="quarto-section-identifier"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">External Module Installation</span></span></h1>
 </div>
 
 
@@ -668,30 +669,39 @@ gtag('config', 'G-H3G33LRV8Y', { 'anonymize_ip': true});
 <p>If you have suggested modifications or additions, please see <a href="../index.html#sec-welcome-contribute">How to Contribute</a> on the book’s welcome page.</p>
 </div>
 </div>
-<section id="installupgrade" class="level2" data-number="18.1">
-<h2 data-number="18.1" class="anchored" data-anchor-id="installupgrade"><span class="header-section-number">18.1</span> Install/Upgrade</h2>
-<p>The process to install an External Module (EM) is fairly similar to the process to upgrade.</p>
-<section id="identify-an-em-to-install-or-update" class="level3" data-number="18.1.1">
-<h3 data-number="18.1.1" class="anchored" data-anchor-id="identify-an-em-to-install-or-update"><span class="header-section-number">18.1.1</span> Identify an EM to Install or Update</h3>
-<section id="install" class="level4" data-number="18.1.1.1">
-<h4 data-number="18.1.1.1" class="anchored" data-anchor-id="install"><span class="header-section-number">18.1.1.1</span> Install</h4>
-<p>The need for an EM typically arises because it provides a solution. You can find candidates in <a href="https://redcap.vumc.org/community">Community</a> posts and the <a href="https://redcap.vumc.org/consortium/modules/index.php">REDCap Repo of External Modules</a>.</p>
+<section id="overview" class="level2" data-number="18.1">
+<h2 data-number="18.1" class="anchored" data-anchor-id="overview"><span class="header-section-number">18.1</span> Overview</h2>
+<p>As described in the Control Center’s page for External Modules (EMs):</p>
+<blockquote class="blockquote">
+<p>External Modules are individual packages of software that can be downloaded and installed by a REDCap administrator. Modules can extend REDCap’s current functionality, and can also provide customizations and enhancements for REDCap’s existing behavior and appearance at the system level or project level.</p>
+</blockquote>
+<p>This chapter focuses on installing and upgrading an EM.</p>
+<p>See the <a href="#sec-adminser-eminstall-resources" class="quarto-xref"><span>Section 18.6</span></a> for coverage of other topics, such as configuring an EM for your institution’s risk profile and, developing a new EM to fit an unmet need.</p>
 </section>
-<section id="update" class="level4" data-number="18.1.1.2">
-<h4 data-number="18.1.1.2" class="anchored" data-anchor-id="update"><span class="header-section-number">18.1.1.2</span> Update</h4>
+<section id="installupgrade" class="level2" data-number="18.2">
+<h2 data-number="18.2" class="anchored" data-anchor-id="installupgrade"><span class="header-section-number">18.2</span> Install/Upgrade</h2>
+<p>The process to install an EM is fairly similar to the process to upgrade, so they will be covered together.</p>
+<section id="identify-an-em-to-install-or-update" class="level3" data-number="18.2.1">
+<h3 data-number="18.2.1" class="anchored" data-anchor-id="identify-an-em-to-install-or-update"><span class="header-section-number">18.2.1</span> Identify an EM to Install or Update</h3>
+<section id="install" class="level4" data-number="18.2.1.1">
+<h4 data-number="18.2.1.1" class="anchored" data-anchor-id="install"><span class="header-section-number">18.2.1.1</span> Install</h4>
+<p>The need for an EM typically arises because it provides a solution to a problem not easily handled by the standard REDCap capabilities. You can find in <a href="https://redcap.vumc.org/community">Community</a> posts and the <a href="https://redcap.vumc.org/consortium/modules/index.php">REDCap Repo of External Modules</a>.</p>
+</section>
+<section id="update" class="level4" data-number="18.2.1.2">
+<h4 data-number="18.2.1.2" class="anchored" data-anchor-id="update"><span class="header-section-number">18.2.1.2</span> Update</h4>
 <p>The Control Center offers two paths to enumerate the EMs that need to be updated. The first is the Control Center Home. The second is the “External Modules - Module Manager”, near the bottom of the Control Center’s left-hand panel. Click the red “View Updates” button to expand the list of EMs that are running old versions.</p>
 </section>
 </section>
-<section id="download-new-version-from-github" class="level3" data-number="18.1.2">
-<h3 data-number="18.1.2" class="anchored" data-anchor-id="download-new-version-from-github"><span class="header-section-number">18.1.2</span> Download New Version from GitHub</h3>
+<section id="download-new-version-from-github" class="level3" data-number="18.2.2">
+<h3 data-number="18.2.2" class="anchored" data-anchor-id="download-new-version-from-github"><span class="header-section-number">18.2.2</span> Download New Version from GitHub</h3>
 <p>In the REDCap console entry for the EM, click its gray “Release Notes” button. This will take you to the EM’s latest Release Version on GitHub. Read the notes and see if anything might require further investigation for your environment. Download the zip file to the client machine.</p>
 </section>
-<section id="transfer-file" class="level3" data-number="18.1.3">
-<h3 data-number="18.1.3" class="anchored" data-anchor-id="transfer-file"><span class="header-section-number">18.1.3</span> Transfer file</h3>
+<section id="transfer-file" class="level3" data-number="18.2.3">
+<h3 data-number="18.2.3" class="anchored" data-anchor-id="transfer-file"><span class="header-section-number">18.2.3</span> Transfer file</h3>
 <p>Transfer the zipped file from your client machine to the web server, using a tool like <a href="https://winscp.net/">WinSCP</a>. For this scenario, say it’s transferred to the “Downloads/upgrades/ems” directory of the user’s home directory.</p>
 </section>
-<section id="update-web-server" class="level3" data-number="18.1.4">
-<h3 data-number="18.1.4" class="anchored" data-anchor-id="update-web-server"><span class="header-section-number">18.1.4</span> Update Web Server</h3>
+<section id="update-web-server" class="level3" data-number="18.2.4">
+<h3 data-number="18.2.4" class="anchored" data-anchor-id="update-web-server"><span class="header-section-number">18.2.4</span> Update Web Server</h3>
 <p>Upgrade the EM code residing on the web server, so log into the web server.</p>
 <p>Decompress the files and move them to the appropriate REDCap folder where they are visible and available to users.</p>
 <p>On a Linux distribution like RHEL, the code is:</p>
@@ -763,24 +773,24 @@ gtag('config', 'G-H3G33LRV8Y', { 'anonymize_ip': true});
 <span id="cb1-66"><a href="#cb1-66" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"Successful installation of [</span><span class="va">$name_new</span><span class="st">]"</span></span>
 <span id="cb1-67"><a href="#cb1-67" aria-hidden="true" tabindex="-1"></a><span class="kw">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
-<section id="select-version-in-control-center" class="level3" data-number="18.1.5">
-<h3 data-number="18.1.5" class="anchored" data-anchor-id="select-version-in-control-center"><span class="header-section-number">18.1.5</span> Select Version in Control Center</h3>
+<section id="select-version-in-control-center" class="level3" data-number="18.2.5">
+<h3 data-number="18.2.5" class="anchored" data-anchor-id="select-version-in-control-center"><span class="header-section-number">18.2.5</span> Select Version in Control Center</h3>
 <p>In the “External Modules - Module Manager” page of the Control Center, click the green “Enable a module” and find the EM’s corresponding entry.</p>
 <p>New entries will say “(Not enabled)”, while existing entries to be updated will show the version like “(Current version: v2.0.1)”. Choose the most recent version from the dropdown, then click the green “Enable” button (visible for new EMs) or the green “Change Version” button (visible for existing EMs).</p>
 </section>
-<section id="double-check-em-is-available" class="level3" data-number="18.1.6">
-<h3 data-number="18.1.6" class="anchored" data-anchor-id="double-check-em-is-available"><span class="header-section-number">18.1.6</span> Double-check EM is Available</h3>
+<section id="double-check-em-is-available" class="level3" data-number="18.2.6">
+<h3 data-number="18.2.6" class="anchored" data-anchor-id="double-check-em-is-available"><span class="header-section-number">18.2.6</span> Double-check EM is Available</h3>
 <p>In the “External Modules - Module Manager” page, make sure it’s visible, with the correct version.</p>
 <p>If something happened, it might be easiest to delete the new directory with something like</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> rm <span class="at">-rf</span> /var/www/html/redcap/modules/add_validation_types_v1.2.2/</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>then restart this section from the beginning.</p>
 </section>
 </section>
-<section id="clean-up" class="level2" data-number="18.2">
-<h2 data-number="18.2" class="anchored" data-anchor-id="clean-up"><span class="header-section-number">18.2</span> Clean Up</h2>
+<section id="clean-up" class="level2" data-number="18.3">
+<h2 data-number="18.3" class="anchored" data-anchor-id="clean-up"><span class="header-section-number">18.3</span> Clean Up</h2>
 <p>After the EMs are upgraded and stable, take time to uninstall unused EMs, and delete old EM versions.</p>
-<section id="em-lifecycle" class="level3" data-number="18.2.1">
-<h3 data-number="18.2.1" class="anchored" data-anchor-id="em-lifecycle"><span class="header-section-number">18.2.1</span> EM Lifecycle</h3>
+<section id="em-lifecycle" class="level3" data-number="18.3.1">
+<h3 data-number="18.3.1" class="anchored" data-anchor-id="em-lifecycle"><span class="header-section-number">18.3.1</span> EM Lifecycle</h3>
 <p>Remember that any unused piece of software (REDCap, EM, or otherwise) is both</p>
 <ol type="1">
 <li>a potential security vulnerability whose risk-reward ratio cannot be justified, and</li>
@@ -809,16 +819,16 @@ gtag('config', 'G-H3G33LRV8Y', { 'anonymize_ip': true});
 </div>
 </div>
 </section>
-<section id="disable" class="level3" data-number="18.2.2">
-<h3 data-number="18.2.2" class="anchored" data-anchor-id="disable"><span class="header-section-number">18.2.2</span> Disable</h3>
+<section id="disable" class="level3" data-number="18.3.2">
+<h3 data-number="18.3.2" class="anchored" data-anchor-id="disable"><span class="header-section-number">18.3.2</span> Disable</h3>
 <p>If an EM is no longer being used, strongly consider disabling it.</p>
 <ol type="1">
 <li>In the “External Modules - Module Manager”, scroll down to the “Modules Currently Available on this System” list and find the corresponding entry.</li>
 <li>Click the gray “Disable” button.</li>
 </ol>
 </section>
-<section id="delete" class="level3" data-number="18.2.3">
-<h3 data-number="18.2.3" class="anchored" data-anchor-id="delete"><span class="header-section-number">18.2.3</span> Delete</h3>
+<section id="delete" class="level3" data-number="18.3.3">
+<h3 data-number="18.3.3" class="anchored" data-anchor-id="delete"><span class="header-section-number">18.3.3</span> Delete</h3>
 <p>To delete the EM:</p>
 <ol type="1">
 <li><p>Disable it, as described in the previous section. Otherwise, it will un-delete itself.</p></li>
@@ -835,15 +845,15 @@ gtag('config', 'G-H3G33LRV8Y', { 'anonymize_ip': true});
 </ol>
 </section>
 </section>
-<section id="troubleshooting" class="level2" data-number="18.3">
-<h2 data-number="18.3" class="anchored" data-anchor-id="troubleshooting"><span class="header-section-number">18.3</span> Troubleshooting</h2>
-<section id="similar-names-between-different-ems" class="level3" data-number="18.3.1">
-<h3 data-number="18.3.1" class="anchored" data-anchor-id="similar-names-between-different-ems"><span class="header-section-number">18.3.1</span> Similar Names between Different EMs</h3>
+<section id="troubleshooting" class="level2" data-number="18.4">
+<h2 data-number="18.4" class="anchored" data-anchor-id="troubleshooting"><span class="header-section-number">18.4</span> Troubleshooting</h2>
+<section id="similar-names-between-different-ems" class="level3" data-number="18.4.1">
+<h3 data-number="18.4.1" class="anchored" data-anchor-id="similar-names-between-different-ems"><span class="header-section-number">18.4.1</span> Similar Names between Different EMs</h3>
 <p>Some obstacles are common enough that different developers have released similar, but different EMs. Pay attention that you track the correct one.</p>
 <p>For example, there are currently six hits for “image map” on the <a href="https://redcap.vumc.org/consortium/modules/index.php">REDCap Repo of EMs</a>.</p>
 </section>
-<section id="em-name-changed-between-versions-of-the-same-em" class="level3" data-number="18.3.2">
-<h3 data-number="18.3.2" class="anchored" data-anchor-id="em-name-changed-between-versions-of-the-same-em"><span class="header-section-number">18.3.2</span> EM Name Changed between Versions of the Same EM</h3>
+<section id="em-name-changed-between-versions-of-the-same-em" class="level3" data-number="18.4.2">
+<h3 data-number="18.4.2" class="anchored" data-anchor-id="em-name-changed-between-versions-of-the-same-em"><span class="header-section-number">18.4.2</span> EM Name Changed between Versions of the Same EM</h3>
 <p>Here’s another illustration how the names within and between versions of a <em>the same</em> EM aren’t canonical.</p>
 <p>For example “Custom Imagemap - v1.17” changed only to “Custom Imagemap - v1.18”, despite the fact their directory names are much more different: “imagechecks_v1.17” vs “customimagemap_v1.18”. This was enough that the convenient upgrade mechanism described above got confused and didn’t link the two versions.</p>
 <p>A short-term solution is to rename the new version’s directory to match the old version’s style. (In this example, <code>sudo mv customimagemap_v1.18/ imagechecks_v1.18</code>).</p>
@@ -873,12 +883,12 @@ gtag('config', 'G-H3G33LRV8Y', { 'anonymize_ip': true});
 <li><p>You <em>could</em> search for a word in the EM with something like <code>sudo  grep -ril "image"</code>. In this case, the term “image” is so common that hundreds of files are returned.</p></li>
 </ol>
 </section>
-<section id="naming-convention-problems" class="level3" data-number="18.3.3">
-<h3 data-number="18.3.3" class="anchored" data-anchor-id="naming-convention-problems"><span class="header-section-number">18.3.3</span> Naming Convention Problems</h3>
+<section id="naming-convention-problems" class="level3" data-number="18.4.3">
+<h3 data-number="18.4.3" class="anchored" data-anchor-id="naming-convention-problems"><span class="header-section-number">18.4.3</span> Naming Convention Problems</h3>
 <p>The zip file download from the “Releases” page of the EM repo, typically doesn’t match REDCap’s desired naming convention. The script above tries to standardize the format programmatically in a few ways.</p>
 <p>If it doesn’t fit your desired name, then uncomment the following line in the script, and set it to the desired value: <code>name_new="manually_entered_name_v1.2.3"</code></p>
-<section id="snake-case-and-v" class="level4" data-number="18.3.3.1">
-<h4 data-number="18.3.3.1" class="anchored" data-anchor-id="snake-case-and-v"><span class="header-section-number">18.3.3.1</span> Snake Case and “v”</h4>
+<section id="snake-case-and-v" class="level4" data-number="18.4.3.1">
+<h4 data-number="18.4.3.1" class="anchored" data-anchor-id="snake-case-and-v"><span class="header-section-number">18.4.3.1</span> Snake Case and “v”</h4>
 <p>The script above tries to standardize the format programmatically by</p>
 <ol type="1">
 <li>replacing dashes with underscores,</li>
@@ -887,34 +897,43 @@ gtag('config', 'G-H3G33LRV8Y', { 'anonymize_ip': true});
 </ol>
 <p>If you need to manually specify the eventual name, just directly set the value of <code>name_new</code> before the line that starts with <code>echo Renaming</code>.</p>
 </section>
-<section id="removing-leading-redcap-in-name" class="level4" data-number="18.3.3.2">
-<h4 data-number="18.3.3.2" class="anchored" data-anchor-id="removing-leading-redcap-in-name"><span class="header-section-number">18.3.3.2</span> Removing Leading “redcap” in Name</h4>
+<section id="removing-leading-redcap-in-name" class="level4" data-number="18.4.3.2">
+<h4 data-number="18.4.3.2" class="anchored" data-anchor-id="removing-leading-redcap-in-name"><span class="header-section-number">18.4.3.2</span> Removing Leading “redcap” in Name</h4>
 <p>The script also standardizes the name programmatically by removing “redcap_” from the beginning of the name. (As well as variations that started like “REDCap_” or “redcap_em_”) It won’t cause an error (like dashes will cause an error), but it seems like a lot of EMs will start with “redcap” in the name on the GitHub releases page, but drop it from the directory name. This script tries to keep things more consistent.</p>
 <p>Note that this eventual directory name is <em>not</em> what is seen in the REDCap Control Center. That name is controlled by the <code>name</code> entry in its config.json file, which is found in the root directory of each EM.</p>
 <p>{Can someone please double-check this section especially?}</p>
 </section>
 </section>
-<section id="double-checking" class="level3" data-number="18.3.4">
-<h3 data-number="18.3.4" class="anchored" data-anchor-id="double-checking"><span class="header-section-number">18.3.4</span> Double-checking</h3>
-<section id="new-em-isnt-visible-in-the-available-modules-popout" class="level4" data-number="18.3.4.1">
-<h4 data-number="18.3.4.1" class="anchored" data-anchor-id="new-em-isnt-visible-in-the-available-modules-popout"><span class="header-section-number">18.3.4.1</span> New EM isn’t Visible in the “Available Modules” Popout</h4>
+<section id="double-checking" class="level3" data-number="18.4.4">
+<h3 data-number="18.4.4" class="anchored" data-anchor-id="double-checking"><span class="header-section-number">18.4.4</span> Double-checking</h3>
+<section id="new-em-isnt-visible-in-the-available-modules-popout" class="level4" data-number="18.4.4.1">
+<h4 data-number="18.4.4.1" class="anchored" data-anchor-id="new-em-isnt-visible-in-the-available-modules-popout"><span class="header-section-number">18.4.4.1</span> New EM isn’t Visible in the “Available Modules” Popout</h4>
 <p>This is actually fine. EMs appear here only if they’re not enabled, or if they’re installed with another (newer or older) version visible in <code>.../redcap/modules/</code>.</p>
 <p>If this is your first time installing the EM, or you’ve deleted the older versions, it <em>shouldn’t</em> appear when you click the green “Enable a Module” button.</p>
 </section>
 </section>
 </section>
-<section id="next-steps" class="level2" data-number="18.4">
-<h2 data-number="18.4" class="anchored" data-anchor-id="next-steps"><span class="header-section-number">18.4</span> Next Steps</h2>
-<p>This approach works well for small numbers of EMs. If you find that you’re installing and upgrading so many EMs that it is consuming a lot of your team’s time, consider using a script like the one Greg Neils <a href="https://redcap.vumc.org/community/post.php?id=217253&amp;comment=281939">has advocated</a>, which gets the new EMs directly from GitHub, and makes it more efficient to deploy to multiple webservers simultaneously.</p>
+<section id="next-steps" class="level2" data-number="18.5">
+<h2 data-number="18.5" class="anchored" data-anchor-id="next-steps"><span class="header-section-number">18.5</span> Next Steps</h2>
+<p>This approach works well for small numbers of EMs. If you find that you’re installing and upgrading so many EMs that it is consuming a lot of your team’s time, consider using a script like the one Greg Neils <a href="https://redcap.vumc.org/community/post.php?id=217253&amp;comment=281939">has advocated</a>, which gets the new EMs directly from GitHub, and makes it more efficient to deploy to multiple web servers simultaneously.</p>
 </section>
-<section id="resources" class="level2" data-number="18.5">
-<h2 data-number="18.5" class="anchored" data-anchor-id="resources"><span class="header-section-number">18.5</span> Resources</h2>
-<p>The core of this approach was based on Daniel and Greg’s Community posts. Bas’s material discusses many important details not covered here, such as configuration, developer tools, and system- and project-level module management.</p>
+<section id="sec-adminser-eminstall-resources" class="level2" data-number="18.6">
+<h2 data-number="18.6" class="anchored" data-anchor-id="sec-adminser-eminstall-resources"><span class="header-section-number">18.6</span> Resources</h2>
+<p>The core of this approach was based on Daniel and Greg’s Community posts. Bas’s material discusses many important details not covered here, such as configuration, developer tools, and system- and project-level module management. Developers should start with the external-module-framework-docs repo.</p>
 <ol type="1">
+<li><p><a href="https://redcap.vumc.org/consortium/modules/index.php">REDCap Repo</a> of EMs.</p></li>
+<li><p><a href="https://redcap.vumc.org/community/">REDCap Community</a> has several resources, including</p>
+<ul>
+<li><a href="https://redcap.vumc.org/community/index.php?space=173">EM Group</a></li>
+<li><a href="https://redcap.vumc.org/community/post.php?id=250608">EM Development Corner - Monthly Call</a></li>
+<li><a href="https://redcap.vumc.org/community/index.php?space=93">EM <em>Space</em></a></li>
+<li>Many <em>Topics</em> such as <a href="https://redcap.vumc.org/community/index.php?&amp;topic=25866">external modules</a>, <a href="https://redcap.vumc.org/community/index.php?&amp;topic=71372">external module development</a>, and <a href="https://redcap.vumc.org/community/index.php?topic=126561">external module framework</a></li>
+</ul></li>
 <li><p><a href="https://dhps.lbg.ac.at/team/daniel-laxar/?lang=en">Daniel Laxar</a>’s Community post <a href="https://redcap.vumc.org/community/post.php?id=217253">217253</a></p></li>
 <li><p><a href="https://www.linkedin.com/in/greg-neils/">Greg Neils</a>’s script <a href="https://redcap.vumc.org/community/post.php?id=217253&amp;comment=281939">attached</a> in a comment of Community post <a href="https://redcap.vumc.org/community/post.php?id=217253">217253</a>.</p></li>
 <li><p>The <a href="https://bdeveer.github.io/REDCap_KB_RAG/RC-EM-01_External-Modules-Overview-and-Manager/">External Modules Overview and Manager</a> Chapter of <a href="https://bdeveer.github.io/REDCap_KB_RAG/">REDCap Knowledge Base</a> by Bas de Veer.</p></li>
 <li><p>Chapter 24 of <a href="https://basdeveer.com/">The REDCap Handbook</a> by Bas de Veer.</p></li>
+<li><p><a href="https://github.com/vanderbilt-redcap/external-module-framework-docs/">external-module-framework-docs</a> repo, maintained by Vanderbilt.</p></li>
 </ol>
 <div class="callout callout-style-simple callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -1515,7 +1534,7 @@ gtag('config', 'G-H3G33LRV8Y', { 'anonymize_ip': true});
 </div>   
     <div class="nav-footer-center">
       &nbsp;
-    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/OuhscBbmc/redcap-manual-v1/edit/main/adminser/em.md" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/OuhscBbmc/redcap-manual-v1/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li><li><a href="https://github.com/OuhscBbmc/redcap-manual-v1/blob/main/adminser/em.md" class="toc-action"><i class="bi empty"></i>View source</a></li></ul></div></div>
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/OuhscBbmc/redcap-manual-v1/edit/main/adminser/eminstall.md" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/OuhscBbmc/redcap-manual-v1/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li><li><a href="https://github.com/OuhscBbmc/redcap-manual-v1/blob/main/adminser/eminstall.md" class="toc-action"><i class="bi empty"></i>View source</a></li></ul></div></div>
     <div class="nav-footer-right">
 <p>Part of <a href="https://ouhsc.edu/">OU Health Campus</a>.</p>
 </div>
