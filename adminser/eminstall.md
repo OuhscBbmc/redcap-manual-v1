@@ -50,16 +50,26 @@ so they will be covered together.
 
 ### Identify an EM to Install or Update
 
+Knowing which EM to install is sometimes easy
+(eg, a post on Community provides a straight-forward recommendation that addresses your obstacle),
+and sometimes difficult
+(eg, you have a problem that you can't quickly find something that solves it).
+
+On the other hand, knowing when to upgrade is easy.
+REDCap compares your installed EMs against the [REDCap Repo](https://redcap.vumc.org/consortium/modules/index.php),
+and tells you clearly.
+
 #### Install
 
 The need for an EM typically arises because it provides a solution to a problem
 not easily handled by the standard REDCap capabilities.
-You can find  in [Community](https://redcap.vumc.org/community) posts and the
-[REDCap Repo of External Modules](https://redcap.vumc.org/consortium/modules/index.php).
+You can find information in [Community](https://redcap.vumc.org/community) posts,
+[REDCap Repo of External Modules](https://redcap.vumc.org/consortium/modules/index.php),
+as well as the other resources mentioned in @sec-adminser-eminstall-resources.
 
 #### Update
 
-The Control Center offers two paths to enumerate the EMs that need to be updated.
+The Control Center displays the EMs that need to be updated in two places.
 The first is the Control Center Home.
 The second is the "External Modules - Module Manager",
 near the bottom of the Control Center's left-hand panel.
@@ -80,25 +90,27 @@ using a tool like [WinSCP](https://winscp.net/).
 For this scenario, say it's transferred to the "Downloads/upgrades/ems" directory
 of the user's home directory.
 
-### Update Web Server
+### Install on Web Server
 
-Upgrade the EM code residing on the web server,
-so log into the web server.
+The EM code resides on the web server, so log into that machine.
 
 Decompress the files and
-move them to the appropriate REDCap folder
-where they are visible and available to users.
+move them to the appropriate REDCap modules folder
+where it is available to the service like Apache, nginx, or IIS.
 
-On a Linux distribution like RHEL, the code is:
+On a Linux distribution like RHEL,
+the [code](https://github.com/OuhscBbmc/redcap-manual-v1/blob/main/adminser/em-install.sh) is:
 
 ```bash
 {{< include em-install.sh >}}
 ```
 
-### Select Version in Control Center
+### Enable Version in Control Center
 
 In the "External Modules - Module Manager" page of the Control Center,
 click the green "Enable a module" and find the EM's corresponding entry.
+
+This is the first difference (of two) between installing vs upgrading an EM:
 
 New entries will say "(Not enabled)",
 while existing entries to be updated will show the version like "(Current version: v2.0.1)".
@@ -108,8 +120,8 @@ the green "Change Version" button (visible for existing EMs).
 
 ### Double-check EM is Available
 
-In the "External Modules - Module Manager" page,
-make sure it's visible, with the correct version.
+Once installed and enabled, check the "External Modules - Module Manager" page
+to make sure the EM is visible, with the correct version specified.
 
 If something happened, it might be easiest to delete the new directory with something like
 
@@ -121,16 +133,15 @@ then restart this section from the beginning.
 
 ## Clean Up
 
-After the EMs are upgraded and stable,
-take time to uninstall unused EMs,
-and delete old EM versions.
+Take time to fight against the proliferation of unused EMs and old EM versions
+on your instance.
 
 ### EM Lifecycle
 
 Remember that any unused piece of software (REDCap, EM, or otherwise) is both
 
-1. a potential security vulnerability whose risk-reward ratio cannot be justified, and
-1. a feature that your team has to continue to support.
+1. a feature that your team has to continue to support, and
+1. a potential security vulnerability whose risk-reward ratio might not be justified.
 
 When you see an EM that's no longer worth the support costs and security risks,
 consider pursuing the following steps.
@@ -139,7 +150,7 @@ consider pursuing the following steps.
    by clicking the gray "View Usage" button.
 1. Identify the admins of those projects
    by then clicking the gray "Export List With Design Rights Users" button.
-1. Notify them that the EM eventually will be not available.
+1. Notify the admins that the EM eventually will be not available.
    Work with them to arrive at a reasonable timeline.
    (Let's say it will take them three weeks to safely adopt another approach.)
 
@@ -150,11 +161,11 @@ consider pursuing the following steps.
 
 ## Delete Immediately if Security Concerns Exist
 
-Feel empowered to abandon this slow-moving transition
+Feel empowered to abandon this slow transition
 if there is reason to suspect the EM presents a security vulnerability.
 
-Both the PHP code of the EM,
-and any dependent packages should be considered.
+Consider both (1) the PHP code of the EM, and
+(2) any dependent packages used by the EM.
 :::
 
 ### Disable
@@ -170,8 +181,8 @@ If an EM is no longer being used, strongly consider disabling it.
 
 To delete the EM:
 
-1. Disable it, as described in the previous section.
-   Otherwise, it will un-delete itself.
+1. Disable it first, as described in the previous section.
+   Otherwise, it will un-delete itself!
 
 1. Check you have the correct folder by
 
@@ -180,9 +191,9 @@ To delete the EM:
    ls
    ```
 
-   For this example, say you want to remove the deprecated "add_validation_types_v1.2.2" EM.
+   As an example, say you want to remove the deprecated "add_validation_types_v1.2.2" EM.
 
-1. *R*e*m*ove the folder with something like
+1. Remove the folder with something like
 
    ```bash
    sudo rm -rf add_validation_types_v1.2.2/
@@ -192,11 +203,11 @@ To delete the EM:
    consider moving it to another directory that's not accessible to the webserver.
 
    ```bash
-   # Assuming the ~/old-ems directory already exists.
+   # Assuming the ~/old-ems directory already exists:
    sudo mv add_validation_types_v1.2.2/ ~/old-ems
    ```
 
-   This is our slight preference, because it's permitted a quick recovery when we messed up something,
+   This is our slight preference, because it has permitted a quick recovery when we messed up something,
    like when the directory names don't align.
 
    [^reinstall-em]:
@@ -205,7 +216,16 @@ To delete the EM:
      almost always you can go back to the EM's repository to
      download and install a previous version.
 
+### Delete Old Versions
+
+This is the second difference (of two) between installing vs upgrading an EM:
+
+After an EM has been upgraded and is running stably,
+take time to delete old EM versions.
+
 ## Troubleshooting
+
+Here are common snags we have encountered.
 
 ### Similar Names between Different EMs
 
@@ -220,7 +240,7 @@ on the [REDCap Repo of EMs](https://redcap.vumc.org/consortium/modules/index.php
 
 Here's another illustration how the names within and between versions of a _the same_ EM aren't canonical.
 
-For example "Custom Imagemap - v1.17"
+For example, the name "Custom Imagemap - v1.17"
 changed only to "Custom Imagemap - v1.18",
 despite the fact their directory names are much more different:
 "imagechecks_v1.17" vs "customimagemap_v1.18".
@@ -237,16 +257,17 @@ If the connection between the new EM
 and the predecessor EM isn't obvious to you,
 here are a few tricks as you poke around.
 
-1. Poke around the [REDCap Repo for EMs](https://redcap.vumc.org/consortium/modules/index.php).
+1. Examine the [REDCap Repo for EMs](https://redcap.vumc.org/consortium/modules/index.php).
    Pay particular attention to the directory name in parentheses, that follows the EM's name.
    In this example, it reads:
 
    > Custom Imagemap   (imagechecks_v1.18)
 
 1. A common source of discrepancy is the leading "redcap_" in the name.
-   You may need to comment out the line
+   You may need to comment out
    `name_new="${name_new#redcap_}"`,
-   and its neighbors.
+   and its neighboring lines
+   in order to stay consistent.
 
 1. Search the contents of the EMs' files for the developer's name
    with [grep](https://www.geeksforgeeks.org/linux-unix/grep-command-in-unixlinux/)[^grep-options]
@@ -281,12 +302,12 @@ here are a few tricks as you poke around.
 
 1. You _could_ search for a word in the EM with
    something like `sudo  grep -ril "image"`.
-   In this case, the term "image" is so common
+   Unfortunately in this case, the term "image" is so common
    that hundreds of files are returned.
 
 ### Naming Convention Problems
 
-The zip file download from the "Releases" page of the EM repo,
+The zip file downloaded from the "Releases" page of the EM repo
 typically doesn't match REDCap's desired naming convention.
 The script above tries to standardize the format programmatically in a few ways.
 
@@ -311,10 +332,10 @@ before the line that starts with `echo Renaming`.
 The script also standardizes the name programmatically by removing "redcap_"
 from the beginning of the name.
 (As well as variations that started like "REDCap_" or "redcap_em_")
-It won't cause an error (like dashes will cause an error),
-but it seems like a lot of EMs will start with "redcap" in the name on the GitHub releases page,
+This prefix won't cause an error (like dashes will cause an error).
+But it seems like a lot of EMs start with "redcap" in the name on the GitHub releases page,
 but drop it from the directory name.
-This script tries to keep things more consistent.
+This script tries to keep the process more consistent.
 
 Note that this eventual directory name is _not_ what is seen in the REDCap Control Center.
 That name is controlled by the `name` entry in its config.json file,
@@ -327,7 +348,7 @@ which is found in the root directory of each EM.
 #### New EM isn't Visible in the "Available Modules" Popout
 
 This is actually fine.
-EMs appear here only if they're not enabled,
+EMs appear here only if they're installed by not enabled,
 or if they're installed with another (newer or older) version visible in
 `.../redcap/modules/`.
 
@@ -342,7 +363,7 @@ If you find that you're installing and upgrading so many EMs that it
 is consuming a lot of your team's time,
 consider using a script like the one Greg Neils
 [has advocated](https://redcap.vumc.org/community/post.php?id=217253&comment=281939),
-which gets the new EMs directly from GitHub,
+which clones an EM directly from GitHub,
 and makes it more efficient to deploy to multiple web servers simultaneously.
 
 ## Resources {#sec-adminser-eminstall-resources}
